@@ -73,16 +73,19 @@ final class Logger
 		$variables = ($exception instanceof HttpException) ? $exception->getVariables() : [];
 		$variables = self::hideSensitiveParameters($variables);
 		
+		$httpCode   = http_response_code();
+		$httpStatus = HttpStatus::tryFrom($httpCode)?->name ?? 'UnknownCode';
+		
 		$log['date_time']    = date("Y-m-d H:i:s", $_SERVER['REQUEST_TIME']);
 		$log['empty_line_1'] = '';
-		$log['agent_ip']     = 'IP:         '     .($_SERVER['REMOTE_ADDR']     ?? '');
-		$log['agent_info']   = 'User agent: '     .($_SERVER['HTTP_USER_AGENT'] ?? '');
-		$log['request']      = 'URI:        '     .($_SERVER['REQUEST_URI']     ?? '');
-		$log['referrer']     = 'Referrer:   '     .($_SERVER['HTTP_REFERER']    ?? '');
-		$log['method']       = 'Method:     '     .($_SERVER['REQUEST_METHOD']  ?? '');
-		$log['http_code']    = 'HTTP code:  '     .http_response_code();
-		$log['class']        = 'Exception:  '     .get_class($exception);
-		$log['message']      = 'Message:    '     .$exception->getMessage();
+		$log['agent_ip']     = 'IP:          '    .($_SERVER['REMOTE_ADDR']     ?? '');
+		$log['agent_info']   = 'User agent:  '    .($_SERVER['HTTP_USER_AGENT'] ?? '');
+		$log['request']      = 'URI:         '    .($_SERVER['REQUEST_URI']     ?? '');
+		$log['referrer']     = 'Referrer:    '    .($_SERVER['HTTP_REFERER']    ?? '');
+		$log['method']       = 'Method:      '    .($_SERVER['REQUEST_METHOD']  ?? '');
+		$log['http_code']    = 'HTTP status: '    .$httpCode.' ('.$httpStatus.')';
+		$log['class']        = 'Exception:   '    .get_class($exception);
+		$log['message']      = 'Message:     '    .$exception->getMessage();
 		$log['empty_line_2'] = '';
 		$log['get']          = '$_GET = '         .print_r($get, true);
 		$log['post']         = '$_POST = '        .print_r($post, true);
@@ -108,13 +111,17 @@ final class Logger
 		$post  = self::hideSensitiveParameters($_POST);
 		$files = self::hideSensitiveParameters($_FILES);
 		
+		$httpCode   = http_response_code();
+		$httpStatus = HttpStatus::tryFrom($httpCode)?->name ?? 'UnknownCode';
+		
 		$log['date_time']    = date("Y-m-d H:i:s", $_SERVER['REQUEST_TIME']);
 		$log['empty_line_1'] = '';
-		$log['agent_ip']     = 'IP:         '     .($_SERVER['REMOTE_ADDR']     ?? '');
-		$log['agent_info']   = 'User agent: '     .($_SERVER['HTTP_USER_AGENT'] ?? '');
-		$log['request']      = 'URI:        '     .($_SERVER['REQUEST_URI']     ?? '');
-		$log['referrer']     = 'Referrer:   '     .($_SERVER['HTTP_REFERER']    ?? '');
-		$log['method']       = 'Method:     '     .($_SERVER['REQUEST_METHOD']  ?? '');
+		$log['agent_ip']     = 'IP:          '    .($_SERVER['REMOTE_ADDR']     ?? '');
+		$log['agent_info']   = 'User agent:  '    .($_SERVER['HTTP_USER_AGENT'] ?? '');
+		$log['request']      = 'URI:         '    .($_SERVER['REQUEST_URI']     ?? '');
+		$log['referrer']     = 'Referrer:    '    .($_SERVER['HTTP_REFERER']    ?? '');
+		$log['method']       = 'Method:      '    .($_SERVER['REQUEST_METHOD']  ?? '');
+		$log['http_code']    = 'HTTP status: '    .$httpCode.' ('.$httpStatus.')';
 		$log['empty_line_2'] = '';
 		$log['get']          = '$_GET = '         .print_r($get, true);
 		$log['post']         = '$_POST = '        .print_r($post, true);
