@@ -1,18 +1,10 @@
 .custom-searchable-select {
 	position: relative;
-	width:    100%;
-	display:  inline-block;
-}
-
-.custom-searchable-select-sent-value {
-	position: absolute;
-	opacity:  0;
-	z-index:  -1;
 	
-	outline: none;
+	display:    inline-block;
+	box-sizing: border-box;
 }
 
-.custom-searchable-select-sent-value,
 .custom-searchable-select-shown-value {
 	display: block;
 	width:   100%;
