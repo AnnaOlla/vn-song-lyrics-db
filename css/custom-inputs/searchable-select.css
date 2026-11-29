@@ -58,6 +58,10 @@
 	outline: none;
 }
 
+.custom-searchable-select-shown-value:read-only {
+	caret-color: transparent;
+}
+
 .custom-searchable-select-shown-value:disabled {
 	background-color: var(--color-textinput-body-disabled);
 	color:            var(--color-text-disabled);
