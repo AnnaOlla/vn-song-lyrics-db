@@ -18,7 +18,21 @@ function loadSearchEntityPage(e) {
 	window.location.href = url;
 }
 
+function loadAddEntityPage(e) {
+	const entityBar = document.getElementById('add-entity-select');
+	
+	if (entityBar.value === '') {
+		return;
+	}
+	
+	const url = new URL(window.location.href + '/' + entityBar.value);
+	window.location.href = url;
+}
+
 /* function main() */ {
 	const searchButton = document.getElementById('search-bar-button');
 	searchButton.addEventListener('click', loadSearchEntityPage);
+	
+	const addEntityButton = document.getElementById('add-entity-button');
+	addEntityButton.addEventListener('click', loadAddEntityPage);
 }

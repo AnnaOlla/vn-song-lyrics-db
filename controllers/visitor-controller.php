@@ -317,8 +317,7 @@ class VisitorController extends ErrorController
 	
 	private function handleHomePageGet(): void
 	{
-		// 9 items fit in 1920x1080
-		$count = 9;
+		$count = 3;
 		
 		$albums        = $this->model->getLastAddedAlbums($count);
 		$lyrics        = $this->model->getLastAddedLyrics($count);

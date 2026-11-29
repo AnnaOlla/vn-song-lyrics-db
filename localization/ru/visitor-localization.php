@@ -32,6 +32,16 @@ return
 			'character_list'   => 'Персонажи',
 			'song_list'        => 'Песни',
 			'translation_list' => 'Переводы'
+		],
+		
+		'add' =>
+		[
+			'heading'   => 'Дополнить базу данных',
+			'game'      => 'Игра',
+			'album'     => 'Альбом',
+			'artist'    => 'Исполнитель',
+			'character' => 'Персонаж',
+			'button'    => 'Добавить'
 		]
 	],
 	

@@ -1,5 +1,3 @@
-/* Home Page */
-
 section.home-page-heading {
 	display:     flex;
 	align-items: center;
@@ -9,18 +7,12 @@ h1.home-page-text {
 	margin-bottom: 30.4px;
 }
 
-img {
-	border:        var(--size-border-width) solid var(--color-button-body);
-	border-radius: var(--size-border-radius);
-	
-	width:  var(--image-size-main-page);
-	height: var(--image-size-main-page);
-}
-
 img.website-mascot {
 	width:  var(--image-size-big);
 	height: var(--image-size-big);
-	border: none;
+	
+	border-radius: var(--size-border-radius);
+	border:        none;
 }
 
 .home-page-text {
@@ -29,17 +21,91 @@ img.website-mascot {
 	text-align: center;
 }
 
+/* Search & Contribute */
+
+section.action-section {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: var(--element-gap-big);
+	
+	background-color: var(--color-body);
+	padding: 0;
+}
+
+section.action-section > section {
+	background-color: var(--color-section);
+	
+	background-color: var(--color-section);
+	border-radius:    var(--size-border-radius);
+	
+	margin:  0;
+	padding: calc(var(--element-gap-medium) * 2);
+}
+
+section.search-section {
+	grid-column: span 2;
+}
+
+section.search-elements {
+	display: grid;
+	grid-template-columns: 2fr 1fr 1fr;
+	gap: var(--element-gap-medium);
+}
+
+section.search-elements > .custom-searchable-select > * {
+	text-align: center;
+}
+
+section.add-entity-elements {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--element-gap-medium);
+}
+
+section.add-entity-elements > .custom-searchable-select > * {
+	text-align: center;
+}
+
+/* Recently Added Entities */
+
+section.recently-added {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: var(--element-gap-big);
+	
+	background-color: var(--color-body);
+	padding: 0;
+}
+
+section.recently-added > section {
+	background-color: var(--color-section);
+	
+	background-color: var(--color-section);
+	border-radius:    var(--size-border-radius);
+	
+	margin:  0;
+	padding: calc(var(--element-gap-medium) * 2);
+	
+	flex: 1;
+}
+
 section.entity-container {
-	display:         flex;
-	justify-content: space-between;
+	display:               grid;
+	grid-template-columns: 1fr;
+	
 	gap:             var(--element-gap-medium);
+	padding-top:     var(--element-gap-small);
+	padding-bottom:  var(--element-gap-small);
 	
 	overflow-x:      auto;
 	scrollbar-color: var(--color-button-body) var(--color-section);
 }
 
 section.entity-container > a {
-	text-align: center;
+	display: flex;
+	gap:     var(--element-gap-medium);
+	
+	align-items: center;
 }
 
 section.entity-container > a > img {
@@ -47,35 +113,16 @@ section.entity-container > a > img {
 	box-sizing: border-box;
 }
 
-section.entity-container > a > h3 {
-	overflow-wrap: break-word;
+section.entity-container > a > img {
+	border:        var(--size-border-width) solid var(--color-button-body);
+	border-radius: var(--size-border-radius);
 	
-	max-width: var(--image-size-main-page);
+	width:  var(--image-size-tiny);
+	height: var(--image-size-tiny);
 }
 
 section.entity-container > a:hover > img {
 	border: var(--size-border-width) solid var(--color-button-body-hover);
-}
-
-section.search-elements {
-	display: flex;
-	gap: var(--element-gap-medium);
-}
-
-section.search-elements > input {
-	flex: 3;
-}
-
-section.search-elements > .custom-searchable-select {
-	flex: 1;
-}
-
-section.search-elements > button {
-	flex: 1;
-}
-
-section.search-elements > .custom-searchable-select > * {
-	text-align: center;
 }
 
 /* Mobile Devices */
@@ -93,15 +140,28 @@ section.search-elements > .custom-searchable-select > * {
 		display: none;
 	}
 	
-	section.entity-container {
-		display:               grid;
-		grid-template-columns: 1fr;
+	section.action-section {
+		display: block;
 	}
 	
-	section.entity-container > a {
-		display:     flex;
-		gap:         var(--element-gap-medium);
-		align-items: center;
+	section.search-elements {
+		display: flex;
+	}
+	
+	section.search-elements > input {
+		flex: 1;
+	}
+	
+	section.search-elements > .custom-searchable-select {
+		display: none;
+	}
+	
+	section.add-entity-section {
+		display: none;
+	}
+	
+	section.recently-added {
+		grid-template-columns: 1fr;
 	}
 	
 	section.entity-container > a > h3 {
@@ -119,14 +179,5 @@ section.search-elements > .custom-searchable-select > * {
 		
 		background: var(--color-section);
 		content:    "\2026";
-	}
-	
-	section.entity-container > a > img {
-		width:  var(--image-size-tiny);
-		height: var(--image-size-tiny);
-	}
-	
-	section.entity-container > a:nth-child(n + 4) {
-		display: none;
 	}
 }

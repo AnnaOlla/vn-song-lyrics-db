@@ -32,6 +32,16 @@ return
 			'character_list'   => 'キャラ',
 			'song_list'        => 'ウタ',
 			'translation_list' => 'ホンヤク'
+		],
+		
+		'add' =>
+		[
+			'heading'   => '貢献',
+			'game'      => 'ゲーム',
+			'album'     => 'アルバム',
+			'artist'    => 'カシュ',
+			'character' => 'キャラ',
+			'button'    => '加える'
 		]
 	],
 	

@@ -32,6 +32,16 @@ return
 			'character_list'   => 'Characters',
 			'song_list'        => 'Songs',
 			'translation_list' => 'Translations'
+		],
+		
+		'add' =>
+		[
+			'heading'   => 'Contribute',
+			'game'      => 'Game',
+			'album'     => 'Album',
+			'artist'    => 'Artist',
+			'character' => 'Character',
+			'button'    => 'Add'
 		]
 	],
 	

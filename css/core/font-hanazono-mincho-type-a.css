@@ -2,7 +2,20 @@
 	font-family: HanazonoMinchoTypeA;
 	src: url('/fonts/hanazono-mincho-type-a.woff2') format('woff2'),
 	     url('/fonts/hanazono-mincho-type-a.ttf') format('truetype');
+	
+	/* Exclude Korean because it is shown as split jamos */
+	unicode-range: U+0000-10FF, U+1200-312F, U+3190-ABFF, U+D7B0-FFFF;
 }
+
+/*
+
+@font-face {
+	font-family: HanazonoMinchoTypeB;
+	src: url('/fonts/hanazono-mincho-type-b.woff2') format('woff2'),
+	     url('/fonts/hanazono-mincho-type-b.ttf') format('truetype');
+}
+
+*/
 
 :root {
 	--font-content: HanazonoMinchoTypeA;

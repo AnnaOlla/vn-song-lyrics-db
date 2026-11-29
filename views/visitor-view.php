@@ -1029,6 +1029,8 @@ class VisitorView extends ErrorView
 	
 	final public function renderHomePage(array $albums, array $lyrics, array $translations): void
 	{
+		$isContributionControlDisabled = Authorizer::isCurrentUserVisitor();
+		
 		$html[] = $this->startRender
 		(
 			title:        __('visitor.home.heading'),
@@ -1048,54 +1050,86 @@ class VisitorView extends ErrorView
 					<p class="home-page-text">'.__('visitor.home.description.three').'</p>
 					<p class="home-page-text">'.__('visitor.home.description.four').'</p>
 				</section>
+				<section class="filler"></section>
 			</section>
 		';
-		/*
-			<section class="search-section">
-				<h2>'.\Localization\HomePage\Search.'</h2>
-				<section class="search-elements">
-					'.$this->createTextInput
-					(
-						attributes:
-						[
-							'name' => 'search',
-							'type' => 'search',
-							'id' => 'search-bar',
-							'placeholder' => \Localization\Controls\SearchPlaceholder
-						]
-					).'
-					'.$this->createSearchableSelect
-					(
-						iteratedOptions:
-						[
-							['toShow' => \Localization\HomePage\SearchAll,             'toSend' => 'entity-list'],
-							['toShow' => \Localization\HomePage\SearchGameList,        'toSend' => 'game-list'],
-							['toShow' => \Localization\HomePage\SearchAlbumList,       'toSend' => 'album-list'],
-							['toShow' => \Localization\HomePage\SearchArtistList,      'toSend' => 'artist-list'],
-							['toShow' => \Localization\HomePage\SearchCharacterList,   'toSend' => 'character-list'],
-							['toShow' => \Localization\HomePage\SearchSongList,        'toSend' => 'song-list'],
-							['toShow' => \Localization\HomePage\SearchTranslationList, 'toSend' => 'translation-list']
-						],
-						selectedOption:          ['toShow' => \Localization\HomePage\SearchAll, 'toSend' => 'entity-list'],
-						addEmptyOption:          false,
-						keyToShownValue:         'toShow',
-						keyToSentValue:          'toSend',
-						attributesForSentInput:  ['id' => 'search-entity-select'],
-						attributesForShownInput: [
-						                              'readonly' => true,
-													  'data-placeholder-filter' => \Localization\Controls\SelectOption
-												 ]
-					).'
-					<button class="custom-button" id="search-bar-button">'.\Localization\Controls\SearchButton.'</button>
-				</section>
-			</section>
-		*/
 		
 		$html[] =
 		'
-			<section>
-				<h2>'.__('visitor.home.recently_added.albums').'</h2>
-				<section class="entity-container">
+			<section class="action-section">
+				<section class="search-section">
+					<h2>'.__('visitor.home.search.heading').'</h2>
+					<section class="search-elements">
+						'.$this->createTextInput
+						(
+							attributes:
+							[
+								'name' => 'search',
+								'type' => 'search',
+								'id' => 'search-bar',
+								'placeholder' => __('base.controls.search.hint')
+							]
+						).'
+						'.$this->createSearchableSelect
+						(
+							iteratedOptions:
+							[
+								['toShow' => __('visitor.home.search.game_list'),        'toSend' => 'game-list'],
+								['toShow' => __('visitor.home.search.album_list'),       'toSend' => 'album-list'],
+								['toShow' => __('visitor.home.search.artist_list'),      'toSend' => 'artist-list'],
+								['toShow' => __('visitor.home.search.character_list'),   'toSend' => 'character-list'],
+								['toShow' => __('visitor.home.search.song_list'),        'toSend' => 'song-list'],
+								['toShow' => __('visitor.home.search.translation_list'), 'toSend' => 'translation-list']
+							],
+							selectedOption:          ['toShow' => __('visitor.home.search.song_list'), 'toSend' => 'song-list'],
+							addEmptyOption:          false,
+							keyToShownValue:         'toShow',
+							keyToSentValue:          'toSend',
+							attributesForSentInput:  ['id' => 'search-entity-select'],
+							attributesForShownInput:
+							[
+								'readonly' => true,
+								'data-placeholder-filter' => __('base.controls.select.hint_idle')
+							]
+						).'
+						<button class="custom-button" id="search-bar-button">'.__('base.controls.button.search').'</button>
+					</section>
+				</section>
+				<section class="add-entity-section">
+					<h2>'.__('visitor.home.add.heading').'</h2>
+					<section class="add-entity-elements">
+						'.$this->createSearchableSelect
+						(
+							iteratedOptions:
+							[
+								['toShow' => __('visitor.home.add.game'),      'toSend' => 'add-game'],
+								['toShow' => __('visitor.home.add.album'),     'toSend' => 'add-album'],
+								['toShow' => __('visitor.home.add.artist'),    'toSend' => 'add-artist'],
+								['toShow' => __('visitor.home.add.character'), 'toSend' => 'add-character']
+							],
+							addEmptyOption:          true,
+							keyToShownValue:         'toShow',
+							keyToSentValue:          'toSend',
+							attributesForSentInput:  ['id' => 'add-entity-select'],
+							attributesForShownInput:
+							[
+								'disabled' => $isContributionControlDisabled,
+								'readonly' => true,
+								'data-placeholder-filter' => __('base.controls.select.hint_idle')
+							]
+						).'
+						<button class="custom-button" id="add-entity-button" '.($isContributionControlDisabled ? 'disabled' : '').'>'.__('visitor.home.add.button').'</button>
+					</section>
+				</section>
+			</section>
+		';
+		
+		$html[] =
+		'
+			<section class="recently-added">
+				<section>
+					<h2>'.__('visitor.home.recently_added.albums').'</h2>
+					<section class="entity-container">
 		';
 		
 		foreach ($albums as $album)
@@ -1111,11 +1145,11 @@ class VisitorView extends ErrorView
 		
 		$html[] =
 		'
+					</section>
 				</section>
-			</section>
-			<section>
-				<h2>'.__('visitor.home.recently_added.lyrics').'</h2>
-				<section class="entity-container">
+				<section>
+					<h2>'.__('visitor.home.recently_added.lyrics').'</h2>
+					<section class="entity-container">
 		';
 		
 		foreach ($lyrics as $lyric)
@@ -1136,11 +1170,11 @@ class VisitorView extends ErrorView
 		
 		$html[] =
 		'
+					</section>
 				</section>
-			</section>
-			<section>
-				<h2>'.__('visitor.home.recently_added.translations').'</h2>
-				<section class="entity-container">
+				<section>
+					<h2>'.__('visitor.home.recently_added.translations').'</h2>
+					<section class="entity-container">
 		';
 		
 		foreach ($translations as $translation)
@@ -1170,13 +1204,14 @@ class VisitorView extends ErrorView
 		
 		$html[] =
 		'
+				</section>
 			</section>
 		</article>
 		';
 		
 		$html[] = $this->endRender
 		(
-			// jsScriptUris: ['/js/home-page.js']
+			jsScriptUris: ['/js/home-page.js']
 		);
 		
 		$this->echoHtml($html);
