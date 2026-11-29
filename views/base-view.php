@@ -909,9 +909,8 @@ HTML;
 		$attributesForShownInput['value']    = $selectedOption[$keyToShownValue];
 		
 		$attributesForSentInput['class'][]  = 'custom-searchable-select-sent-value';
-		$attributesForSentInput['type']     = 'text';
+		$attributesForSentInput['type']     = 'hidden';
 		$attributesForSentInput['value']    = $selectedOption[$keyToSentValue];
-		$attributesForSentInput['tabindex'] = '-1';
 		
 		$html[] = 
 		'
