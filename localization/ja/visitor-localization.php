@@ -15,17 +15,19 @@ return
 			'four'  => 'このウエッブサイトはウィキという百科事典ような所です。誰でも力になることができます。'
 		],
 		
-		'recently_added' =>
+		'recent' =>
 		[
+			'games'        => '最近加えたゲーム',
 			'albums'       => '最近加えたアルバム',
-			'lyrics'       => '最近加えた歌詞',
-			'translations' => '最近加えた翻訳',
+			'artists'      => '最近加えたカシュ',
+			'characters'   => '最近加えたキャラ',
+			'lyrics'       => '最近加えたカシ',
+			'translations' => '最近加えたホンヤク',
 		],
 		
 		'search' =>
 		[
 			'heading'          => '探す',
-			'all'              => 'すべて',
 			'game_list'        => 'ゲーム',
 			'album_list'       => 'アルバム',
 			'artist_list'      => 'カシュ',

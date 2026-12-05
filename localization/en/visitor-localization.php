@@ -15,9 +15,12 @@ return
 			'four'  => 'This website serves as a wiki and every registered user may contribute to it.'
 		],
 		
-		'recently_added' =>
+		'recent' =>
 		[
+			'games'        => 'Recently Added Games',
 			'albums'       => 'Recently Added Albums',
+			'artists'      => 'Recently Added Artists',
+			'characters'   => 'Recently Added Characters',
 			'lyrics'       => 'Recently Added Lyrics',
 			'translations' => 'Recently Added Translations',
 		],
@@ -25,7 +28,6 @@ return
 		'search' =>
 		[
 			'heading'          => 'Search',
-			'all'              => 'All',
 			'game_list'        => 'Games',
 			'album_list'       => 'Albums',
 			'artist_list'      => 'Artists',

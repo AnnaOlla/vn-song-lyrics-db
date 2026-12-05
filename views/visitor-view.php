@@ -1027,7 +1027,15 @@ class VisitorView extends ErrorView
 	//      Home Page      //
 	//---------------------//
 	
-	final public function renderHomePage(array $albums, array $lyrics, array $translations): void
+	final public function renderHomePage
+	(
+		array $games,
+		array $albums,
+		array $artists,
+		array $characters,
+		array $lyrics,
+		array $translations
+	): void
 	{
 		$isContributionControlDisabled = Authorizer::isCurrentUserVisitor();
 		
@@ -1042,7 +1050,7 @@ class VisitorView extends ErrorView
 		'
 		<article>
 			<section class="home-page-heading">
-				<img class="website-mascot" src="/assets/static-images/wee-hagana.png" alt="'.__('visitor.home.hagana_alt_text').'"/>
+				<img class="website-mascot" src="/assets/static-images/wee-hagana.png" alt="'.__('visitor.home.hagana_alt_text').'">
 				<section class="home-page-text">
 					<h1 class="home-page-text">'.__('visitor.home.heading').'</h1>
 					<p class="home-page-text">'.__('visitor.home.description.one').'</p>
@@ -1130,7 +1138,7 @@ class VisitorView extends ErrorView
 		'
 			<section class="recently-added">
 				<section>
-					<h2>'.__('visitor.home.recently_added.albums').'</h2>
+					<h2>'.__('visitor.home.recent.albums').'</h2>
 					<section class="entity-container">
 		';
 		
@@ -1150,7 +1158,7 @@ class VisitorView extends ErrorView
 					</section>
 				</section>
 				<section>
-					<h2>'.__('visitor.home.recently_added.lyrics').'</h2>
+					<h2>'.__('visitor.home.recent.lyrics').'</h2>
 					<section class="entity-container">
 		';
 		
@@ -1175,7 +1183,7 @@ class VisitorView extends ErrorView
 					</section>
 				</section>
 				<section>
-					<h2>'.__('visitor.home.recently_added.translations').'</h2>
+					<h2>'.__('visitor.home.recent.translations').'</h2>
 					<section class="entity-container">
 		';
 		
@@ -1206,6 +1214,67 @@ class VisitorView extends ErrorView
 		
 		$html[] =
 		'
+					</section>
+				</section>
+				<section>
+					<h2>'.__('visitor.home.recent.games').'</h2>
+					<section class="entity-container">
+		';
+		
+		foreach ($games as $game)
+		{
+			$headingLevel = 3;
+			$href = Http::buildPath($this->language, 'game', $game['uri']);
+			
+			$image   = $this->createAlbumImage($game);
+			$heading = $this->createHeading($game['transliterated_name'], $headingLevel);
+			
+			$html[] = '<a href='.htmlspecialchars($href).'>'.$image.$heading.'</a>';
+		}
+		
+		$html[] =
+		'
+					</section>
+				</section>
+				<section>
+					<h2>'.__('visitor.home.recent.artists').'</h2>
+					<section class="entity-container">
+		';
+		
+		foreach ($artists as $artist)
+		{
+			$headingLevel = 3;
+			$href = Http::buildPath($this->language, 'artist', $artist['uri']);
+			
+			$image   = $this->createAlbumImage($artist);
+			$heading = $this->createHeading($artist['transliterated_name'], $headingLevel);
+			
+			$html[] = '<a href='.htmlspecialchars($href).'>'.$image.$heading.'</a>';
+		}
+		
+		$html[] =
+		'
+					</section>
+				</section>
+				<section>
+					<h2>'.__('visitor.home.recent.characters').'</h2>
+					<section class="entity-container">
+		';
+		
+		foreach ($characters as $character)
+		{
+			$headingLevel = 3;
+			$href = Http::buildPath($this->language, 'character', $character['uri']);
+			
+			$image   = $this->createAlbumImage($character);
+			$heading = $this->createHeading($character['transliterated_name'], $headingLevel);
+			
+			$html[] = '<a href='.htmlspecialchars($href).'>'.$image.$heading.'</a>';
+		}
+		
+		$html[] = 
+		'
+					</section>
 				</section>
 			</section>
 		</article>
