@@ -72,44 +72,44 @@ abstract class BaseView
 		$html[] =
 <<<HTML
 <head>
-	<meta charset="UTF-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 	
 	<title>{$title}</title>
-	<meta name="description" content="{$description}" />
-	<meta name="keywords" content="Visual Novels, Music, Soundtrack, Song, OST, Lyrics, Translations" />
+	<meta name="description" content="{$description}">
+	<meta name="keywords" content="Visual Novels, Music, Soundtrack, Song, OST, Lyrics, Translations">
 	
-	<meta property="og:title"            content="{$title}" />
-	<meta property="og:description"      content="{$description}" />
-	<meta property="og:site_name"        content="vn-song-lyrics-db" />
-	<meta property="og:type"             content="website" />
-	<meta property="og:url"              content="{$ogUrl}" />
-	<meta property="og:image"            content="{$ogImageUrl}" />
-	<meta property="og:image:width"      content="1200" />
-	<meta property="og:image:height"     content="630" />
-	<meta property="og:image:alt"        content="Hagana of World End Economica" />
-	<meta property="og:locale"           content="en_US" />
-	<meta property="og:locale:alternate" content="ru_RU" />
-	<meta property="og:locale:alternate" content="ja_JP" />
+	<meta property="og:title"            content="{$title}">
+	<meta property="og:description"      content="{$description}">
+	<meta property="og:site_name"        content="vn-song-lyrics-db">
+	<meta property="og:type"             content="website">
+	<meta property="og:url"              content="{$ogUrl}">
+	<meta property="og:image"            content="{$ogImageUrl}">
+	<meta property="og:image:width"      content="1200">
+	<meta property="og:image:height"     content="630">
+	<meta property="og:image:alt"        content="Hagana of World End Economica">
+	<meta property="og:locale"           content="en_US">
+	<meta property="og:locale:alternate" content="ru_RU">
+	<meta property="og:locale:alternate" content="ja_JP">
 	
-	<meta name="robots"          content="{$index}" />
-	<meta name="robots"          content="{$follow}" />
-	<meta name="robots"          content="noai" />
-	<meta name="robots"          content="noimageai" />
-	<meta name="CCBot"           content="nofollow" />
-	<meta name="tdm-reservation" content="1" />
+	<meta name="robots"          content="{$index}">
+	<meta name="robots"          content="{$follow}">
+	<meta name="robots"          content="noai">
+	<meta name="robots"          content="noimageai">
+	<meta name="CCBot"           content="nofollow">
+	<meta name="tdm-reservation" content="1">
 	
-	<link rel="canonical"                      href="{$canonicalUrl}" />
-	<link rel="alternate" hreflang="en"        href="{$alternateRefEn}" />
-	<link rel="alternate" hreflang="ru"        href="{$alternateRefRu}" />
-	<link rel="alternate" hreflang="ja"        href="{$alternateRefJa}" />
-	<link rel="alternate" hreflang="x-default" href="{$alternateRefEn}" />
+	<link rel="canonical"                      href="{$canonicalUrl}">
+	<link rel="alternate" hreflang="en"        href="{$alternateRefEn}">
+	<link rel="alternate" hreflang="ru"        href="{$alternateRefRu}">
+	<link rel="alternate" hreflang="ja"        href="{$alternateRefJa}">
+	<link rel="alternate" hreflang="x-default" href="{$alternateRefEn}">
 	
-	<link rel="icon"             sizes="96x96"   type="image/png"     href="/favicon-96x96.png"  />
-	<link rel="icon"                             type="image/svg+xml" href="/favicon.svg" />
-	<link rel="shortcut icon"                                         href="/favicon.ico" />
-	<link rel="apple-touch-icon" sizes="180x180"                      href="/apple-touch-icon.png" />
-	<link rel="manifest"                                              href="/site.webmanifest" />
+	<link rel="icon"             sizes="96x96"   type="image/png"     href="/favicon-96x96.png">
+	<link rel="icon"                             type="image/svg+xml" href="/favicon.svg">
+	<link rel="shortcut icon"                                         href="/favicon.ico">
+	<link rel="apple-touch-icon" sizes="180x180"                      href="/apple-touch-icon.png">
+	<link rel="manifest"                                              href="/site.webmanifest">
 
 
 HTML;
@@ -134,7 +134,7 @@ HTML;
 		{
 			$html[] =
 <<<HTML
-	<link type="text/css" rel="stylesheet" href="{$cssSheetUri}?v={$this->getTimestamp($cssSheetUri)}" nonce="{$this->nonce}"/>
+	<link type="text/css" rel="stylesheet" href="{$cssSheetUri}?v={$this->getTimestamp($cssSheetUri)}" nonce="{$this->nonce}">
 
 HTML;
 		}
@@ -143,7 +143,7 @@ HTML;
 		{
 			$html[] =
 <<<HTML
-	<script src="{$jsScriptUri}?v={$this->getTimestamp($jsScriptUri)}" nonce="{$this->nonce}"/></script>
+	<script src="{$jsScriptUri}?v={$this->getTimestamp($jsScriptUri)}" nonce="{$this->nonce}"></script>
 
 HTML;
 		}
@@ -562,7 +562,7 @@ HTML;
 		string $alt = ""
 	): string
 	{
-		return '<img src="'.htmlspecialchars($src).'?v='.$this->getTimestamp($src).'" alt="'.htmlspecialchars($alt).'"/>';
+		return '<img src="'.htmlspecialchars($src).'?v='.$this->getTimestamp($src).'" alt="'.htmlspecialchars($alt).'">';
 	}
 	
 	private function createEntityImage
@@ -765,7 +765,7 @@ HTML;
 		else
 			$span = '';
 		
-		$input = '<span class="custom-checkbox-button">　</span><input '.Http::buildAttributes($attributes).' />';
+		$input = '<span class="custom-checkbox-button">　</span><input '.Http::buildAttributes($attributes).'>';
 		
 		if ($isLabelBefore)
 			return '<label class="custom-checkbox">'.$span.$input.'</label>';
@@ -784,7 +784,7 @@ HTML;
 			'placeholder' => \Localization\Controls\FilterPage
 		];
 		
-		return '<input '.Http::buildAttributes($attributes).' />';
+		return '<input '.Http::buildAttributes($attributes).'>';
 	}
 	*/
 	
@@ -808,7 +808,7 @@ HTML;
 		return
 		'
 		<label class="custom-fileupload">
-			<input '.Http::buildAttributes($attributes).' />
+			<input '.Http::buildAttributes($attributes).'>
 			<section '.Http::buildAttributes($attributes2).'>'.__('base.controls.fileupload.hint_idle').'</section>
 		</label>
 		';
@@ -914,8 +914,8 @@ HTML;
 		$html[] = 
 		'
 			<label class="custom-searchable-select">
-				<input '.Http::buildAttributes($attributesForSentInput).' />
-				<input '.Http::buildAttributes($attributesForShownInput).' />
+				<input '.Http::buildAttributes($attributesForSentInput).'>
+				<input '.Http::buildAttributes($attributesForShownInput).'>
 				<ul class="custom-searchable-select-option-container" tabindex="-1">
 		';
 		
@@ -1007,7 +1007,7 @@ HTML;
 		$attributes['value']   = __($label);
 		$attributes['class'][] = 'custom-button';
 		
-		return '<input '.Http::buildAttributes($attributes).'/>';
+		return '<input '.Http::buildAttributes($attributes).'>';
 	}
 	
 	final protected function createHiddenInput
@@ -1017,7 +1017,7 @@ HTML;
 	{
 		$attributes['type'] = 'hidden';
 		
-		return '<input '.Http::buildAttributes($attributes).'/>';
+		return '<input '.Http::buildAttributes($attributes).'>';
 	}
 	
 	final protected function createTextarea
@@ -1042,7 +1042,7 @@ HTML;
 		$attributes['class'][]     = 'captcha-input';
 		$attributes['placeholder'] = 'code:';
 		
-		return '<input '.Http::buildAttributes($attributes).' />';
+		return '<input '.Http::buildAttributes($attributes).'>';
 	}
 	
 	final protected function createCaptchaImage
@@ -1055,7 +1055,7 @@ HTML;
 		$attributes['alt']     = 'captcha';
 		$attributes['class'][] = 'captcha-image';
 		
-		return '<img '.Http::buildAttributes($attributes).' />';
+		return '<img '.Http::buildAttributes($attributes).'>';
 	}
 	
 	final protected function createTextInput
@@ -1066,7 +1066,7 @@ HTML;
 		$attributes['type']    = 'text';
 		$attributes['class'][] = 'custom-input';
 		
-		return '<input '.Http::buildAttributes($attributes).' />';
+		return '<input '.Http::buildAttributes($attributes).'>';
 	}
 	
 	final protected function createUsernameInput
@@ -1080,7 +1080,7 @@ HTML;
 		$attributes['maxlength'] = self::ACCOUNT_DATA_MAX_LENGTH;
 		$attributes['class'][]   = 'custom-input';
 		
-		return '<input '.Http::buildAttributes($attributes).' />';
+		return '<input '.Http::buildAttributes($attributes).'>';
 	}
 	
 	final protected function createPasswordInput
@@ -1094,7 +1094,7 @@ HTML;
 		$attributes['maxlength'] = self::ACCOUNT_DATA_MAX_LENGTH;
 		$attributes['class'][]   = 'custom-input';
 		
-		return '<input '.Http::buildAttributes($attributes).' />';
+		return '<input '.Http::buildAttributes($attributes).'>';
 	}
 	
 	final protected function createEmailInput
@@ -1107,7 +1107,7 @@ HTML;
 		$attributes['maxlength'] = self::ACCOUNT_DATA_MAX_LENGTH;
 		$attributes['class'][]   = 'custom-input';
 		
-		return '<input '.Http::buildAttributes($attributes).' />';
+		return '<input '.Http::buildAttributes($attributes).'>';
 	}
 	
 	final protected function createUrlInput
@@ -1118,7 +1118,7 @@ HTML;
 		$attributes['type']    = 'url';
 		$attributes['class'][] = 'custom-input';
 		
-		return '<input '.Http::buildAttributes($attributes).' />';
+		return '<input '.Http::buildAttributes($attributes).'>';
 	}
 	
 	final protected function createFillerSection(): string
