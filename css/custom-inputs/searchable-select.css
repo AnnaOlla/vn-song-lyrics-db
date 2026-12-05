@@ -3,6 +3,9 @@
 	
 	display:    inline-block;
 	box-sizing: border-box;
+	
+	padding: 0;
+	margin: 0;
 }
 
 .custom-searchable-select-shown-value {
@@ -148,11 +151,14 @@
 	border-bottom-left-radius: var(--size-border-radius);
 	outline:                   var(--size-border-width) solid var(--color-select-option);
 	outline-offset:            calc(-1 * var(--size-border-width));
-	
-	list-style-type:           none;
 }
 
 .custom-searchable-select-option {
+	display: block;
+	
+	padding: 0;
+	margin: 0;
+	
 	background-color: var(--color-select-option);
 	
 	cursor: pointer;
@@ -192,6 +198,10 @@
 
 .custom-searchable-select-option-shown-value,
 .custom-searchable-select-option-shown-hint {
+	display: block;
+	padding: 0;
+	margin: 0;
+	
 	width:      100%;
 	height:     1lh;
 	box-sizing: border-box;

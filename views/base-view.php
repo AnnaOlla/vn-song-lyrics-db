@@ -913,10 +913,10 @@ HTML;
 		
 		$html[] = 
 		'
-			<label class="custom-searchable-select">
+			<span class="custom-searchable-select">
 				<input '.Http::buildAttributes($attributesForSentInput).'>
 				<input '.Http::buildAttributes($attributesForShownInput).'>
-				<ul class="custom-searchable-select-option-container" tabindex="-1">
+				<span class="custom-searchable-select-option-container" tabindex="-1">
 		';
 		
 		foreach ($iteratedOptions as $iteratedOption)
@@ -925,28 +925,28 @@ HTML;
 			
 			$html[] =
 			'
-					<li class="custom-searchable-select-option" value="'.htmlspecialchars($iteratedOption[$keyToSentValue] ?? '').'" '.$disabled.' tabindex="-1">
-						<section class="custom-searchable-select-option-shown-value">'.htmlspecialchars($iteratedOption[$keyToShownValue] ?? '').'</section>
+					<span class="custom-searchable-select-option" data-value="'.htmlspecialchars($iteratedOption[$keyToSentValue] ?? '').'" '.$disabled.' tabindex="-1">
+						<span class="custom-searchable-select-option-shown-value">'.htmlspecialchars($iteratedOption[$keyToShownValue] ?? '').'</span>
 			';
 			
 			foreach ($keysToShownHints as $keyToShownHint)
 			{
 				$html[] =
 				'
-						<section class="custom-searchable-select-option-shown-hint">'.htmlspecialchars($iteratedOption[$keyToShownHint] ?? '').'</section>
+						<span class="custom-searchable-select-option-shown-hint">'.htmlspecialchars($iteratedOption[$keyToShownHint] ?? '').'</span>
 				';
 			}
 			
 			$html[] =
 			'
-					</li>
+					</span>
 			';
 		}
 		
 		$html[] = 
 		'
-				</ul>
-			</label>
+				</span>
+			</span>
 		';
 		
 		return implode($html);

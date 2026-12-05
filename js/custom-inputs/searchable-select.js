@@ -67,7 +67,7 @@ function customSearchableSelectOnBlur(e) {
 	
 	if (clickedElement !== null && clickedElement.parentElement === optionList && !clickedElement.hasAttribute('disabled')) {
 		actualInput.value = clickedElement.children[0].innerText;
-		hiddenInput.value = clickedElement.getAttribute('value');
+		hiddenInput.value = clickedElement.getAttribute('data-value');
 		
 		emulateEvent(hiddenInput, 'change');
 	} else if (clickedElement === optionList) {
