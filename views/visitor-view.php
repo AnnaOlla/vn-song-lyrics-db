@@ -2201,8 +2201,8 @@ class VisitorView extends ErrorView
 					'delete-lyrics',
 					'report-lyrics',
 					__('visitor.lyrics.controls.lyrics.edit'),
-					__('visitor.lyrics.controls.lyrics.report'),
-					__('visitor.lyrics.controls.lyrics.delete')
+					__('visitor.lyrics.controls.lyrics.delete'),
+					__('visitor.lyrics.controls.lyrics.report')
 				).'
 			</section>
 		</article>
@@ -2300,8 +2300,8 @@ class VisitorView extends ErrorView
 					'delete',
 					'report',
 					__('visitor.lyrics.controls.translation.edit'),
-					__('visitor.lyrics.controls.translation.report'),
-					__('visitor.lyrics.controls.translation.delete')
+					__('visitor.lyrics.controls.translation.delete'),
+					__('visitor.lyrics.controls.translation.report')
 				).'
 				'.$this->createEntityControlBlock
 				(
@@ -2313,8 +2313,8 @@ class VisitorView extends ErrorView
 					'delete-lyrics',
 					'report-lyrics',
 					__('visitor.lyrics.controls.lyrics.edit'),
-					__('visitor.lyrics.controls.lyrics.report'),
-					__('visitor.lyrics.controls.lyrics.delete')
+					__('visitor.lyrics.controls.lyrics.delete'),
+					__('visitor.lyrics.controls.lyrics.report')
 				).'
 			</section>
 		</article>
