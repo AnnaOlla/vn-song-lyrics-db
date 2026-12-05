@@ -1115,6 +1115,8 @@ class VisitorView extends ErrorView
 							[
 								'disabled' => $isContributionControlDisabled,
 								'readonly' => true,
+								'placeholder'             => __('base.controls.select.hint_idle'),
+								'data-placeholder-select' => __('base.controls.select.hint_idle'),
 								'data-placeholder-filter' => __('base.controls.select.hint_idle')
 							]
 						).'
