@@ -1226,7 +1226,7 @@ class VisitorView extends ErrorView
 			$headingLevel = 3;
 			$href = Http::buildPath($this->language, 'game', $game['uri']);
 			
-			$image   = $this->createAlbumImage($game);
+			$image   = $this->createGameImage($game);
 			$heading = $this->createHeading($game['transliterated_name'], $headingLevel);
 			
 			$html[] = '<a href='.htmlspecialchars($href).'>'.$image.$heading.'</a>';
@@ -1246,7 +1246,7 @@ class VisitorView extends ErrorView
 			$headingLevel = 3;
 			$href = Http::buildPath($this->language, 'artist', $artist['uri']);
 			
-			$image   = $this->createAlbumImage($artist);
+			$image   = $this->createArtistImage($artist);
 			$heading = $this->createHeading($artist['transliterated_name'], $headingLevel);
 			
 			$html[] = '<a href='.htmlspecialchars($href).'>'.$image.$heading.'</a>';
@@ -1266,7 +1266,7 @@ class VisitorView extends ErrorView
 			$headingLevel = 3;
 			$href = Http::buildPath($this->language, 'character', $character['uri']);
 			
-			$image   = $this->createAlbumImage($character);
+			$image   = $this->createCharacterImage($character);
 			$heading = $this->createHeading($character['transliterated_name'], $headingLevel);
 			
 			$html[] = '<a href='.htmlspecialchars($href).'>'.$image.$heading.'</a>';

@@ -2049,6 +2049,27 @@ class VisitorModel extends ErrorModel
 		return $language;
 	}
 	
+	final public function getLastAddedGames(int $count): array
+	{
+		$stmt = $this->pdo->query
+		(
+			'
+			SELECT
+				g.transliterated_name,
+				g.is_image_uploaded,
+				g.uri
+			FROM
+				games AS g
+			ORDER BY
+				g.timestamp_added DESC
+			LIMIT '.$count.'
+			'
+		);
+		
+		$games = $stmt->fetchAll(PDO::FETCH_ASSOC);
+		return $games;
+	}
+	
 	final public function getLastAddedAlbums(int $count): array
 	{
 		$stmt = $this->pdo->query
@@ -2068,6 +2089,48 @@ class VisitorModel extends ErrorModel
 		
 		$albums = $stmt->fetchAll(PDO::FETCH_ASSOC);
 		return $albums;
+	}
+	
+	final public function getLastAddedArtists(int $count): array
+	{
+		$stmt = $this->pdo->query
+		(
+			'
+			SELECT
+				a.transliterated_name,
+				a.is_image_uploaded,
+				a.uri
+			FROM
+				artists AS a
+			ORDER BY
+				a.timestamp_added DESC
+			LIMIT '.$count.'
+			'
+		);
+		
+		$artists = $stmt->fetchAll(PDO::FETCH_ASSOC);
+		return $artists;
+	}
+	
+	final public function getLastAddedCharacters(int $count): array
+	{
+		$stmt = $this->pdo->query
+		(
+			'
+			SELECT
+				c.transliterated_name,
+				c.is_image_uploaded,
+				c.uri
+			FROM
+				characters AS c
+			ORDER BY
+				c.timestamp_added DESC
+			LIMIT '.$count.'
+			'
+		);
+		
+		$characters = $stmt->fetchAll(PDO::FETCH_ASSOC);
+		return $characters;
 	}
 	
 	final public function getLastAddedLyrics(int $count): array
@@ -2101,7 +2164,7 @@ class VisitorModel extends ErrorModel
 		return $lyrics;
 	}
 	
-	final public function getLastAddedTranslations(int $count): array
+	final public function getLastAddedTranslations(int $count, bool $includeRomanizations): array
 	{
 		$stmt = $this->pdo->query
 		(
@@ -2124,6 +2187,8 @@ class VisitorModel extends ErrorModel
 				albums AS a
 			ON
 				s.album_id = a.id
+			WHERE
+				t.language_id <> (SELECT l.id FROM languages AS l WHERE l.own_name = "Romanization")
 			ORDER BY
 				t.timestamp_added DESC
 			LIMIT '.$count.'

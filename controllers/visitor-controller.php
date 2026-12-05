@@ -319,11 +319,14 @@ class VisitorController extends ErrorController
 	{
 		$count = 3;
 		
+		$games         = $this->model->getLastAddedGames($count);
 		$albums        = $this->model->getLastAddedAlbums($count);
+		$artists       = $this->model->getLastAddedArtists($count);
+		$characters    = $this->model->getLastAddedCharacters($count);
 		$lyrics        = $this->model->getLastAddedLyrics($count);
-		$translations  = $this->model->getLastAddedTranslations($count);
+		$translations  = $this->model->getLastAddedTranslations($count, false);
 		
-		$this->view->renderHomePage($albums, $lyrics, $translations);
+		$this->view->renderHomePage($games, $albums, $artists, $characters, $lyrics, $translations);
 	}
 	
 	final public function handleGameListPage(): void
