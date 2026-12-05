@@ -971,7 +971,7 @@ class VisitorView extends ErrorView
 			if ($line !== '')
 				$html[] = '<span class="text-line">'.$this->createMarkupLine($line, $noteFrom, $noteTo, $noteClass).'</span>';
 			else
-				$html[] = '<br/>';
+				$html[] = '<br>';
 		}
 		
 		return implode($html);
@@ -2709,13 +2709,13 @@ class VisitorView extends ErrorView
 				<h1>'.__('visitor.about.heading').'</h1>
 				<h2>'.__('visitor.about.subheading1').'</h2>
 				<p>'.__('visitor.about.subtext1').'</p>
-				<br/>
+				<br>
 				<h2>'.__('visitor.about.subheading2').'</h2>
 				<p>'.__('visitor.about.subtext2').'</p>
-				<br/>
+				<br>
 				<h2>'.__('visitor.about.subheading3').'</h2>
 				<p>'.__('visitor.about.subtext3').'</p>
-				<br/>
+				<br>
 				<h2>'.__('visitor.about.subheading4').'</h2>
 				<p>'.__('visitor.about.subtext4').'</p>
 			</section>
@@ -2740,9 +2740,9 @@ class VisitorView extends ErrorView
 			<section>
 				<h1>'.__('visitor.policy.heading').'</h1>
 				<p>'.__('visitor.policy.description').'</p>
-				<br/>
+				<br>
 				<h2>'.__('visitor.policy.warning').'</h2>
-				<br/>
+				<br>
 				<h2>'.__('visitor.policy.content_policy.heading').'</h2>
 				<p>'.__('visitor.policy.content_policy.one').'</p>
 				<p>'.__('visitor.policy.content_policy.two').'</p>
@@ -2754,16 +2754,16 @@ class VisitorView extends ErrorView
 				<p>'.__('visitor.policy.content_policy.eight').'</p>
 				<p>'.__('visitor.policy.content_policy.nine').'</p>
 				<p>'.__('visitor.policy.content_policy.ten').'</p>
-				<br/>
+				<br>
 				<h2>'.__('visitor.policy.content_warning.heading').'</h2>
 				<p>'.__('visitor.policy.content_warning.one').'</p>
 				<p>'.__('visitor.policy.content_warning.two').'</p>
 				<p>'.__('visitor.policy.content_warning.three').'</p>
-				<br/>
+				<br>
 				<h2>'.__('visitor.policy.rightholder.heading').'</h2>
 				<p>'.__('visitor.policy.rightholder.one').'</p>
 				<p>'.__('visitor.policy.rightholder.two').'</p>
-				<br/>
+				<br>
 				<h2>'.__('visitor.policy.privacy_policy.heading').'</h2>
 				<p>'.__('visitor.policy.privacy_policy.one').'</p>
 				<p>'.__('visitor.policy.privacy_policy.two').'</p>
@@ -2771,7 +2771,7 @@ class VisitorView extends ErrorView
 				<p>'.__('visitor.policy.privacy_policy.four').'</p>
 				<p>'.__('visitor.policy.privacy_policy.five').'</p>
 				<p>'.__('visitor.policy.privacy_policy.six').'</p>
-				<br/>
+				<br>
 				<p>'.__('visitor.policy.last_updated').'</p>
 				<p>'.__('visitor.policy.timezone').'</p>
 			</section>
@@ -2805,13 +2805,13 @@ class VisitorView extends ErrorView
 				<p>'.__('visitor.rules.behavior.five', ['writing_guide' => $guide]).'</p>
 				<p>'.__('visitor.rules.behavior.six').'</p>
 				<p>'.__('visitor.rules.behavior.seven').'</p>
-				<br/>
+				<br>
 				<h2>'.__('visitor.rules.publication.heading').'</h2>
 				<p>'.__('visitor.rules.publication.one').'</p>
 				<p>'.__('visitor.rules.publication.two').'</p>
 				<p>'.__('visitor.rules.publication.three').'</p>
 				<p>'.__('visitor.rules.publication.four').'</p>
-				<br/>
+				<br>
 				<h2>'.__('visitor.rules.access.heading').'</h2>
 				<p>'.__('visitor.rules.access.one').'</p>
 				<p>'.__('visitor.rules.access.two').'</p>
@@ -2821,7 +2821,7 @@ class VisitorView extends ErrorView
 				<p>'.__('visitor.rules.access.six').'</p>
 				<p>'.__('visitor.rules.access.seven').'</p>
 				<p>'.__('visitor.rules.access.eight').'</p>
-				<br/>
+				<br>
 				<p>'.__('visitor.rules.last_updated').'</p>
 				<p>'.__('visitor.rules.timezone').'</p>
 			</section>
@@ -2856,7 +2856,7 @@ class VisitorView extends ErrorView
 				<p>- <a href="#formatting">'.__('visitor.writing_guide.formatting.heading').'</a></p>
 				<p>- <a href="#useful-links">'.__('visitor.writing_guide.useful_links.heading').'</a></p>
 				<p>- <a href="#captcha">'.__('visitor.writing_guide.captcha.heading').'</a></p>
-				<br/>
+				<br>
 				
 				<h2 id="lyrics">'.__('visitor.writing_guide.lyrics.heading').'</h2>
 				<p>'.__('visitor.writing_guide.lyrics.one').'</p>
@@ -2869,7 +2869,7 @@ class VisitorView extends ErrorView
 				<p>'.__('visitor.writing_guide.lyrics.eight').'</p>
 				<p>'.__('visitor.writing_guide.lyrics.nine').'</p>
 				<p>'.__('visitor.writing_guide.lyrics.ten').'</p>
-				<br/>
+				<br>
 				
 				<h2 id="translation">'.__('visitor.writing_guide.translation.heading').'</h2>
 				<p>'.__('visitor.writing_guide.translation.introduction').'<p>
@@ -2881,7 +2881,7 @@ class VisitorView extends ErrorView
 				<p>'.__('visitor.writing_guide.translation.advise.six').'</p>
 				<p>'.__('visitor.writing_guide.translation.advise.seven').'</p>
 				<p>'.__('visitor.writing_guide.translation.advise.eight').'</p>
-				<br/>
+				<br>
 				
 				<p>'.__('visitor.writing_guide.translation.recommendations.one').'</p>
 				<p>'.__('visitor.writing_guide.translation.recommendations.two').'</p>
@@ -2891,25 +2891,25 @@ class VisitorView extends ErrorView
 				<p>'.__('visitor.writing_guide.translation.recommendations.six').'</p>
 				<p>'.__('visitor.writing_guide.translation.recommendations.seven').'</p>
 				<p>'.__('visitor.writing_guide.translation.recommendations.eight').'</p>
-				<br/>
+				<br>
 				
 				<h2 id="romanization">'.__('visitor.writing_guide.romanization.heading').'</h2>
 				<p>'.__('visitor.writing_guide.romanization.introduction.one').'</p>
 				<p>'.__('visitor.writing_guide.romanization.introduction.two').'</p>
 				<p>'.__('visitor.writing_guide.romanization.introduction.three').'</p>
-				<br/>
+				<br>
 				
 				<h3>'.__('visitor.writing_guide.romanization.allowed_symbols.heading').'</h3>
 				<p>'.__('visitor.writing_guide.romanization.allowed_symbols.description').'</p>
-				<br/>
+				<br>
 				
 				<h3>'.__('visitor.writing_guide.romanization.name_order.heading').'</h3>
 				<p>'.__('visitor.writing_guide.romanization.name_order.description').'</p>
-				<br/>
+				<br>
 				
 				<h3>'.__('visitor.writing_guide.romanization.capitalization.heading').'</h3>
 				<p>'.__('visitor.writing_guide.romanization.capitalization.description').'</p>
-				<br/>
+				<br>
 				
 				<h3>'.__('visitor.writing_guide.romanization.conversion.heading').'</h3>
 				<section class="table-wrapper">
@@ -3178,7 +3178,7 @@ class VisitorView extends ErrorView
 				<p>4. 私<span class="highlight">は</span>、私<span class="highlight">へ</span>　→　watashi <span class="highlight">wa</span>, watashi <span class="highlight">e</span></p>
 				<p>5. おお、おう、えい　→　oo, ou, ei</p>
 				<p>6. カタカナ ＝ ひらがな</p>
-				<br/>
+				<br>
 				
 				<h3>'.__('visitor.writing_guide.romanization.transliterating.heading').'</h3>
 				<p>'.__('visitor.writing_guide.romanization.transliterating.description.one').'</p>
@@ -3192,7 +3192,7 @@ class VisitorView extends ErrorView
 				<p>---- 「<span class="highlight">love-love</span>」は英語の言葉。　→　"<span class="highlight">LOVE-LOVE</span>" wa eigo no kotoba.</p>
 				<p>---- 「<span class="highlight">любовь-морковь</span>」はロシア語の言葉。　→　"<span class="highlight">ЛЮБОВЬ-МОРКОВЬ</span>" wa roshiago no kotoba.</p>
 				<p>---- らぶらぶ ＝ ラブラブ ≉ love-love</p>
-				<br/>
+				<br>
 				
 				<h3>'.__('visitor.writing_guide.romanization.together_or_apart.heading').'</h3>
 				<p>1. <span class="highlight">こ…、そ…、あ…、ど…</span>： '.__('visitor.writing_guide.romanization.together_or_apart.together').'</p>
@@ -3284,7 +3284,7 @@ class VisitorView extends ErrorView
 				<p>---- 歩いてく　→　aruiteku</p>
 				<p>---- 見てる　→　miteru</p>
 				<p>---- 見てた　→　miteta</p>
-				<br/>
+				<br>
 				
 				<h3>'.__('visitor.writing_guide.romanization.other_rules.heading').'</h3>
 				<p>1. <span class="highlight">'.__('visitor.writing_guide.romanization.other_rules.special_readings').'</span></p>
@@ -3296,7 +3296,7 @@ class VisitorView extends ErrorView
 				<p>3. <span class="highlight">'.__('visitor.writing_guide.romanization.other_rules.punctuation').'</span></p>
 				<p>---- '.__('visitor.writing_guide.romanization.other_rules.asian').'「日本語、『引用符』」。　→　"Nihongo, \'In\'youfu\'".</p>
 				<p>---- '.__('visitor.writing_guide.romanization.other_rules.european').'“English, ‘quotation marks’”.　→　"ENGLISH, \'QUOTATION MARKS\'".</p>
-				<br/>
+				<br>
 				
 				<h2 id="formatting">'.__('visitor.writing_guide.formatting.heading').'<a class="note" href="#formatting-note">[1]</a></h2>
 				<p>'.__('visitor.writing_guide.formatting.introduction.one').'</p>
@@ -3327,7 +3327,7 @@ class VisitorView extends ErrorView
 				<p>'.__('visitor.writing_guide.formatting.restrictions.four').'</p>
 				<p>'.__('visitor.writing_guide.formatting.restrictions.five').'</p>
 				<p>'.__('visitor.writing_guide.formatting.restrictions.six').'</p>
-				<br/>
+				<br>
 				
 				<h2 id="useful-links">'.__('visitor.writing_guide.useful_links.heading').'</h2>
 				<p>'.__('visitor.writing_guide.useful_links.vndb').'<a href="https://vndb.org" target="_blank">https://vndb.org</a></p>
@@ -3336,7 +3336,7 @@ class VisitorView extends ErrorView
 				<p>'.__('visitor.writing_guide.useful_links.jisho').'<a href="https://jisho.org" target="_blank">https://jisho.org</a></p>
 				<p>'.__('visitor.writing_guide.useful_links.jpdb').'<a href="https://jpdb.io" target="_blank">https://jpdb.io</a></p>
 				<p>'.__('visitor.writing_guide.useful_links.kotobank').'<a href="https://kotobank.jp" target="_blank">https://kotobank.jp</a></p>
-				<br/>
+				<br>
 				
 				<h2 id="captcha">'.__('visitor.writing_guide.captcha.heading').'</h2>
 				<section>
@@ -3375,13 +3375,13 @@ class VisitorView extends ErrorView
 					
 					<span class="text-line">例えば、コメントを書いてほしいなら</span>
 					<span class="text-line">以下の通りでリリックを飾ってください</span>
-					<br/>
+					<br>
 					
 					<span class="text-line">「いろは」は分かりにくい歌{nt}1{/nt}</span>
-					<br/>
+					<br>
 					
 					<span class="text-line">ｗｉｋｉｐｅｄｉａ{nt}2{/nt}で見つかった歌は：</span>
-					<br/>
+					<br>
 					
 					<span class="text-line">{cl #FF0000}いろはにほへと{/cl}</span>
 					<span class="text-line">{cl #FF7F00}ちりぬるをわ{/cl}か</span>
@@ -3390,12 +3390,12 @@ class VisitorView extends ErrorView
 					<span class="text-line">やま{cl #0000FF}けふこ{/cl}えて</span>
 					<span class="text-line">あさ{cl #4B0082}きゆ{/cl}めみし</span>
 					<span class="text-line">ゑひも{cl #9400D3}せ{/cl}す……</span>
-					<br/>
+					<br>
 					
 					<span class="text-line">あらら、歌のテキストに漢字がない！</span>
 					<span class="text-line">どうすればいいかなあ？</span>
 					<span class="text-line">あ、いい考えがあるわ。</span>
-					<br/>
+					<br>
 					
 					<span class="text-line">フリガナは</span>
 					<span class="text-line">…難しい漢字と…</span>
@@ -3411,13 +3411,13 @@ class VisitorView extends ErrorView
 					
 					<span class="text-line">例えば、コメントを書いてほしいなら</span>
 					<span class="text-line">以下の通りでリリックを飾ってください</span>
-					<br/>
+					<br>
 					
 					<span class="text-line">「いろは」は分かりにくい歌<a class="note-small" id="lyrics-reference-1" href="#lyrics-note-1">[1]</a></span>
-					<br/>
+					<br>
 					
 					<span class="text-line">ｗｉｋｉｐｅｄｉａ<a class="note-small" id="lyrics-reference-2" href="#lyrics-note-2">[2]</a>で見つかった歌は：</span>
-					<br/>
+					<br>
 					
 					<span class="text-line"><span style="color: #FF0000">いろはにほへと</span></span>
 					<span class="text-line"><span style="color: #FF7F00">ちりぬるをわ</span>か</span>
@@ -3426,12 +3426,12 @@ class VisitorView extends ErrorView
 					<span class="text-line">やま<span style="color: #0000FF">けふこ</span>えて</span>
 					<span class="text-line">あさ<span style="color: #4B0082">きゆ</span>めみし</span>
 					<span class="text-line">ゑひも<span style="color: #9400D3">せ</span>す……</span>
-					<br/>
+					<br>
 					
 					<span class="text-line">あらら、歌のテキストに漢字がない！</span>
 					<span class="text-line">どうすればいいかなあ？</span>
 					<span class="text-line">あ、いい考えがあるわ。</span>
-					<br/>
+					<br>
 					
 					<span class="text-line">フリガナは</span>
 					<span class="text-line">…難しい漢字と…</span>

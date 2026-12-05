@@ -24,16 +24,16 @@ class AdministratorView extends ContributorView
 				
 				<h2>'.__('administrator.control_panel.maintenance.heading').'</h2>
 				<p><a href="/en/control-panel/switch-maintenance-mode">'.$maintenance.'</a></p>
-				<br/>
+				<br>
 				
 				<h2>'.__('administrator.control_panel.add.heading').'</h2>
 				<p><a href="/en/control-panel/add-language">'.__('administrator.control_panel.add.language').'</a></p>
-				<br/>
+				<br>
 				
 				<h2>'.__('administrator.control_panel.view.heading').'</h2>
 				<p><a href="/en/control-panel/report-list">'.__('administrator.control_panel.view.report_list').'</a></p>
 				<p><a href="/en/control-panel/user-list">'.__('administrator.control_panel.view.user_list').'</a></p>
-				<br/>
+				<br>
 				
 				<h2>'.__('administrator.control_panel.check.heading').'</h2>
 				<p><a href="/en/control-panel/unchecked-game-list">'.__('administrator.control_panel.check.game_list').'</a></p>
@@ -42,7 +42,7 @@ class AdministratorView extends ContributorView
 				<p><a href="/en/control-panel/unchecked-character-list">'.__('administrator.control_panel.check.character_list').'</a></p>
 				<p><a href="/en/control-panel/unchecked-song-list">'.__('administrator.control_panel.check.song_list').'</a></p>
 				<p><a href="/en/control-panel/unchecked-translation-list">'.__('administrator.control_panel.check.translation_list').'</a></p>
-				<br/>
+				<br>
 				
 				<h2>'.__('administrator.control_panel.update_sitemap.heading').'</h2>
 				<p><a href="/en/control-panel/update-static-pages-sitemap">'.__('administrator.control_panel.update_sitemap.static_list').'</a></p>
@@ -199,7 +199,7 @@ class AdministratorView extends ContributorView
 			
 			$lines = explode("\n", $report['message']);
 			foreach ($lines as $line)
-				$html[] = htmlspecialchars($line).'<br/>';
+				$html[] = htmlspecialchars($line).'<br>';
 			
 			$html[] =
 			'
