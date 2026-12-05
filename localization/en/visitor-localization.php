@@ -272,7 +272,7 @@ return
 			'furigana' =>
 			[
 				'name' => 'Furigana',
-				'show' => 'On',
+				'show' => 'Ambiguous Readings',
 				'hide' => 'Off'
 			],
 			

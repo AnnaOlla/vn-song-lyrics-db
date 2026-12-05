@@ -272,7 +272,7 @@ return
 			'furigana' =>
 			[
 				'name' => 'ふりがな',
-				'show' => 'つける',
+				'show' => '曖昧な読み方',
 				'hide' => 'きる'
 			],
 			
