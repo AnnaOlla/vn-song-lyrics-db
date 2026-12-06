@@ -111,7 +111,7 @@ final class Localizer
 	public static function localizeTranslationNumber(int $number): string
 	{
 		if (self::$language === 'ja')
-			mb_convert_kana('#'.$number, 'A');
+			return mb_convert_kana('#'.$number, 'A');
 		else
 			return ' #'.$number;
 	}
