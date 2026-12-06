@@ -346,6 +346,48 @@ class AdministratorModel extends ContributorModel
 		return ($stmt->rowCount() !== 0);
 	}
 	
+	final public function updateSongLanguageRelationStatus
+	(
+		string $albumUri,
+		string $songUri,
+		string $status,
+		int    $userReviewedId
+	): bool
+	{
+		$stmt = $this->pdo->prepare
+		(
+			'
+			UPDATE
+				song_language_relations
+			SET
+				user_reviewed_id   = :user_reviewed_id,
+				timestamp_reviewed = NOW(),
+				status             = :status
+			WHERE
+				song_id =
+				(
+					SELECT
+						id
+					FROM
+						songs
+					WHERE
+						album_id = (SELECT id FROM albums WHERE uri = :album_uri)
+					AND
+						uri = :song_uri
+				)
+			'
+		);
+		
+		$stmt->bindParam(':status',           $status,         PDO::PARAM_STR);
+		$stmt->bindParam(':album_uri',        $albumUri,       PDO::PARAM_STR);
+		$stmt->bindParam(':song_uri',         $songUri,        PDO::PARAM_STR);
+		$stmt->bindParam(':user_reviewed_id', $userReviewedId, PDO::PARAM_INT);
+		
+		$stmt->execute();
+		
+		return ($stmt->rowCount() !== 0);
+	}
+	
 	final public function addFeedbackReply(int $feedbackId, string $replyText, int $moderatorId): bool
 	{
 		$stmt = $this->pdo->prepare

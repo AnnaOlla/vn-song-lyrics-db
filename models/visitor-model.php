@@ -1208,23 +1208,63 @@ class VisitorModel extends ErrorModel
 		return $translationList;
 	}
 	
-	final public function getLanguageList(array $orderBy = ['id ASC']): array
+	final public function getLanguageList
+	(
+		bool     $fetchMinInfo = false,
+		int|null $songId       = null,
+		array    $orderBy      = ['id ASC']
+	): array
 	{
-		$stmt = $this->pdo->query
+		$select = ['lg.id AS language_id'];
+		$from   = ['languages AS lg'];
+		$join   = [];
+		$where  = ['TRUE'];
+		$binds  = [];
+		
+		if (!$fetchMinInfo)
+		{
+			$select[] = 'lg.own_name AS language_own_name';
+			$select[] = 'lg.ru_name  AS language_ru_name';
+			$select[] = 'lg.en_name  AS language_en_name';
+			$select[] = 'lg.ja_name  AS language_ja_name';
+		}
+		
+		if ($songId !== null)
+		{
+			$select[] = 'slr.status as song_language_relation_status';
+			
+			$join[] =
+			'
+			JOIN
+				song_language_relations AS slr
+			ON
+				slr.language_id = lg.id
+			';
+			
+			$where[] = 'slr.song_id = :song_id';
+			$binds[] = [':song_id', $songId, PDO::PARAM_INT];
+		}
+		
+		$stmt = $this->pdo->prepare
 		(
 			'
 			SELECT
-				id,
-				own_name AS language_own_name,
-				ru_name  AS language_ru_name,
-				en_name  AS language_en_name,
-				ja_name  AS language_ja_name
+				'.implode(', ', $select).'
 			FROM
-				languages
+				'.implode(', ', $from).'
+			
+			'.implode("\n", $join).'
+			
+			WHERE
+				'.implode(' AND ', $where).'
 			ORDER BY
 				'.implode(', ', $orderBy).'
 			'
 		);
+		
+		foreach ($binds as $bind)
+			$stmt->bindParam($bind[0], $bind[1], $bind[2]);
+		$stmt->execute();
 		
 		$languageList = $stmt->fetchAll(PDO::FETCH_ASSOC);
 		return $languageList;
@@ -1885,7 +1925,6 @@ class VisitorModel extends ErrorModel
 				sn.uri,
 				sn.has_vocal,
 				sn.original_song_id,
-				sn.language_id,
 				(1 - ISNULL(sn.lyrics))  AS has_lyrics,
 				sn.lyrics,
 				sn.notes,
@@ -1896,23 +1935,52 @@ class VisitorModel extends ErrorModel
 				sn.user_added_id,
 				sn.user_updated_id,
 				sn.user_reviewed_id,
-				lg.ru_name               AS language_ru_name,
-				lg.en_name               AS language_en_name,
-				lg.ja_name               AS language_ja_name,
-				u1.username              AS user_username_added,
-				u1.uri                   AS user_uri_added,
-				u2.username              AS user_username_updated,
-				u2.uri                   AS user_uri_updated,
-				u3.username              AS user_username_reviewed,
-				u3.uri                   AS user_uri_reviewed,
-				al.uri                   AS album_uri,
-				al.transliterated_name   AS album_transliterated_name
+				(
+					SELECT
+						GROUP_CONCAT(lg.ru_name ORDER BY lg.ru_name SEPARATOR ", ") AS language_ru_name
+					FROM
+						languages AS lg
+					LEFT JOIN
+						song_language_relations AS slr
+					ON
+						lg.id = slr.language_id
+					WHERE
+						slr.song_id = sn.id
+				) AS language_ru_name,
+				(
+					SELECT
+						GROUP_CONCAT(lg.en_name ORDER BY lg.en_name SEPARATOR ", ") AS language_en_name
+					FROM
+						languages AS lg
+					LEFT JOIN
+						song_language_relations AS slr
+					ON
+						lg.id = slr.language_id
+					WHERE
+						slr.song_id = sn.id
+				) AS language_en_name,
+				(
+					SELECT
+						GROUP_CONCAT(lg.ja_name ORDER BY lg.ja_name SEPARATOR "、") AS language_ja_name
+					FROM
+						languages AS lg
+					LEFT JOIN
+						song_language_relations AS slr
+					ON
+						lg.id = slr.language_id
+					WHERE
+						slr.song_id = sn.id
+				) AS language_ja_name,
+				u1.username                    AS user_username_added,
+				u1.uri                         AS user_uri_added,
+				u2.username                    AS user_username_updated,
+				u2.uri                         AS user_uri_updated,
+				u3.username                    AS user_username_reviewed,
+				u3.uri                         AS user_uri_reviewed,
+				al.uri                         AS album_uri,
+				al.transliterated_name         AS album_transliterated_name
 			FROM
 				songs AS sn
-			LEFT JOIN
-				languages AS lg
-			ON
-				lg.id = sn.language_id
 			LEFT JOIN
 				users AS u1
 			ON
@@ -2030,7 +2098,7 @@ class VisitorModel extends ErrorModel
 		(
 			'
 			SELECT
-				id,
+				id       AS language_id,
 				own_name AS language_own_name,
 				ru_name  AS language_ru_name,
 				en_name  AS language_en_name,

@@ -726,7 +726,6 @@ class ContributorModel extends VisitorModel
 	(
 		string      $albumUri,
 		string      $songUri,
-		int|null    $originalSongId,
 		int|null    $languageId,
 		string|null $lyrics,
 		string|null $notes,
@@ -742,7 +741,6 @@ class ContributorModel extends VisitorModel
 				original_song_id = :original_song_id,
 				lyrics           = :lyrics,
 				notes            = :notes,
-				language_id      = :language_id,
 				user_added_id    = :user_added_id,
 				timestamp_added  = NOW(),
 				status           = "unchecked"
@@ -764,7 +762,6 @@ class ContributorModel extends VisitorModel
 		$stmt->bindParam(':original_song_id', $originalSongId, PDO::PARAM_INT);
 		$stmt->bindParam(':lyrics',           $lyrics,         PDO::PARAM_STR);
 		$stmt->bindParam(':notes',            $notes,          PDO::PARAM_STR);
-		$stmt->bindParam(':language_id',      $languageId,     PDO::PARAM_INT);
 		$stmt->bindParam(':user_added_id',    $userAddedId,    PDO::PARAM_INT);
 		$stmt->bindParam(':album_uri',        $albumUri,       PDO::PARAM_STR);
 		$stmt->bindParam(':song_uri',         $songUri,        PDO::PARAM_STR);
@@ -857,7 +854,7 @@ class ContributorModel extends VisitorModel
 		$stmt = $this->pdo->prepare
 		(
 			'
-			INSERT IGNORE INTO game_album_relations
+			INSERT INTO game_album_relations
 			(
 				game_id,
 				album_id,
@@ -893,7 +890,7 @@ class ContributorModel extends VisitorModel
 		$stmt = $this->pdo->prepare
 		(
 			'
-			INSERT IGNORE INTO song_artist_character_relations
+			INSERT INTO song_artist_character_relations
 			(
 				song_id,
 				artist_id,
@@ -931,7 +928,7 @@ class ContributorModel extends VisitorModel
 		$stmt = $this->pdo->prepare
 		(
 			'
-			INSERT IGNORE INTO character_game_relations
+			INSERT INTO character_game_relations
 			(
 				character_id,
 				game_id,
@@ -952,6 +949,41 @@ class ContributorModel extends VisitorModel
 		
 		$stmt->bindParam(':character_id',  $characterId, PDO::PARAM_INT);
 		$stmt->bindParam(':game_id',       $gameId,      PDO::PARAM_INT);
+		$stmt->bindParam(':user_added_id', $userAddedId, PDO::PARAM_INT);
+		$stmt->execute();
+	}
+	
+	final public function addSongLanguageRelation
+	(
+		int $songId,
+		int $languageId,
+		int $userAddedId
+	): void
+	{
+		$stmt = $this->pdo->prepare
+		(
+			'
+			INSERT INTO song_language_relations
+			(
+				song_id,
+				language_id,
+				user_added_id,
+				timestamp_added,
+				status
+			)
+			VALUES
+			(
+				:song_id,
+				:language_id,
+				:user_added_id,
+				NOW(),
+				"unchecked"
+			)
+			'
+		);
+		
+		$stmt->bindParam(':song_id',       $songId,      PDO::PARAM_INT);
+		$stmt->bindParam(':language_id',   $languageId,  PDO::PARAM_INT);
 		$stmt->bindParam(':user_added_id', $userAddedId, PDO::PARAM_INT);
 		$stmt->execute();
 	}
@@ -1395,7 +1427,6 @@ class ContributorModel extends VisitorModel
 		string      $albumUri,
 		string      $songUri,
 		int|null    $originalSongId,
-		int|null    $languageId,
 		string|null $lyrics,
 		string|null $notes,
 		int|null    $userUpdatedId
@@ -1410,7 +1441,6 @@ class ContributorModel extends VisitorModel
 				original_song_id  = :original_song_id,
 				lyrics            = :lyrics,
 				notes             = :notes,
-				language_id       = :language_id,
 				user_updated_id   = :user_updated_id,
 				timestamp_updated = NOW(),
 				status            = "unchecked"
@@ -1434,7 +1464,6 @@ class ContributorModel extends VisitorModel
 		$stmt->bindParam(':original_song_id', $originalSongId, PDO::PARAM_INT);
 		$stmt->bindParam(':lyrics',           $lyrics,         PDO::PARAM_STR);
 		$stmt->bindParam(':notes',            $notes,          PDO::PARAM_STR);
-		$stmt->bindParam(':language_id',      $languageId,     PDO::PARAM_INT);
 		$stmt->bindParam(':user_updated_id',  $userUpdatedId,  PDO::PARAM_INT);
 		$stmt->bindParam(':album_uri',        $albumUri,       PDO::PARAM_STR);
 		$stmt->bindParam(':song_uri',         $songUri,        PDO::PARAM_STR);
@@ -1662,7 +1691,6 @@ class ContributorModel extends VisitorModel
 				songs
 			SET
 				original_song_id   = NULL,
-				language_id        = NULL,
 				lyrics             = NULL,
 				notes              = NULL,
 				user_updated_id    = NULL,
@@ -1851,6 +1879,59 @@ class ContributorModel extends VisitorModel
 			$stmt->bindParam($bind[0], $bind[1], $bind[2]);
 		$stmt->execute();
 	}
+	
+	final public function deleteSongLanguageRelation
+	(
+		int|null    $songId      = null,
+		int|null    $languageId  = null,
+		string|null $whereStatus = null
+	): void
+	{
+		if ($songId === null && $languageId === null)
+			throw HttpStatus::InternalServerError->exception('Method called without conditions', get_defined_vars());
+		
+		if (!in_array($whereStatus, [null, 'unchecked', 'checked', 'hidden'], true))
+			throw HttpStatus::InternalServerError->exception(__METHOD__.' called with incorrect status', get_defined_vars());
+		
+		$where = [];
+		$binds = [];
+		
+		if ($whereStatus !== null)
+		{
+			$where[] = 'status = :status';
+			$binds[] = [':status',  $whereStatus, PDO::PARAM_STR];
+		}
+		
+		if ($songId !== null)
+		{
+			$where[] = 'song_id = :song_id';
+			$binds[] = [':song_id', $songId, PDO::PARAM_INT];
+		}
+		
+		if ($languageId !== null)
+		{
+			$where[] = 'language_id = :language_id';
+			$binds[] = [':language_id', $languageId, PDO::PARAM_INT];
+		}
+		
+		$stmt = $this->pdo->prepare
+		(
+			'
+			DELETE FROM
+				song_language_relations
+			WHERE
+				'.implode(' AND ', $where).'
+			'
+		);
+		
+		foreach ($binds as $bind)
+			$stmt->bindParam($bind[0], $bind[1], $bind[2]);
+		$stmt->execute();
+	}
+	
+	//-----------------------------------------------//
+	//      Methods Changing Users in Database       //
+	//-----------------------------------------------//
 	
 	final public function updateUserData
 	(

@@ -223,6 +223,28 @@ class AdministratorController extends ContributorController
 			$status,
 			$userId
 		);
+		
+		if (!$isSuccess)
+		{
+			http_response_code(500);
+			echo self::SERVER_ERROR;
+			return;
+		}
+		
+		$isSuccess = $this->model->updateSongLanguageRelationStatus
+		(
+			$albumUri,
+			$songUri,
+			$status,
+			$userId
+		);
+		
+		if (!$isSuccess)
+		{
+			http_response_code(500);
+			echo self::SERVER_ERROR;
+			return;
+		}
 	}
 	
 	final public function handleChangeTranslationStatus

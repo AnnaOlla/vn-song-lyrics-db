@@ -619,7 +619,7 @@ class ContributorController extends VisitorController
 		$artistIds         = $_POST['artist_ids']                  ?? [];
 		$characterIds      = $_POST['character_ids']               ?? [];
 		$originalSongId    = $_POST['original_song_id']            ?? null;
-		$languageId        = $_POST['language_id']                 ?? null;
+		$languageIds       = $_POST['language_ids']                ?? null;
 		$lyrics            = $_POST['lyrics']                      ?? null;
 		$notes             = $_POST['notes']                       ?? null;
 		$userAddedId       = $_SESSION['user']['id'];
@@ -629,7 +629,7 @@ class ContributorController extends VisitorController
 		$artistIds         = Parsing::parseNullableIntegerArray($artistIds, 1);
 		$characterIds      = Parsing::parseNullableIntegerArray($characterIds, 1);
 		$originalSongId    = Parsing::parseNullableInteger($originalSongId, 1);
-		$languageId        = Parsing::parseNullableInteger($languageId, 1);
+		$languageIds       = Parsing::parseNullableIntegerArray($languageIds, 1);
 		$lyrics            = Parsing::trimNullableText($lyrics);
 		$notes             = Parsing::trimNullableText($notes);
 		
@@ -638,8 +638,8 @@ class ContributorController extends VisitorController
 		$allCharacterIds   = $this->model->getCharacterList(fetchMinInfo: true);
 		$allCharacterIds   = array_column($allCharacterIds, 'id');
 		$allCharacterIds[] = null;
-		$allLanguages      = $this->model->getLanguageList();
-		$allLanguages      = array_column($allLanguages, 'id');
+		$allLanguageIds    = $this->model->getLanguageList();
+		$allLanguageIds    = array_column($allLanguageIds, 'language_id');
 		$allOriginalIds    = $this->model->getSongList
 		(
 			fetchMinInfo: true,
@@ -665,28 +665,30 @@ class ContributorController extends VisitorController
 		if (array_diff($characterIds, $allCharacterIds))
 			throw HttpStatus::UnprocessableEntity->exception('One of characterIds was invalid', get_defined_vars());
 		
-		if ($originalSongId && ($languageId || $lyrics || $notes))
+		if ($originalSongId && ($languageIds || $lyrics || $notes))
 			throw HttpStatus::UnprocessableEntity->exception('originalSongId was set along with language, lyrics, notes', get_defined_vars());
 		
-		if (!$originalSongId && (!$languageId || !$lyrics))
+		if (!$originalSongId && (!$languageIds || !$lyrics))
 			throw HttpStatus::UnprocessableEntity->exception('None of originalSongId, languageId, lyrics was set', get_defined_vars());
 		
 		if ($originalSongId && !in_array($originalSongId, $allOriginalIds))
 			throw HttpStatus::UnprocessableEntity->exception('originalSongId was invalid', get_defined_vars());
 		
-		if ($languageId && !in_array($languageId, $allLanguages))
-			throw HttpStatus::UnprocessableEntity->exception('languageId was invalid', get_defined_vars());
+		if ($languageIds && array_diff($languageIds, $allLanguageIds))
+			throw HttpStatus::UnprocessableEntity->exception('One of languageIds was invalid', get_defined_vars());
 		
 		$this->model->addLyrics
 		(
 			$album['uri'],
 			$song['uri'],
 			$originalSongId,
-			$languageId,
 			$lyrics,
 			$notes,
 			$userAddedId
 		);
+		
+		foreach ($languageIds as $languageId)
+			$this->model->addSongLanguageRelation($song['id'], $languageId, $userAddedId);
 		
 		foreach (array_combine($artistIds, $characterIds) as $artistId => $characterId)
 			$this->model->addSongArtistCharacterRelation($song['id'], $artistId, $characterId, $userAddedId);
@@ -790,7 +792,7 @@ class ContributorController extends VisitorController
 		);
 		
 		$allLanguages       = $this->model->getLanguageList();
-		$allLanguages       = array_column($allLanguages, 'id');
+		$allLanguages       = array_column($allLanguages, 'language_id');
 		$forbiddenLanguages = array_column($translationsByUser, 'language_id');
 		
 		if (!Validation::areNoncesEqual($serverNonce, $userNonce))
@@ -1450,12 +1452,18 @@ class ContributorController extends VisitorController
 	
 	private function handleEditLyricsPageGet(array $album, array $song): void
 	{
-		$performers   = $this->model->getPerformerList
+		$songPerformers = $this->model->getPerformerList
 		(
 			fetchMinInfo: true,
 			albumUri:     $album['uri'],
 			songUri:      $song['uri']
 		);
+		$songLanguages = $this->model->getLanguageList
+		(
+			fetchMinInfo: false,
+			songId:       $song['id']
+		);
+		
 		$artists      = $this->model->getArtistList(fetchMinInfo: true);
 		$characters   = $this->model->getCharacterList(fetchMinInfo: true);
 		$languages    = $this->model->getLanguageList(orderBy: [$this->language.'_name ASC']);
@@ -1474,7 +1482,8 @@ class ContributorController extends VisitorController
 		(
 			$album,
 			$song,
-			$performers,
+			$songPerformers,
+			$songLanguages,
 			$artists,
 			$characters,
 			$originals,
@@ -1490,7 +1499,7 @@ class ContributorController extends VisitorController
 		$artistIds            = $_POST['artist_ids']                   ?? [];
 		$characterIds         = $_POST['character_ids']                ?? [];
 		$originalSongId       = $_POST['original_song_id']             ?? null;
-		$languageId           = $_POST['language_id']                  ?? null;
+		$languageIds          = $_POST['language_ids']                 ?? null;
 		$lyrics               = $_POST['lyrics']                       ?? null;
 		$notes                = $_POST['notes']                        ?? null;
 		$userUpdatedId        = $_SESSION['user']['id'];
@@ -1500,12 +1509,12 @@ class ContributorController extends VisitorController
 		$artistIds            = Parsing::parseNullableIntegerArray($artistIds, 1);
 		$characterIds         = Parsing::parseNullableIntegerArray($characterIds, 1);
 		$originalSongId       = Parsing::parseNullableInteger($originalSongId, 1);
-		$languageId           = Parsing::parseNullableInteger($languageId, 1);
+		$languageIds          = Parsing::parseNullableIntegerArray($languageIds, 1);
 		$lyrics               = Parsing::trimNullableText($lyrics);
 		$notes                = Parsing::trimNullableText($notes);
 		
-		$allLanguages         = $this->model->getLanguageList();
-		$allLanguages         = array_column($allLanguages, 'id');
+		$allLanguageIds       = $this->model->getLanguageList();
+		$allLanguageIds       = array_column($allLanguageIds, 'language_id');
 		$allOriginalIds       = $this->model->getSongList
 		(
 			fetchMinInfo: true,
@@ -1535,7 +1544,7 @@ class ContributorController extends VisitorController
 			},
 			$currentPerformerIds
 		);
-		$performersToAdd      = array_udiff
+		$performerIdsToAdd    = array_udiff
 		(
 			$performerIds,
 			$currentPerformerIds,
@@ -1544,10 +1553,31 @@ class ContributorController extends VisitorController
 				return $a <=> $b;
 			}
 		);
-		$performersToDelete   = array_udiff
+		$performerIdsToDelete = array_udiff
 		(
 			$currentPerformerIds,
 			$performerIds,
+			function ($a, $b)
+			{
+				return $a <=> $b;
+			}
+		);
+		
+		$currentLanguageIds   = $this->model->getLanguageList(fetchMinInfo: true, songId: $song['id']);
+		$currentLanguageIds   = array_column($currentLanguageIds, 'language_id');
+		$languageIdsToAdd     = array_udiff
+		(
+			$languageIds,
+			$currentLanguageIds,
+			function ($a, $b)
+			{
+				return $a <=> $b;
+			}
+		);
+		$languageIdsToDelete  = array_udiff
+		(
+			$currentLanguageIds,
+			$languageIds,
 			function ($a, $b)
 			{
 				return $a <=> $b;
@@ -1566,34 +1596,39 @@ class ContributorController extends VisitorController
 		if (array_diff($characterIds, $allCharacterIds))
 			throw HttpStatus::UnprocessableEntity->exception('One of characterIds was invalid', get_defined_vars());
 		
-		if ($originalSongId && ($languageId || $lyrics || $notes))
+		if ($originalSongId && ($languageIds || $lyrics || $notes))
 			throw HttpStatus::UnprocessableEntity->exception('originalSongId was set along with language, lyrics, notes', get_defined_vars());
 		
-		if (!$originalSongId && (!$languageId || !$lyrics))
+		if (!$originalSongId && (!$languageIds || !$lyrics))
 			throw HttpStatus::UnprocessableEntity->exception('None of originalSongId, languageId, lyrics was set', get_defined_vars());
 		
 		if ($originalSongId && !in_array($originalSongId, $allOriginalIds))
 			throw HttpStatus::UnprocessableEntity->exception('originalSongId was invalid', get_defined_vars());
 		
-		if ($languageId && !in_array($languageId, $allLanguages))
-			throw HttpStatus::UnprocessableEntity->exception('languageId was invalid', get_defined_vars());
+		if ($languageIds && array_diff($languageIds, $allLanguageIds))
+			throw HttpStatus::UnprocessableEntity->exception('One of languageIds was invalid', get_defined_vars());
 		
 		$this->model->updateLyrics
 		(
 			$album['uri'],
 			$song['uri'],
 			$originalSongId,
-			$languageId,
 			$lyrics,
 			$notes,
 			$userUpdatedId
 		);
 		
-		foreach ($performersToDelete as $performer)
-			$this->model->deleteSongArtistCharacterRelation($song['id'], $performer['artist_id'], $performer['character_id'], 'unchecked');
+		foreach ($languageIdsToDelete as $languageId)
+			$this->model->deleteSongLanguageRelation($song['id'], $languageId, 'unchecked');
 		
-		foreach ($performersToAdd as $performer)
-			$this->model->addSongArtistCharacterRelation($song['id'], $performer['artist_id'], $performer['character_id'], $userUpdatedId);
+		foreach ($languageIdsToAdd as $languageId)
+			$this->model->addSongLanguageRelation($song['id'], $languageId, $userUpdatedId);
+		
+		foreach ($performerIdsToDelete as $performerId)
+			$this->model->deleteSongArtistCharacterRelation($song['id'], $performerId['artist_id'], $performerId['character_id'], 'unchecked');
+		
+		foreach ($performerIdsToAdd as $performerId)
+			$this->model->addSongArtistCharacterRelation($song['id'], $performerId['artist_id'], $performerId['character_id'], $userUpdatedId);
 		
 		$this->handleRedirect(Http::buildPath($this->language, 'album', $album['uri'], 'song', $song['uri']));
 		
@@ -2132,6 +2167,7 @@ class ContributorController extends VisitorController
 		
 		$this->model->deleteLyrics($song);
 		$this->model->deleteSongArtistCharacterRelation(songId: $song['id']);
+		$this->model->deleteSongLanguageRelation(songId: $song['id']);
 		
 		$this->handleRedirect(Http::buildPath($this->language, 'album', $album['uri']));
 		

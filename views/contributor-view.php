@@ -1043,6 +1043,7 @@ class ContributorView extends VisitorView
 		array      $album,
 		array      $song,
 		array|null $relatedPerformers,
+		array|null $relatedLanguages,
 		array      $artists,
 		array      $characters,
 		array      $originalSongs,
@@ -1061,6 +1062,21 @@ class ContributorView extends VisitorView
 					'character_id'                          => '',
 					'character_transliterated_name'         => '',
 					'song_artist_character_relation_status' => 'unchecked'
+				]
+			];
+		}
+		
+		if (!$relatedLanguages)
+		{
+			$relatedLanguages =
+			[
+				[
+					'language_id'                   => '',
+					'language_own_name'             => '',
+					'language_ru_name'              => '',
+					'language_en_name'              => '',
+					'language_ja_name'              => '',
+					'song_language_relation_status' => 'unchecked'
 				]
 			];
 		}
@@ -1091,13 +1107,6 @@ class ContributorView extends VisitorView
 			unset($characters[$i]['original_name']);
 			unset($characters[$i]['transliterated_name']);
 			unset($characters[$i]['localized_name']);
-		}
-		
-		for ($i = 0; $i < count($languages); $i++)
-		{
-			$languages[$i]['language_id'] = $languages[$i]['id'];
-			
-			unset($languages[$i]['id']);
 		}
 		
 		$originalSong = array_find
@@ -1206,22 +1215,46 @@ class ContributorView extends VisitorView
 					</section>
 					<section class="has-tooltip" tooltip-id="3">
 						'.$this->createHeadingForInput(__('contributor.edit.lyrics.language'), 2, true).'
-						'.$this->createSearchableSelect
-						(
-							iteratedOptions:        $languages,
-							selectedOption:         $song,
-							addEmptyOption:         true,
-							keyToShownValue:        Localizer::localizeLanguageKey(),
-							keysToShownHints:       ['language_own_name'],
-							keyToSentValue:         'language_id',
-							attributesForSentInput: ['name' => 'language_id', 'id' => 'language-select', 'required' => true],
-							attributesForShownInput:
-							[
-								  'placeholder'             => __('base.controls.select.hint_idle'),
-								  'data-placeholder-select' => __('base.controls.select.hint_idle'),
-								  'data-placeholder-filter' => __('base.controls.select.hint_filter')
-							]
-						).'
+		';
+		
+		foreach ($relatedLanguages as $relatedLanguage)
+		{
+			$disabled = $relatedLanguage['song_language_relation_status'] !== 'unchecked';
+		
+			$html[] =
+			'
+						<section class="related-entity-controls">
+							'.$this->createSearchableSelect
+							(
+								iteratedOptions:        $languages,
+								selectedOption:         $relatedLanguage,
+								addEmptyOption:         true,
+								keyToShownValue:        Localizer::localizeLanguageKey(),
+								keysToShownHints:       ['language_own_name'],
+								keyToSentValue:         'language_id',
+								attributesForSentInput: ['name' => 'language_ids[]', 'id' => 'language-select', 'required' => true],
+								attributesForShownInput:
+								[
+									  'disabled'                => $disabled,
+									  'placeholder'             => __('base.controls.select.hint_idle'),
+									  'data-placeholder-select' => __('base.controls.select.hint_idle'),
+									  'data-placeholder-filter' => __('base.controls.select.hint_filter')
+								]
+							).'
+							'.$addRowButton = $this->createAddRowButton
+							(
+								attributes: ['class' => ['language-select']]
+							).'
+							'.$deleteRowButton = $this->createDeleteRowButton
+							(
+								attributes: ['class' => ['language-select'], 'disabled' => $disabled]
+							).'
+						</section>
+			';
+		}
+		
+		$html[] =
+		'
 					</section>
 					<section class="has-tooltip lyrics-textarea" tooltip-id="4">
 						'.$this->createHeadingForInput(__('contributor.edit.lyrics.lyrics'), 2, true).'
@@ -1605,6 +1638,7 @@ class ContributorView extends VisitorView
 			$album,
 			$song,
 			null,
+			null,
 			$artists,
 			$characters,
 			$originalSongs,
@@ -1730,6 +1764,7 @@ class ContributorView extends VisitorView
 		array $album,
 		array $song,
 		array $relatedPerformers,
+		array $relatedLanguages,
 		array $artists,
 		array $characters,
 		array $originalSongs,
@@ -1741,6 +1776,7 @@ class ContributorView extends VisitorView
 			$album,
 			$song,
 			$relatedPerformers,
+			$relatedLanguages,
 			$artists,
 			$characters,
 			$originalSongs,
