@@ -354,9 +354,7 @@ return
 				'original_song' => 'If the song is a rearrangement, remix or a short version of another song, then use this option.'.
 								   '<br/><br/>'.
 								   'Lyrics and translations of the original song will be automatically assigned to this song.',
-				'language'      => 'Select the main language of the song.'.
-								   '<br/><br/>'.
-								   'Some songs may have phrases in a different language in their lyrics. Select the prevailing language.'.
+				'language'      => 'Select languages lyrics are written in.'.
 								   '<br/><br/>'.
 								   '* = mandatory',
 				'lyrics'        => 'Write the lyrics of the song. Make sure you have read rules in the <a href="/en/writing-guide#lyrics" target="_blank">Writing Guide</a>.'.
