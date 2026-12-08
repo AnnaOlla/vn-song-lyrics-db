@@ -619,7 +619,7 @@ class ContributorController extends VisitorController
 		$artistIds         = $_POST['artist_ids']                  ?? [];
 		$characterIds      = $_POST['character_ids']               ?? [];
 		$originalSongId    = $_POST['original_song_id']            ?? null;
-		$languageIds       = $_POST['language_ids']                ?? null;
+		$languageIds       = $_POST['language_ids']                ?? [];
 		$lyrics            = $_POST['lyrics']                      ?? null;
 		$notes             = $_POST['notes']                       ?? null;
 		$userAddedId       = $_SESSION['user']['id'];
@@ -1499,7 +1499,7 @@ class ContributorController extends VisitorController
 		$artistIds            = $_POST['artist_ids']                   ?? [];
 		$characterIds         = $_POST['character_ids']                ?? [];
 		$originalSongId       = $_POST['original_song_id']             ?? null;
-		$languageIds          = $_POST['language_ids']                 ?? null;
+		$languageIds          = $_POST['language_ids']                 ?? [];
 		$lyrics               = $_POST['lyrics']                       ?? null;
 		$notes                = $_POST['notes']                        ?? null;
 		$userUpdatedId        = $_SESSION['user']['id'];

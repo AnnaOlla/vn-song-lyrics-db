@@ -1212,7 +1212,7 @@ class VisitorModel extends ErrorModel
 	(
 		bool     $fetchMinInfo = false,
 		int|null $songId       = null,
-		array    $orderBy      = ['id ASC']
+		array    $orderBy      = ['lg.id ASC']
 	): array
 	{
 		$select = ['lg.id AS language_id'];

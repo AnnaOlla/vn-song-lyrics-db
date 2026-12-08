@@ -239,12 +239,7 @@ class AdministratorController extends ContributorController
 			$userId
 		);
 		
-		if (!$isSuccess)
-		{
-			http_response_code(500);
-			echo self::SERVER_ERROR;
-			return;
-		}
+		// Do not check isSuccess. Languages are copied in case of a non-original song
 	}
 	
 	final public function handleChangeTranslationStatus

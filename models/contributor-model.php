@@ -726,7 +726,7 @@ class ContributorModel extends VisitorModel
 	(
 		string      $albumUri,
 		string      $songUri,
-		int|null    $languageId,
+		int|null    $originalSongId,
 		string|null $lyrics,
 		string|null $notes,
 		int         $userAddedId
@@ -738,12 +738,16 @@ class ContributorModel extends VisitorModel
 			UPDATE
 				songs
 			SET
-				original_song_id = :original_song_id,
-				lyrics           = :lyrics,
-				notes            = :notes,
-				user_added_id    = :user_added_id,
-				timestamp_added  = NOW(),
-				status           = "unchecked"
+				original_song_id   = :original_song_id,
+				lyrics             = :lyrics,
+				notes              = :notes,
+				user_added_id      = :user_added_id,
+				timestamp_added    = NOW(),
+				status             = "unchecked",
+				timestamp_updated  = null,
+				user_updated_id    = null,
+				timestamp_reviewed = null,
+				user_reviewed_id   = null
 			WHERE
 				uri = :song_uri
 			AND
