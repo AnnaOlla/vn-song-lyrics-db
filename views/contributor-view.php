@@ -1378,7 +1378,7 @@ class ContributorView extends VisitorView
 				addEmptyOption:         true,
 				keyToShownValue:        Localizer::localizeLanguageKey(),
 				keysToShownHints:       ['language_own_name'],
-				keyToSentValue:         'id',
+				keyToSentValue:         'language_id',
 				attributesForSentInput: ['name' => 'translation_language_id', 'required' => true, 'disabled' => $translation !== null],
 				attributesForShownInput:
 				[
