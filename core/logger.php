@@ -124,7 +124,7 @@ final class Logger
 		$log['get']             = '$_GET = '           .print_r($get, true);
 		$log['post']            = '$_POST = '          .print_r($post, true);
 		$log['files']           = '$_FILES = '         .print_r($files, true);
-		$log['load_time']       = 'Generation time: '  .self::calculatePageGenerationTimeInMicroseconds();
+		$log['load_time']       = 'Generation time:   '.self::calculatePageGenerationTimeInMicroseconds();
 		$log['memory_used']     = 'Memory usage:      '.memory_get_usage();
 		$log['max_memory_used'] = 'Peak memory usage: '.memory_get_peak_usage();
 		$log['separator']       = '----------------------------------------------------------';
