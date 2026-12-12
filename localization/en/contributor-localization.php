@@ -354,7 +354,11 @@ return
 				'original_song' => 'If the song is a rearrangement, remix or a short version of another song, then use this option.'.
 								   '<br/><br/>'.
 								   'Lyrics and translations of the original song will be automatically assigned to this song.',
-				'language'      => 'Select languages lyrics are written in.'.
+				'language'      => 'Select all languages that are present in the lyrics.'.
+								   '<br/><br/>'.
+								   'Even if only one word is written in a language, the language is supposed to be included in the list.'.
+								   '<br/><br/>'.
+								   'The exception is interjections (such as ah, oh, wow). All of them are subject to ignore as they are not unique to some language in most cases.'.
 								   '<br/><br/>'.
 								   '* = mandatory',
 				'lyrics'        => 'Write the lyrics of the song. Make sure you have read rules in the <a href="/en/writing-guide#lyrics" target="_blank">Writing Guide</a>.'.
