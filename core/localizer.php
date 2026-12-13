@@ -97,17 +97,17 @@ final class Localizer
 		
 		return $text;
 	}
-
+	
 	public static function localizeLanguageKey(): string
 	{
-		return 'language_'.self::$language.'_name';
+		return 'language_name_'.self::$language;
 	}
 	
 	public static function localizeLanguageName(array $entity): string
 	{
-		return $entity['language_'.self::$language.'_name'];
+		return $entity['language_name_'.self::$language];
 	}
-
+	
 	public static function localizeTranslationNumber(int $number): string
 	{
 		if (self::$language === 'ja')
