@@ -11,7 +11,7 @@ return
 		[
 			'one'   => 'vn-song-lyrics-db.ru is a free library for songs that sound in visual novels.',
 			'two'   => 'Most of these songs are not mainstream and often it is a challenge to find lyrics for them.',
-			'three' => 'Translations are unique knowledge and fine artwork that is welcome here always and forever.',
+			'three' => 'Translations of lyrics are even more difficult to find, so here anybody can share them too.',
 			'four'  => 'This website serves as a wiki and every registered user may contribute to it.'
 		],
 		
