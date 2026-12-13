@@ -588,7 +588,7 @@ class ContributorController extends VisitorController
 	{
 		$artists    = $this->model->getArtistList(fetchMinInfo: true);
 		$characters = $this->model->getCharacterList(fetchMinInfo: true);
-		$languages  = $this->model->getLanguageList(orderBy: [$this->language.'_name ASC']);
+		$languages  = $this->model->getLanguageList(orderBy: ['name_'.$this->language.' ASC']);
 		$originals  = $this->model->getSongList
 		(
 			fetchMinInfo: true,
@@ -751,7 +751,7 @@ class ContributorController extends VisitorController
 	
 	private function handleAddTranslationPageGet(array $album, array $song): void
 	{
-		$languages          = $this->model->getLanguageList(orderBy: [$this->language.'_name ASC']);
+		$languages          = $this->model->getLanguageList(orderBy: ['name_'.$this->language.' ASC']);
 		$translationsByUser = $this->model->getTranslationList
 		(
 			fetchMinInfo: true,
@@ -1466,7 +1466,7 @@ class ContributorController extends VisitorController
 		
 		$artists      = $this->model->getArtistList(fetchMinInfo: true);
 		$characters   = $this->model->getCharacterList(fetchMinInfo: true);
-		$languages    = $this->model->getLanguageList(orderBy: [$this->language.'_name ASC']);
+		$languages    = $this->model->getLanguageList(orderBy: ['name_'.$this->language.' ASC']);
 		$originals    = $this->model->getSongList
 		(
 			fetchMinInfo: true,

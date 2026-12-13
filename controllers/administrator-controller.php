@@ -525,9 +525,9 @@ class AdministratorController extends ContributorController
 	private function handleAddLanguagePagePost(): void
 	{
 		$ownName = $_POST['own_name'] ?? null;
-		$ruName  = $_POST['ru_name']  ?? null;
-		$enName  = $_POST['en_name']  ?? null;
-		$jaName  = $_POST['ja_name']  ?? null;
+		$ruName  = $_POST['name_ru']  ?? null;
+		$enName  = $_POST['name_en']  ?? null;
+		$jaName  = $_POST['name_ja']  ?? null;
 		
 		if (Validation::haveNullOrEmpty($ownName, $ruName, $enName, $jaName))
 			throw HttpStatus::BadRequest->exception('At least one of not-null values was null/empty', get_defined_vars());

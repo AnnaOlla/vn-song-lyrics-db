@@ -66,9 +66,9 @@ class AdministratorView extends ContributorView
 		if ($language)
 		{
 			$ownName = $language['own_name'];
-			$ruName  = $language['ru_name'];
-			$enName  = $language['en_name'];
-			$jaName  = $language['ja_name'];
+			$ruName  = $language['name_ru'];
+			$enName  = $language['name_en'];
+			$jaName  = $language['name_ja'];
 		}
 		else
 		{
@@ -98,15 +98,15 @@ class AdministratorView extends ContributorView
 					</section>
 					<section>
 						'.$this->createHeadingForInput('Name in Russian', 2, true).'
-						'.$this->createTextInput(['name' => 'ru_name', 'value' => $ruName, 'required' => true]).'
+						'.$this->createTextInput(['name' => 'name_ru', 'value' => $ruName, 'required' => true]).'
 					</section>
 					<section>
 						'.$this->createHeadingForInput('Name in English', 2, true).'
-						'.$this->createTextInput(['name' => 'en_name', 'value' => $enName, 'required' => true]).'
+						'.$this->createTextInput(['name' => 'name_en', 'value' => $enName, 'required' => true]).'
 					</section>
 					<section>
 						'.$this->createHeadingForInput('Name in Japanese', 2, true).'
-						'.$this->createTextInput(['name' => 'ja_name', 'value' => $jaName, 'required' => true]).'
+						'.$this->createTextInput(['name' => 'name_ja', 'value' => $jaName, 'required' => true]).'
 					</section>
 					<section>
 						<section class="page-controls">

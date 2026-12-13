@@ -1073,9 +1073,9 @@ class ContributorView extends VisitorView
 				[
 					'language_id'                   => '',
 					'language_own_name'             => '',
-					'language_ru_name'              => '',
-					'language_en_name'              => '',
-					'language_ja_name'              => '',
+					'language_name_ru'              => '',
+					'language_name_en'              => '',
+					'language_name_ja'              => '',
 					'song_language_relation_status' => 'unchecked'
 				]
 			];

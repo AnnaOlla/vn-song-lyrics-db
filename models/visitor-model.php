@@ -175,9 +175,9 @@ class VisitorModel extends ErrorModel
 			'u.uri            AS uri',
 			'r.id             AS role_id',
 			'r.technical_name AS role_technical_name',
-			'r.ru_name        AS language_ru_name',
-			'r.en_name        AS language_en_name',
-			'r.ja_name        AS language_ja_name'
+			'r.name_ru        AS language_name_ru',
+			'r.name_en        AS language_name_en',
+			'r.name_ja        AS language_name_ja'
 		];
 		$where  = ['TRUE'];
 		$binds  = [];
@@ -1130,9 +1130,9 @@ class VisitorModel extends ErrorModel
 			$select[] = 'sn.transliterated_name AS song_transliterated_name';
 			$select[] = 'sn.uri                 AS song_uri';
 			$select[] = 'tr.uri';
-			$select[] = 'lg.ru_name             AS language_ru_name';
-			$select[] = 'lg.en_name             AS language_en_name';
-			$select[] = 'lg.ja_name             AS language_ja_name';
+			$select[] = 'lg.name_ru             AS language_name_ru';
+			$select[] = 'lg.name_en             AS language_name_en';
+			$select[] = 'lg.name_ja             AS language_name_ja';
 		}
 		
 		if ($albumUri !== null)
@@ -1224,9 +1224,9 @@ class VisitorModel extends ErrorModel
 		if (!$fetchMinInfo)
 		{
 			$select[] = 'lg.own_name AS language_own_name';
-			$select[] = 'lg.ru_name  AS language_ru_name';
-			$select[] = 'lg.en_name  AS language_en_name';
-			$select[] = 'lg.ja_name  AS language_ja_name';
+			$select[] = 'lg.name_ru  AS language_name_ru';
+			$select[] = 'lg.name_en  AS language_name_en';
+			$select[] = 'lg.name_ja  AS language_name_ja';
 		}
 		
 		if ($songId !== null)
@@ -1937,7 +1937,7 @@ class VisitorModel extends ErrorModel
 				sn.user_reviewed_id,
 				(
 					SELECT
-						GROUP_CONCAT(lg.ru_name ORDER BY lg.ru_name SEPARATOR ", ") AS language_ru_name
+						GROUP_CONCAT(lg.name_ru ORDER BY lg.name_ru SEPARATOR ", ") AS language_name_ru
 					FROM
 						languages AS lg
 					LEFT JOIN
@@ -1946,10 +1946,10 @@ class VisitorModel extends ErrorModel
 						lg.id = slr.language_id
 					WHERE
 						slr.song_id = sn.id
-				) AS language_ru_name,
+				) AS language_name_ru,
 				(
 					SELECT
-						GROUP_CONCAT(lg.en_name ORDER BY lg.en_name SEPARATOR ", ") AS language_en_name
+						GROUP_CONCAT(lg.name_en ORDER BY lg.name_en SEPARATOR ", ") AS language_name_en
 					FROM
 						languages AS lg
 					LEFT JOIN
@@ -1958,10 +1958,10 @@ class VisitorModel extends ErrorModel
 						lg.id = slr.language_id
 					WHERE
 						slr.song_id = sn.id
-				) AS language_en_name,
+				) AS language_name_en,
 				(
 					SELECT
-						GROUP_CONCAT(lg.ja_name ORDER BY lg.ja_name SEPARATOR "、") AS language_ja_name
+						GROUP_CONCAT(lg.name_ja ORDER BY lg.name_ja SEPARATOR "、") AS language_name_ja
 					FROM
 						languages AS lg
 					LEFT JOIN
@@ -1970,7 +1970,7 @@ class VisitorModel extends ErrorModel
 						lg.id = slr.language_id
 					WHERE
 						slr.song_id = sn.id
-				) AS language_ja_name,
+				) AS language_name_ja,
 				u1.username                    AS user_username_added,
 				u1.uri                         AS user_uri_added,
 				u2.username                    AS user_username_updated,
@@ -2041,9 +2041,9 @@ class VisitorModel extends ErrorModel
 				u2.uri                 AS user_uri_updated,
 				u3.username            AS user_username_reviewed,
 				u3.uri                 AS user_uri_reviewed,
-				lg.ru_name             AS language_ru_name,
-				lg.en_name             AS language_en_name,
-				lg.ja_name             AS language_ja_name,
+				lg.name_ru             AS language_name_ru,
+				lg.name_en             AS language_name_en,
+				lg.name_ja             AS language_name_ja,
 				al.uri                 AS album_uri,
 				al.transliterated_name AS album_transliterated_name,
 				sn.uri                 AS song_uri,
@@ -2100,9 +2100,9 @@ class VisitorModel extends ErrorModel
 			SELECT
 				id       AS language_id,
 				own_name AS language_own_name,
-				ru_name  AS language_ru_name,
-				en_name  AS language_en_name,
-				ja_name  AS language_ja_name
+				name_ru  AS language_name_ru,
+				name_en  AS language_name_en,
+				name_ja  AS language_name_ja
 			FROM
 				languages
 			WHERE

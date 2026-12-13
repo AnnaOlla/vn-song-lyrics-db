@@ -32,9 +32,9 @@ class VisitorController extends ErrorController
 			'role_id'   => $userData['role_id'],
 			'user_role' =>
 			[
-				'ru' => $userData['language_ru_name'],
-				'en' => $userData['language_en_name'],
-				'ja' => $userData['language_ja_name']
+				'ru' => $userData['language_name_ru'],
+				'en' => $userData['language_name_en'],
+				'ja' => $userData['language_name_ja']
 			]
 		];
 	}
@@ -775,7 +775,7 @@ class VisitorController extends ErrorController
 			(
 				albumUri: $originalAlbum['uri'],
 				songUri:  $originalSong['uri'],
-				orderBy:  ['lg.'.$this->language.'_name ASC', 'tr.id ASC']
+				orderBy:  ['lg.name_'.$this->language.' ASC', 'tr.id ASC']
 			);
 		}
 		else
@@ -786,7 +786,7 @@ class VisitorController extends ErrorController
 			(
 				albumUri: $album['uri'],
 				songUri:  $song['uri'],
-				orderBy:  ['lg.'.$this->language.'_name ASC', 'tr.id ASC']
+				orderBy:  ['lg.name_'.$this->language.' ASC', 'tr.id ASC']
 			);
 		}
 		
@@ -882,7 +882,7 @@ class VisitorController extends ErrorController
 			(
 				albumUri: $originalSong['album_uri'],
 				songUri:  $originalSong['uri'],
-				orderBy:  ['lg.'.$this->language.'_name ASC', 'tr.id ASC']
+				orderBy:  ['lg.name_'.$this->language.' ASC', 'tr.id ASC']
 			);
 		}
 		else
@@ -899,7 +899,7 @@ class VisitorController extends ErrorController
 			(
 				albumUri: $albumUri,
 				songUri:  $songUri,
-				orderBy:  ['lg.'.$this->language.'_name ASC', 'tr.id ASC']
+				orderBy:  ['lg.name_'.$this->language.' ASC', 'tr.id ASC']
 			);
 		}
 		

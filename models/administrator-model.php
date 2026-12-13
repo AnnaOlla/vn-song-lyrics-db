@@ -497,24 +497,24 @@ class AdministratorModel extends ContributorModel
 			INSERT INTO languages
 			(
 				own_name,
-				ru_name,
-				en_name,
-				ja_name
+				name_ru,
+				name_en,
+				name_ja
 			)
 			VALUES
 			(
 				:own_name,
-				:ru_name,
-				:en_name,
-				:ja_name
+				:name_ru,
+				:name_en,
+				:name_ja
 			)
 			'
 		);
 		
 		$stmt->bindParam(':own_name', $ownName, PDO::PARAM_STR);
-		$stmt->bindParam(':ru_name',  $ruName,  PDO::PARAM_STR);
-		$stmt->bindParam(':en_name',  $enName,  PDO::PARAM_STR);
-		$stmt->bindParam(':ja_name',  $jaName,  PDO::PARAM_STR);
+		$stmt->bindParam(':name_ru',  $ruName,  PDO::PARAM_STR);
+		$stmt->bindParam(':name_en',  $enName,  PDO::PARAM_STR);
+		$stmt->bindParam(':name_ja',  $jaName,  PDO::PARAM_STR);
 		
 		$stmt->execute();
 		
