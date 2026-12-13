@@ -2,9 +2,10 @@
 
 final class Authorizer
 {
-	private const BLOCKED_IPS_FILENAME          = 'blockings/.blocked-ips.txt';
-	private const BLOCKED_USER_AGENTS_FILENAME  = 'blockings/.blocked-user-agents.txt';
-	private const BLOCKED_REQUESTS_FILENAME     = 'blockings/.blocked-requests.txt';
+	private const BLOCKINGS_DIRECTORY          = 'blockings';
+	private const BLOCKED_IPS_FILENAME         = 'blockings/blocked-ips.php';
+	private const BLOCKED_USER_AGENTS_FILENAME = 'blockings/blocked-user-agents.php';
+	private const BLOCKED_REQUESTS_FILENAME    = 'blockings/blocked-requests.php';
 	
 	private const RATE_LIMIT_WINDOW         = 10;
 	private const RATE_LIMIT_COUNT          = 20;
@@ -36,22 +37,15 @@ final class Authorizer
 	
 	public static function isCurrentIpBlocked(): bool
 	{
-		$blockedIps = new SplFileObject(self::BLOCKED_IPS_FILENAME);
-		$blockedIps->setFlags(SplFileObject::DROP_NEW_LINE);
+		$key = $_SERVER['REMOTE_ADDR'];
+		$map = (require self::BLOCKED_IPS_FILENAME);
 		
-		foreach ($blockedIps as $blockedIp)
-		{
-			if ($_SERVER['REMOTE_ADDR'] === $blockedIp)
-				return true;
-		}
-		
-		return false;
+		return isset($map[$key]);
 	}
 	
 	public static function isRequestForbidden(): bool
 	{
-		$blockedRequests = new SplFileObject(self::BLOCKED_REQUESTS_FILENAME);
-		$blockedRequests->setFlags(SplFileObject::DROP_NEW_LINE);
+		$blockedRequests = (require self::BLOCKED_REQUESTS_FILENAME);
 		
 		foreach ($blockedRequests as $blockedRequest)
 		{
@@ -64,12 +58,11 @@ final class Authorizer
 	
 	public static function isCurrentUserAgentBlocked(): bool
 	{
-		$blockedUserAgents = new SplFileObject(self::BLOCKED_USER_AGENTS_FILENAME);
-		$blockedUserAgents->setFlags(SplFileObject::DROP_NEW_LINE);
+		$blockedAgents = (require self::BLOCKED_USER_AGENTS_FILENAME);
 		
-		foreach ($blockedUserAgents as $blockedUserAgent)
+		foreach ($blockedAgents as $blockedAgent)
 		{
-			if (str_contains($_SERVER['HTTP_USER_AGENT'], $blockedUserAgent))
+			if (str_contains($_SERVER['HTTP_USER_AGENT'], $blockedAgent))
 				return true;
 		}
 		
@@ -78,8 +71,18 @@ final class Authorizer
 	
 	public static function blockCurrentIp(): void
 	{
-		$blockedIps = new SplFileObject(self::BLOCKED_IPS_FILENAME, 'a');
-		$blockedIps->fwrite($_SERVER['REMOTE_ADDR'].PHP_EOL);
+		$key = $_SERVER['REMOTE_ADDR'];
+		
+		$map = (require self::BLOCKED_IPS_FILENAME);
+		$map[$key] = 1;
+		
+		$phpCode = "<?php\n\nreturn ".var_export($map, true).";\n";
+		$tmpName = self::BLOCKINGS_DIRECTORY.'/.'.uniqid('', true).'.tmp';
+		
+		file_put_contents($tmpName, $phpCode, LOCK_EX);
+		rename($tmpName, self::BLOCKED_IPS_FILENAME);
+		
+		opcache_invalidate(self::BLOCKED_IPS_FILENAME, true);
 	}
 	
 	public static function updateRateLimit(): void
