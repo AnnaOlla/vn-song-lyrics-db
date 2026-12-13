@@ -16,7 +16,8 @@ return
 		'add' =>
 		[
 			'heading'  => 'Add Data',
-			'language' => 'Add Language'
+			'language' => 'Add Language',
+			'tag'      => 'Add Tag'
 		],
 		
 		'view' =>
@@ -50,7 +51,7 @@ return
 		]
 	],
 	
-	'edit' =>
+	'editor' =>
 	[
 		'language' =>
 		[
@@ -60,10 +61,27 @@ return
 				'edit' => 'Edit Language'
 			],
 			
-			'original_name' => 'Own Name',
-			'russian_name'  => 'Name in Russian',
-			'english_name'  => 'Name in English',
-			'japanese_name' => 'Name in Japanese'
+			'name_own' => 'Own Name',
+			'name_ru'  => 'Name in Russian',
+			'name_en'  => 'Name in English',
+			'name_ja'  => 'Name in Japanese'
+		],
+		
+		'tag' =>
+		[
+			'heading' =>
+			[
+				'add'  => 'Add Tag',
+				'edit' => 'Edit Tag'
+			],
+			
+			'name_ru'        => 'Name in Russian',
+			'name_en'        => 'Name in English',
+			'name_ja'        => 'Name in Japanese',
+			'description_ru' => 'Description in Russian',
+			'description_en' => 'Description in English',
+			'description_ja' => 'Description in Japanese',
+			'table_name'     => 'Table Name'
 		]
 	],
 	

@@ -94,19 +94,19 @@ class AdministratorView extends ContributorView
 				'.$this->createHeading($heading, 1).'
 				<form method="POST" enctype="multipart/form-data" autocomplete="off">
 					<section>
-						'.$this->createHeadingForInput('Own Name', 2, true).'
+						'.$this->createHeadingForInput(__('administrator.editor.language.name_own'), 2, true).'
 						'.$this->createTextInput(['name' => 'own_name', 'value' => $ownName, 'required' => true]).'
 					</section>
 					<section>
-						'.$this->createHeadingForInput('Name in Russian', 2, true).'
+						'.$this->createHeadingForInput(__('administrator.editor.language.name_ru'), 2, true).'
 						'.$this->createTextInput(['name' => 'name_ru', 'value' => $ruName, 'required' => true]).'
 					</section>
 					<section>
-						'.$this->createHeadingForInput('Name in English', 2, true).'
+						'.$this->createHeadingForInput(__('administrator.editor.language.name_en'), 2, true).'
 						'.$this->createTextInput(['name' => 'name_en', 'value' => $enName, 'required' => true]).'
 					</section>
 					<section>
-						'.$this->createHeadingForInput('Name in Japanese', 2, true).'
+						'.$this->createHeadingForInput(__('administrator.editor.language.name_ja'), 2, true).'
 						'.$this->createTextInput(['name' => 'name_ja', 'value' => $jaName, 'required' => true]).'
 					</section>
 					<section>
@@ -180,31 +180,31 @@ class AdministratorView extends ContributorView
 				'.$this->createHeading($heading, 1).'
 				<form method="POST" enctype="multipart/form-data" autocomplete="off">
 					<section>
-						'.$this->createHeadingForInput('Name in Russian', 2, true).'
+						'.$this->createHeadingForInput(__('administrator.editor.tag.name_ru'), 2, true).'
 						'.$this->createTextInput(['name' => 'name_ru', 'value' => $nameRu, 'required' => true]).'
 					</section>
 					<section>
-						'.$this->createHeadingForInput('Name in English', 2, true).'
+						'.$this->createHeadingForInput(__('administrator.editor.tag.name_en'), 2, true).'
 						'.$this->createTextInput(['name' => 'name_en', 'value' => $nameEn, 'required' => true]).'
 					</section>
 					<section>
-						'.$this->createHeadingForInput('Name in Japanese', 2, true).'
+						'.$this->createHeadingForInput(__('administrator.editor.tag.name_ja'), 2, true).'
 						'.$this->createTextInput(['name' => 'name_ja', 'value' => $nameJa, 'required' => true]).'
 					</section>
 					<section>
-						'.$this->createHeadingForInput('Description in Russian', 2, true).'
+						'.$this->createHeadingForInput(__('administrator.editor.tag.description_ru'), 2, true).'
 						'.$this->createTextarea($descriptionRu, ['name' => 'description_ru', 'required' => true]).'
 					</section>
 					<section>
-						'.$this->createHeadingForInput('Description in English', 2, true).'
+						'.$this->createHeadingForInput(__('administrator.editor.tag.description_en'), 2, true).'
 						'.$this->createTextarea($descriptionEn, ['name' => 'description_en', 'required' => true]).'
 					</section>
 					<section>
-						'.$this->createHeadingForInput('Description in Japanese', 2, true).'
+						'.$this->createHeadingForInput(__('administrator.editor.tag.description_ja'), 2, true).'
 						'.$this->createTextarea($descriptionJa, ['name' => 'description_ja', 'required' => true]).'
 					</section>
 					<section>
-						'.$this->createHeadingForInput('Table', 2, true).'
+						'.$this->createHeadingForInput(__('administrator.editor.tag.table_name'), 2, true).'
 						'.$this->createSearchableSelect
 						(
 							iteratedOptions:         $tableNames,
@@ -242,22 +242,22 @@ class AdministratorView extends ContributorView
 	
 	final public function renderAddLanguagePage(): void
 	{
-		$this->renderLanguageEditor(null, 'Add Language');
+		$this->renderLanguageEditor(null, __('administrator.editor.language.heading.add'));
 	}
 	
 	final public function renderEditLanguagePage(array $language): void
 	{
-		$this->renderLanguageEditor($language, 'Edit Language');
+		$this->renderLanguageEditor($language, __('administrator.editor.language.heading.edit'));
 	}
 	
 	final public function renderAddTagPage(): void
 	{
-		$this->renderTagEditor(null, 'Add Tag');
+		$this->renderTagEditor(null, __('administrator.editor.tag.heading.add'));
 	}
 	
 	final public function renderEditTagPage(array $tag): void
 	{
-		$this->renderTagEditor($tag, 'Edit Tag');
+		$this->renderTagEditor($tag, __('administrator.editor.tag.heading.edit'));
 	}
 	
 	final public function renderReportListPage(array $reports): void
