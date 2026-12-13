@@ -536,6 +536,45 @@ class AdministratorController extends ContributorController
 		$this->handleRedirect(Http::buildPath($this->language, 'control-panel'));
 	}
 	
+	final public function handleAddTagPage(): void
+	{
+		switch ($_SERVER['REQUEST_METHOD'])
+		{
+			case 'GET':
+				$this->handleAddTagPageGet();
+				break;
+				
+			case 'POST':
+				$this->handleAddTagPagePost();
+				break;
+			
+			default:
+				throw HttpStatus::MethodNotAllowed->exception();
+		}
+	}
+	
+	private function handleAddTagPageGet(): void
+	{
+		$this->view->renderAddTagPage();
+	}
+	
+	private function handleAddTagPagePost(): void
+	{
+		$nameRu        = $_POST['name_ru']        ?? null;
+		$nameEn        = $_POST['name_en']        ?? null;
+		$nameJa        = $_POST['name_ja']        ?? null;
+		$descriptionRu = $_POST['description_ru'] ?? null;
+		$descriptionEn = $_POST['description_en'] ?? null;
+		$descriptionJa = $_POST['description_ja'] ?? null;
+		$tableName     = $_POST['table_name']     ?? null;
+		
+		if (Validation::haveNullOrEmpty($nameRu, $nameEn, $nameJa, $descriptionRu, $descriptionEn, $descriptionJa, $tableName))
+			throw HttpStatus::BadRequest->exception('At least one of not-null values was null/empty', get_defined_vars());
+		
+		$this->model->addTag($nameRu, $nameEn, $nameJa, $descriptionRu, $descriptionEn, $descriptionJa, $tableName);
+		$this->handleRedirect(Http::buildPath($this->language, 'control-panel'));
+	}
+	
 	final public function handleReportListPage(): void
 	{
 		switch ($_SERVER['REQUEST_METHOD'])

@@ -28,6 +28,7 @@ class AdministratorView extends ContributorView
 				
 				<h2>'.__('administrator.control_panel.add.heading').'</h2>
 				<p><a href="/en/control-panel/add-language">'.__('administrator.control_panel.add.language').'</a></p>
+				<p><a href="/en/control-panel/add-tag">'.__('administrator.control_panel.add.tag').'</a></p>
 				<br>
 				
 				<h2>'.__('administrator.control_panel.view.heading').'</h2>
@@ -127,6 +128,118 @@ class AdministratorView extends ContributorView
 		$this->echoHtml($html);
 	}
 	
+	private function renderTagEditor(array|null $tag, string $heading): void
+	{
+		if ($tag)
+		{
+			$nameRu        = $tag['name_ru'];
+			$nameEn        = $tag['name_en'];
+			$nameJa        = $tag['name_ja'];
+			$descriptionRu = $tag['description_ru'];
+			$descriptionEn = $tag['description_en'];
+			$descriptionJa = $tag['description_ja'];
+			$tableName     =
+			[
+				'to_show' => mb_ucfirst($tag['table_name']),
+				'to_send' => $tag['table_name']
+			];
+		}
+		else
+		{
+			$nameRu        = null;
+			$nameEn        = null;
+			$nameJa        = null;
+			$descriptionRu = null;
+			$descriptionEn = null;
+			$descriptionJa = null;
+			$tableName     = null;
+		}
+		
+		$tableNames =
+		[
+			['to_show' => 'Games',        'to_send' => 'games'],
+			['to_show' => 'Albums',       'to_send' => 'albums'],
+			['to_show' => 'Artists',      'to_send' => 'artists'],
+			['to_show' => 'Characters',   'to_send' => 'characters'],
+			['to_show' => 'Songs',        'to_send' => 'songs'],
+			['to_show' => 'Translations', 'to_send' => 'translations']
+		];
+		
+		$defaultReturnLink = Http::buildPath($this->language, 'control-panel');
+		
+		$html[] = $this->startRender
+		(
+			title:        $heading,
+			cssSheetUris: ['/css/editor-page.css']
+		);
+		
+		$html[] = 
+		'
+		<article>
+			<section>
+				'.$this->createHeading($heading, 1).'
+				<form method="POST" enctype="multipart/form-data" autocomplete="off">
+					<section>
+						'.$this->createHeadingForInput('Name in Russian', 2, true).'
+						'.$this->createTextInput(['name' => 'name_ru', 'value' => $nameRu, 'required' => true]).'
+					</section>
+					<section>
+						'.$this->createHeadingForInput('Name in English', 2, true).'
+						'.$this->createTextInput(['name' => 'name_en', 'value' => $nameEn, 'required' => true]).'
+					</section>
+					<section>
+						'.$this->createHeadingForInput('Name in Japanese', 2, true).'
+						'.$this->createTextInput(['name' => 'name_ja', 'value' => $nameJa, 'required' => true]).'
+					</section>
+					<section>
+						'.$this->createHeadingForInput('Description in Russian', 2, true).'
+						'.$this->createTextarea($descriptionRu, ['name' => 'description_ru', 'required' => true]).'
+					</section>
+					<section>
+						'.$this->createHeadingForInput('Description in English', 2, true).'
+						'.$this->createTextarea($descriptionEn, ['name' => 'description_en', 'required' => true]).'
+					</section>
+					<section>
+						'.$this->createHeadingForInput('Description in Japanese', 2, true).'
+						'.$this->createTextarea($descriptionJa, ['name' => 'description_ja', 'required' => true]).'
+					</section>
+					<section>
+						'.$this->createHeadingForInput('Table', 2, true).'
+						'.$this->createSearchableSelect
+						(
+							iteratedOptions:         $tableNames,
+							selectedOption:          $tableName,
+							addEmptyOption:          true,
+							keyToShownValue:         'to_show',
+							keyToSentValue:          'to_send',
+							attributesForSentInput:  ['name' => 'table_name', 'required' => true],
+							attributesForShownInput:
+							[
+								'placeholder'             => __('base.controls.select.hint_idle'),
+								'data-placeholder-select' => __('base.controls.select.hint_idle'),
+								'data-placeholder-filter' => __('base.controls.select.hint_filter')
+							]
+						).'
+					</section>
+					<section>
+						<section class="page-controls">
+							'.$this->createReturnButton($defaultReturnLink, __('base.controls.button.return')).'
+							'.$this->createFillerSection().'
+							'.$this->createSubmitButton(__('base.controls.button.submit')).'
+						</section>
+					</section>
+				</form>
+			</section>
+			<section>
+			</section>
+		</article>
+		';
+		
+		$html[] = $this->endRender();
+		
+		$this->echoHtml($html);
+	}
+	
 	final public function renderAddLanguagePage(): void
 	{
 		$this->renderLanguageEditor(null, 'Add Language');
@@ -135,6 +248,16 @@ class AdministratorView extends ContributorView
 	final public function renderEditLanguagePage(array $language): void
 	{
 		$this->renderLanguageEditor($language, 'Edit Language');
+	}
+	
+	final public function renderAddTagPage(): void
+	{
+		$this->renderTagEditor(null, 'Add Tag');
+	}
+	
+	final public function renderEditTagPage(array $tag): void
+	{
+		$this->renderTagEditor($tag, 'Edit Tag');
 	}
 	
 	final public function renderReportListPage(array $reports): void

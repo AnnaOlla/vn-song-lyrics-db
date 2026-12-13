@@ -521,6 +521,61 @@ class AdministratorModel extends ContributorModel
 		return $this->pdo->lastInsertId();
 	}
 	
+	final public function addTag
+	(
+		string $nameRu,
+		string $nameEn,
+		string $nameJa,
+		string $descriptionRu,
+		string $descriptionEn,
+		string $descriptionJa,
+		string $tableName
+	): int
+	{
+		$uri = $this->buildUri($nameEn);
+		
+		$stmt = $this->pdo->prepare
+		(
+			'
+			INSERT INTO tags
+			(
+				name_ru,
+				name_en,
+				name_ja,
+				description_ru,
+				description_en,
+				description_ja,
+				table_name,
+				uri
+			)
+			VALUES
+			(
+				:name_ru,
+				:name_en,
+				:name_ja,
+				:description_ru,
+				:description_en,
+				:description_ja,
+				:table_name,
+				:uri
+			)
+			'
+		);
+		
+		$stmt->bindParam(':name_ru',         $nameRu,        PDO::PARAM_STR);
+		$stmt->bindParam(':name_en',         $nameEn,        PDO::PARAM_STR);
+		$stmt->bindParam(':name_ja',         $nameJa,        PDO::PARAM_STR);
+		$stmt->bindParam(':description_ru',  $descriptionRu, PDO::PARAM_STR);
+		$stmt->bindParam(':description_en',  $descriptionEn, PDO::PARAM_STR);
+		$stmt->bindParam(':description_ja',  $descriptionJa, PDO::PARAM_STR);
+		$stmt->bindParam(':table_name',      $tableName,     PDO::PARAM_STR);
+		$stmt->bindParam(':uri',             $uri,           PDO::PARAM_STR);
+		
+		$stmt->execute();
+		
+		return $this->pdo->lastInsertId();
+	}
+	
 	final public function getUserList(): array
 	{
 		$stmt = $this->pdo->query
