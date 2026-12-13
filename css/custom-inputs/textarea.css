@@ -15,8 +15,6 @@
 	margin-top:    var(--element-gap-small);
 	margin-bottom: var(--element-gap-small);
 	
-	text-overflow: ellipsis;
-	overflow-x:    hidden;
 	white-space:   nowrap;
 	
 	resize: none;
