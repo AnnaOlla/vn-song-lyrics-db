@@ -583,7 +583,7 @@ class AdministratorModel extends ContributorModel
 			'
 			SELECT 
 				u.id,
-				r.en_name,
+				r.name_en,
 				u.username,
 				u.uri,
 				u.email,
@@ -602,7 +602,7 @@ class AdministratorModel extends ContributorModel
 				u.id = f.user_id
 			GROUP BY
 				u.id,
-				r.en_name,
+				r.name_en,
 				u.username,
 				u.email,
 				u.timestamp_created,
@@ -813,6 +813,8 @@ class AdministratorModel extends ContributorModel
 		$this->pdo->commit();
 	}
 	
+	/*
+	
 	private function writeSitemapToFile(array $data, string $filepath, bool $isSitemapIndex = false): void
 	{
 		if ($isSitemapIndex)
@@ -870,7 +872,6 @@ class AdministratorModel extends ContributorModel
 				'lastmod'  => $updateTime,
 				'priority' => '0.1'
 			],
-			/*
 			[
 				'loc'      => 'https://'.$_SERVER['HTTP_HOST'].'/'.$language.'/game-list',
 				'lastmod'  => $updateTime,
@@ -901,7 +902,6 @@ class AdministratorModel extends ContributorModel
 				'lastmod'  => $updateTime,
 				'priority' => '0.5'
 			],
-			*/
 			[
 				'loc'      => 'https://'.$_SERVER['HTTP_HOST'].'/'.$language.'/about',
 				'lastmod'  => $updateTime,
@@ -1089,7 +1089,6 @@ class AdministratorModel extends ContributorModel
 	{
 		$data =
 		[
-			/*
 			[
 				'loc'     => 'https://'.$_SERVER['HTTP_HOST'].'/'.self::SITEMAP_STATIC_PAGES_NAME,
 				'lastmod' => date('Y-m-d', filemtime(self::SITEMAP_STATIC_PAGES_NAME))
@@ -1098,12 +1097,10 @@ class AdministratorModel extends ContributorModel
 				'loc'     => 'https://'.$_SERVER['HTTP_HOST'].'/'.self::SITEMAP_GAME_LIST_NAME,
 				'lastmod' => date('Y-m-d', filemtime(self::SITEMAP_GAME_LIST_NAME))
 			],
-			*/
 			[
 				'loc'     => 'https://'.$_SERVER['HTTP_HOST'].'/'.self::SITEMAP_ALBUM_LIST_NAME,
 				'lastmod' => date('Y-m-d', filemtime(self::SITEMAP_ALBUM_LIST_NAME))
 			],
-			/*
 			[
 				'loc'     => 'https://'.$_SERVER['HTTP_HOST'].'/'.self::SITEMAP_ARTIST_LIST_NAME,
 				'lastmod' => date('Y-m-d', filemtime(self::SITEMAP_ARTIST_LIST_NAME))
@@ -1112,7 +1109,6 @@ class AdministratorModel extends ContributorModel
 				'loc'     => 'https://'.$_SERVER['HTTP_HOST'].'/'.self::SITEMAP_CHARACTER_LIST_NAME,
 				'lastmod' => date('Y-m-d', filemtime(self::SITEMAP_CHARACTER_LIST_NAME))
 			],
-			*/
 			[
 				'loc'     => 'https://'.$_SERVER['HTTP_HOST'].'/'.self::SITEMAP_SONG_LIST_NAME,
 				'lastmod' => date('Y-m-d', filemtime(self::SITEMAP_SONG_LIST_NAME))
@@ -1126,6 +1122,8 @@ class AdministratorModel extends ContributorModel
 		
 		$this->writeSitemapToFile($data, $path, true);
 	}
+	
+	*/
 	
 	final public function switchMaintenanceMode(): void
 	{

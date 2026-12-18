@@ -864,6 +864,8 @@ class AdministratorController extends ContributorController
 		$this->view->renderTranslationListPage($list, 0, null, null, null);
 	}
 	
+	/*
+	
 	final public function handleUpdateStaticPageSitemap(): void
 	{
 		switch ($_SERVER['REQUEST_METHOD'])
@@ -1017,6 +1019,8 @@ class AdministratorController extends ContributorController
 		$redirect = Http::buildPath($this->language, 'control-panel');
 		$this->handleRedirect($redirect);
 	}
+	
+	*/
 	
 	final public function handleSwitchMaintenanceMode(): void
 	{

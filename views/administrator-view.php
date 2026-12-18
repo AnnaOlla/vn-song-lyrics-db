@@ -402,7 +402,7 @@ class AdministratorView extends ContributorView
 			'
 							<tr>
 								<td>'.htmlspecialchars($user['id']).'</td>
-								<td>'.htmlspecialchars($user['en_name']).'</td>
+								<td>'.htmlspecialchars($user['name_en']).'</td>
 								<td><a href="'.$link.'">'.htmlspecialchars($user['username']).'</a></td>
 								<td>'.htmlspecialchars(Cryptography::decryptData($user['email'])).'</td>
 								<td>'.htmlspecialchars($user['timestamp_created']).'</td>
