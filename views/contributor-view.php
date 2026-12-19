@@ -1044,10 +1044,12 @@ class ContributorView extends VisitorView
 		array      $song,
 		array|null $relatedPerformers,
 		array|null $relatedLanguages,
+		array|null $relatedTags,
 		array      $artists,
 		array      $characters,
 		array      $originalSongs,
 		array      $languages,
+		array      $tags,
 		string     $heading,
 		string     $nonce
 	): void
@@ -1077,6 +1079,18 @@ class ContributorView extends VisitorView
 					'language_name_en'              => '',
 					'language_name_ja'              => '',
 					'song_language_relation_status' => 'unchecked'
+				]
+			];
+		}
+		
+		if (!$relatedTags)
+		{
+			$relatedTags =
+			[
+				[
+					'id'                                => '',
+					Localizer::localizeArrayKey('name') => '',
+					'song_tag_relation_status'          => 'unchecked'
 				]
 			];
 		}
@@ -1273,6 +1287,48 @@ class ContributorView extends VisitorView
 						).'
 					</section>
 					<section class="has-tooltip" tooltip-id="6">
+						'.$this->createHeadingForInput(__('contributor.edit.lyrics.tags'), 2, true).'
+		';
+		
+		foreach ($relatedTags as $relatedTag)
+		{
+			$disabled = $relatedTag['song_tag_relation_status'] !== 'unchecked';
+		
+			$html[] =
+			'
+						<section class="related-entity-controls">
+							'.$this->createSearchableSelect
+							(
+								iteratedOptions:        $tags,
+								selectedOption:         $relatedTag,
+								addEmptyOption:         true,
+								keyToShownValue:        Localizer::localizeArrayKey('name'),
+								keyToSentValue:         'id',
+								attributesForSentInput: ['name' => 'tag_ids[]', 'id' => 'tag-select', 'required' => true],
+								attributesForShownInput:
+								[
+									  'disabled'                => $disabled,
+									  'placeholder'             => __('base.controls.select.hint_idle'),
+									  'data-placeholder-select' => __('base.controls.select.hint_idle'),
+									  'data-placeholder-filter' => __('base.controls.select.hint_filter')
+								]
+							).'
+							'.$addRowButton = $this->createAddRowButton
+							(
+								attributes: ['class' => ['tag-select']]
+							).'
+							'.$deleteRowButton = $this->createDeleteRowButton
+							(
+								attributes: ['class' => ['tag-select'], 'disabled' => $disabled]
+							).'
+						</section>
+			';
+		}
+		
+		$html[] =
+		'
+					</section>
+					<section class="has-tooltip" tooltip-id="7">
 						<section class="page-controls">
 							'.$this->createReturnButton($returnLink, __('base.controls.button.return')).'
 							'.$this->createFillerSection().'
@@ -1297,6 +1353,7 @@ class ContributorView extends VisitorView
 				__('contributor.edit.lyrics.language'),
 				__('contributor.edit.lyrics.lyrics'),
 				__('contributor.edit.lyrics.notes'),
+				__('contributor.edit.lyrics.tags'),
 				__('contributor.edit.shared.controls')
 			],
 			attributes: ['id' => 'tooltip-headings']
@@ -1311,6 +1368,7 @@ class ContributorView extends VisitorView
 				__('contributor.edit.lyrics.tooltip.language'),
 				__('contributor.edit.lyrics.tooltip.lyrics'),
 				__('contributor.edit.lyrics.tooltip.notes'),
+				__('contributor.edit.lyrics.tooltip.tags'),
 				__('contributor.edit.shared.tooltip.controls')
 			],
 			attributes: ['id' => 'tooltip-contents']
@@ -1630,7 +1688,8 @@ class ContributorView extends VisitorView
 		array $artists,
 		array $characters,
 		array $originalSongs,
-		array $languages
+		array $languages,
+		array $tags
 	): void
 	{	
 		$this->renderLyricsEditorPage
@@ -1639,10 +1698,12 @@ class ContributorView extends VisitorView
 			$song,
 			null,
 			null,
+			null,
 			$artists,
 			$characters,
 			$originalSongs,
 			$languages,
+			$tags,
 			__('contributor.edit.lyrics.heading.add', ['name' => $song['transliterated_name']]),
 			$_SESSION['add_lyrics_page']['nonce']
 		);
@@ -1765,10 +1826,12 @@ class ContributorView extends VisitorView
 		array $song,
 		array $relatedPerformers,
 		array $relatedLanguages,
+		array $relatedTags,
 		array $artists,
 		array $characters,
 		array $originalSongs,
-		array $languages
+		array $languages,
+		array $tags
 	): void
 	{
 		$this->renderLyricsEditorPage
@@ -1777,10 +1840,12 @@ class ContributorView extends VisitorView
 			$song,
 			$relatedPerformers,
 			$relatedLanguages,
+			$relatedTags,
 			$artists,
 			$characters,
 			$originalSongs,
 			$languages,
+			$tags,
 			__('contributor.edit.lyrics.heading.edit', ['name' => $song['transliterated_name']]),
 			$_SESSION['edit_lyrics_page']['nonce']
 		);

@@ -232,7 +232,8 @@ return
 			'translations'    => '翻訳：$translations',
 			'performers'      => '歌唱：$performers',
 			'character_voice' => '$character（ＣＶ．$artist）',
-			'separator'       => '、'
+			'separator'       => '、',
+			'tags'            => 'タグ：$tags'
 		],
 		
 		'notes' =>
@@ -290,6 +291,11 @@ return
 				'hide' => 'きる'
 			]
 		]
+	],
+	
+	'song_tag_list' =>
+	[
+		'heading' => '歌につけるタグ'
 	],
 	
 	'feedback' =>

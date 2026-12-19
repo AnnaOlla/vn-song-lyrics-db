@@ -232,7 +232,8 @@ return
 			'translations'    => 'Переводы: $translations',
 			'performers'      => 'Исполнители: $performers',
 			'character_voice' => '$character (CV. $artist)',
-			'separator'       => ', '
+			'separator'       => ', ',
+			'tags'            => 'Тэги: $tags'
 		],
 		
 		'notes' =>
@@ -290,6 +291,11 @@ return
 				'hide' => 'Скрывать'
 			]
 		]
+	],
+	
+	'song_tag_list' =>
+	[
+		'heading' => 'Тэги для песен'
 	],
 	
 	'feedback' =>

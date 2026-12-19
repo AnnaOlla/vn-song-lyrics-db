@@ -6,7 +6,7 @@ class ContributorController extends VisitorController
 	{
 		parent::__construct($language);
 		
-		$this->model = new ContributorModel;
+		$this->model = new ContributorModel($language);
 		$this->view = new ContributorView($language);
 	}
 	
@@ -597,6 +597,11 @@ class ContributorController extends VisitorController
 			hasVocal:     true,
 			orderBy:      ['sn.transliterated_name ASC']
 		);
+		$tags       = $this->model->getSongTagList
+		(
+			fetchMinInfo: true,
+			orderBy:      ['name_'.$this->language.' ASC']
+		);
 		
 		$_SESSION['add_lyrics_page']['nonce'] = Cryptography::generateNonce();
 		
@@ -607,7 +612,8 @@ class ContributorController extends VisitorController
 			$artists,
 			$characters,
 			$originals,
-			$languages
+			$languages,
+			$tags
 		);
 	}
 	
@@ -622,6 +628,7 @@ class ContributorController extends VisitorController
 		$languageIds       = $_POST['language_ids']                ?? [];
 		$lyrics            = $_POST['lyrics']                      ?? null;
 		$notes             = $_POST['notes']                       ?? null;
+		$tagIds            = $_POST['tag_ids']                     ?? [];
 		$userAddedId       = $_SESSION['user']['id'];
 		$userNonce         = $_POST['nonce']                       ?? null;
 		$serverNonce       = $_SESSION['add_lyrics_page']['nonce'] ?? null;
@@ -632,6 +639,7 @@ class ContributorController extends VisitorController
 		$languageIds       = Parsing::parseNullableIntegerArray($languageIds, 1);
 		$lyrics            = Parsing::trimNullableText($lyrics);
 		$notes             = Parsing::trimNullableText($notes);
+		$tagIds            = Parsing::parseNullableIntegerArray($tagIds, 1);
 		
 		$allArtistIds      = $this->model->getArtistList(fetchMinInfo: true);
 		$allArtistIds      = array_column($allArtistIds, 'id');
@@ -649,6 +657,8 @@ class ContributorController extends VisitorController
 		);
 		$allOriginalIds    = array_column($allOriginalIds, 'id');
 		$allOriginalIds[]  = null;
+		$allTagIds         = $this->model->getSongTagList(fetchMinInfo: true);
+		$allTagIds         = array_column($allTagIds, 'id');
 		
 		if (!Validation::areNoncesEqual($serverNonce, $userNonce))
 			throw HttpStatus::BadRequest->exception('Nonce was incorrect', get_defined_vars());
@@ -677,6 +687,9 @@ class ContributorController extends VisitorController
 		if ($languageIds && array_diff($languageIds, $allLanguageIds))
 			throw HttpStatus::UnprocessableEntity->exception('One of languageIds was invalid', get_defined_vars());
 		
+		if ($tagIds && array_diff($tagIds, $allTagIds))
+			throw HttpStatus::UnprocessableEntity->exception('One of tagIds was invalid', get_defined_vars());
+		
 		$this->model->addLyrics
 		(
 			$album['uri'],
@@ -692,6 +705,9 @@ class ContributorController extends VisitorController
 		
 		foreach (array_combine($artistIds, $characterIds) as $artistId => $characterId)
 			$this->model->addSongArtistCharacterRelation($song['id'], $artistId, $characterId, $userAddedId);
+		
+		foreach ($tagIds as $tagId)
+			$this->model->addSongTagRelation($song['id'], $tagId, $userAddedId);
 		
 		$link = Http::buildPath($this->language, 'album', $album['uri'], 'song', $song['uri']);
 		$this->handleRedirect($link);
@@ -1452,28 +1468,40 @@ class ContributorController extends VisitorController
 	
 	private function handleEditLyricsPageGet(array $album, array $song): void
 	{
-		$songPerformers = $this->model->getPerformerList
+		$relatedPerformers = $this->model->getPerformerList
 		(
 			fetchMinInfo: true,
 			albumUri:     $album['uri'],
 			songUri:      $song['uri']
 		);
-		$songLanguages = $this->model->getLanguageList
+		$relatedLanguages  = $this->model->getLanguageList
 		(
 			fetchMinInfo: false,
-			songId:       $song['id']
+			songId:       $song['id'],
+			orderBy:      ['name_'.$this->language.' ASC']
+		);
+		$relatedTags       = $this->model->getSongTagList
+		(
+			fetchMinInfo: false,
+			songId:       $song['id'],
+			orderBy:      ['name_'.$this->language.' ASC']
 		);
 		
-		$artists      = $this->model->getArtistList(fetchMinInfo: true);
-		$characters   = $this->model->getCharacterList(fetchMinInfo: true);
-		$languages    = $this->model->getLanguageList(orderBy: ['name_'.$this->language.' ASC']);
-		$originals    = $this->model->getSongList
+		$artists    = $this->model->getArtistList(fetchMinInfo: true);
+		$characters = $this->model->getCharacterList(fetchMinInfo: true);
+		$languages  = $this->model->getLanguageList(orderBy: ['name_'.$this->language.' ASC']);
+		$originals  = $this->model->getSongList
 		(
 			fetchMinInfo: true,
 			isOriginal:   true,
 			excludeId:    $song['id'],
 			hasVocal:     true,
 			orderBy:      ['sn.transliterated_name ASC']
+		);
+		$tags       = $this->model->getSongTagList
+		(
+			fetchMinInfo: false,
+			orderBy:      ['name_'.$this->language.' ASC']
 		);
 		
 		$_SESSION['edit_lyrics_page']['nonce'] = Cryptography::generateNonce();
@@ -1482,12 +1510,14 @@ class ContributorController extends VisitorController
 		(
 			$album,
 			$song,
-			$songPerformers,
-			$songLanguages,
+			$relatedPerformers,
+			$relatedLanguages,
+			$relatedTags,
 			$artists,
 			$characters,
 			$originals,
-			$languages
+			$languages,
+			$tags
 		);
 	}
 	
@@ -1502,6 +1532,7 @@ class ContributorController extends VisitorController
 		$languageIds          = $_POST['language_ids']                 ?? [];
 		$lyrics               = $_POST['lyrics']                       ?? null;
 		$notes                = $_POST['notes']                        ?? null;
+		$tagIds               = $_POST['tag_ids']                      ?? [];
 		$userUpdatedId        = $_SESSION['user']['id'];
 		$userNonce            = $_POST['nonce']                        ?? null;
 		$serverNonce          = $_SESSION['edit_lyrics_page']['nonce'] ?? null;
@@ -1512,6 +1543,7 @@ class ContributorController extends VisitorController
 		$languageIds          = Parsing::parseNullableIntegerArray($languageIds, 1);
 		$lyrics               = Parsing::trimNullableText($lyrics);
 		$notes                = Parsing::trimNullableText($notes);
+		$tagIds               = Parsing::parseNullableIntegerArray($tagIds, 1);
 		
 		$allLanguageIds       = $this->model->getLanguageList();
 		$allLanguageIds       = array_column($allLanguageIds, 'language_id');
@@ -1524,7 +1556,8 @@ class ContributorController extends VisitorController
 		);
 		$allOriginalIds       = array_column($allOriginalIds, 'id');
 		$allOriginalIds[]     = null;
-		
+		$allTagIds            = $this->model->getSongTagList(fetchMinInfo: true);
+		$allTagIds            = array_column($allTagIds, 'id');
 		$allArtistIds         = $this->model->getArtistList(fetchMinInfo: true);
 		$allArtistIds         = array_column($allArtistIds, 'id');
 		$allCharacterIds      = $this->model->getCharacterList(fetchMinInfo: true);
@@ -1563,7 +1596,11 @@ class ContributorController extends VisitorController
 			}
 		);
 		
-		$currentLanguageIds   = $this->model->getLanguageList(fetchMinInfo: true, songId: $song['id']);
+		$currentLanguageIds   = $this->model->getLanguageList
+		(
+			fetchMinInfo: true,
+			songId:       $song['id']
+		);
 		$currentLanguageIds   = array_column($currentLanguageIds, 'language_id');
 		$languageIdsToAdd     = array_udiff
 		(
@@ -1578,6 +1615,31 @@ class ContributorController extends VisitorController
 		(
 			$currentLanguageIds,
 			$languageIds,
+			function ($a, $b)
+			{
+				return $a <=> $b;
+			}
+		);
+		
+		$currentTagIds        = $this->model->getSongTagList
+		(
+			fetchMinInfo: true,
+			songId:       $song['id']
+		);
+		$currentTagIds        = array_column($currentTagIds, 'id');
+		$tagIdsToAdd          = array_udiff
+		(
+			$tagIds,
+			$currentTagIds,
+			function ($a, $b)
+			{
+				return $a <=> $b;
+			}
+		);
+		$tagIdsToDelete       = array_udiff
+		(
+			$currentTagIds,
+			$tagIds,
 			function ($a, $b)
 			{
 				return $a <=> $b;
@@ -1608,6 +1670,9 @@ class ContributorController extends VisitorController
 		if ($languageIds && array_diff($languageIds, $allLanguageIds))
 			throw HttpStatus::UnprocessableEntity->exception('One of languageIds was invalid', get_defined_vars());
 		
+		if ($tagIds && array_diff($tagIds, $allTagIds))
+			throw HttpStatus::UnprocessableEntity->exception('One of tagIds was invalid', get_defined_vars());
+		
 		$this->model->updateLyrics
 		(
 			$album['uri'],
@@ -1630,7 +1695,16 @@ class ContributorController extends VisitorController
 		foreach ($performerIdsToAdd as $performerId)
 			$this->model->addSongArtistCharacterRelation($song['id'], $performerId['artist_id'], $performerId['character_id'], $userUpdatedId);
 		
-		$this->handleRedirect(Http::buildPath($this->language, 'album', $album['uri'], 'song', $song['uri']));
+		var_dump($tagIdsToDelete);
+		
+		foreach ($tagIdsToDelete as $tagId)
+			$this->model->deleteSongTagRelation($song['id'], $tagId, 'unchecked');
+		
+		foreach ($tagIdsToAdd as $tagId)
+			$this->model->addSongTagRelation($song['id'], $tagId, $userUpdatedId);
+		
+		$link = Http::buildPath($this->language, 'album', $album['uri'], 'song', $song['uri']);
+		$this->handleRedirect($link);
 		
 		unset($_SESSION['edit_lyrics_page']);
 	}

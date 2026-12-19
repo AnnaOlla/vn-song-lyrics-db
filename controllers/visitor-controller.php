@@ -11,7 +11,7 @@ class VisitorController extends ErrorController
 	{
 		parent::__construct($language);
 		
-		$this->model = new VisitorModel;
+		$this->model = new VisitorModel($language);
 		$this->view = new VisitorView($language);
 	}
 	
@@ -766,6 +766,12 @@ class VisitorController extends ErrorController
 		$album         = $this->model->getAlbum($albumUri);
 		$song          = $this->model->getSong($albumUri, $songUri);
 		$performerList = $this->model->getPerformerList(albumUri: $album['uri'], songUri: $song['uri']);
+		$tagList       = $this->model->getSongTagList
+		(
+			fetchMinInfo: true,
+			songId:       $song['id'],
+			orderBy:      ['t.name_'.$this->language.' ASC']
+		);
 		
 		if ($song['original_song_id'])
 		{
@@ -827,7 +833,8 @@ class VisitorController extends ErrorController
 					$performerList,
 					$originalAlbum,
 					$originalSong,
-					$translationList
+					$translationList,
+					$tagList
 				);
 				break;
 			
@@ -853,13 +860,14 @@ class VisitorController extends ErrorController
 		array      $performerList,
 		array|null $originalAlbum,
 		array|null $originalSong,
-		array      $translationList
+		array      $translationList,
+		array      $tagList
 	): void
 	{
 		if (!$song['lyrics'] && !$originalSong || !$song['lyrics'] && $originalSong && !$originalSong['lyrics'])
 			$this->view->renderNoLyricsPage($album, $song);
 		else
-			$this->view->renderLyricsPage($album, $song, $originalAlbum, $originalSong, $performerList, $translationList);
+			$this->view->renderLyricsPage($album, $song, $originalAlbum, $originalSong, $performerList, $translationList, $tagList);
 	}
 	
 	final public function handleTranslationPage(string $albumUri, string $songUri, string $translationUri): void
@@ -987,6 +995,40 @@ class VisitorController extends ErrorController
 			$performerList,
 			$translationList
 		);
+	}
+	
+	final public function handleSongTagListPage(): void
+	{
+		$tagList = $this->model->getSongTagList
+		(
+			fetchMinInfo: false,
+			orderBy:      ['name_'.$this->language.' ASC']
+		);
+		
+		switch ($_SERVER['REQUEST_METHOD'])
+		{
+			case 'GET':
+				$this->handleSongTagListPageGet($tagList);
+				break;
+			
+			case 'CONNECT':
+			case 'DELETE':
+			case 'HEAD':
+			case 'OPTIONS':
+			case 'PATCH':
+			case 'POST':
+			case 'PUT':
+			case 'TRACE':
+				throw HttpStatus::MethodNotAllowed->exception();
+			
+			default:
+				throw HttpStatus::NotImplemented->exception();
+		}
+	}
+	
+	private function handleSongTagListPageGet(array $tagList): void
+	{
+		$this->view->renderSongTagListPage($tagList);
 	}
 	
 	final public function handleFeedbackPage(): void

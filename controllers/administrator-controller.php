@@ -6,7 +6,7 @@ class AdministratorController extends ContributorController
 	{
 		parent::__construct($language);
 		
-		$this->model = new AdministratorModel;
+		$this->model = new AdministratorModel($language);
 		$this->view = new AdministratorView($language);
 	}
 	
@@ -240,6 +240,16 @@ class AdministratorController extends ContributorController
 		);
 		
 		// Do not check isSuccess. Languages are copied in case of a non-original song
+		
+		$isSuccess = $this->model->updateSongTagRelationStatus
+		(
+			$albumUri,
+			$songUri,
+			$status,
+			$userId
+		);
+		
+		// Do not check isSuccess. There might not be tags
 	}
 	
 	final public function handleChangeTranslationStatus

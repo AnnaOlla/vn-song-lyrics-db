@@ -232,7 +232,8 @@ return
 			'translations'    => 'Translations: $translations',
 			'performers'      => 'Performers: $performers',
 			'character_voice' => '$character (CV. $artist)',
-			'separator'       => ', '
+			'separator'       => ', ',
+			'tags'            => 'Tags: $tags'
 		],
 		
 		'notes' =>
@@ -290,6 +291,11 @@ return
 				'hide' => 'Off'
 			]
 		]
+	],
+	
+	'song_tag_list' =>
+	[
+		'heading' => 'Tags for Songs'
 	],
 	
 	'feedback' =>

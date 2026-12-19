@@ -103,6 +103,11 @@ final class Localizer
 		return 'language_name_'.self::$language;
 	}
 	
+	public static function localizeArrayKey(string $key): string
+	{
+		return $key.'_'.self::$language;
+	}
+	
 	public static function localizeLanguageName(array $entity): string
 	{
 		return $entity['language_name_'.self::$language];

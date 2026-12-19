@@ -2,11 +2,13 @@
 
 class VisitorModel extends ErrorModel
 {
-	protected PDO $pdo;
+	protected PDO    $pdo;
+	protected string $language;
 	
-	public function __construct()
+	public function __construct(string $language, string $role = 'visitor')
 	{
-		$this->pdo = Configuration::getPdo('visitor');
+		$this->pdo      = Configuration::getPdo($role);
+		$this->language = $language;
 	}
 	
 	final protected function buildUri(string $value): string
@@ -1268,6 +1270,67 @@ class VisitorModel extends ErrorModel
 		
 		$languageList = $stmt->fetchAll(PDO::FETCH_ASSOC);
 		return $languageList;
+	}
+	
+	final public function getSongTagList
+	(
+		bool     $fetchMinInfo = false,
+		int|null $songId       = null,
+		array    $orderBy      = ['t.id ASC']
+	): array
+	{
+		$select = ['t.id', 't.name_ru', 't.name_en', 't.name_ja', 't.uri'];
+		$from   = ['song_tags as t'];
+		$join   = [];
+		$where  = ['TRUE'];
+		$binds  = [];
+		
+		if (!$fetchMinInfo)
+		{
+			$select[] = 't.description_ru';
+			$select[] = 't.description_en';
+			$select[] = 't.description_ja';
+		}
+		
+		if ($songId !== null)
+		{
+			$select[] = 'str.status as song_tag_relation_status';
+			
+			$join[] =
+			'
+			JOIN
+				song_tag_relations AS str
+			ON
+				str.tag_id = t.id
+			';
+			
+			$where[] = 'str.song_id = :song_id';
+			$binds[] = [':song_id', $songId, PDO::PARAM_INT];
+		}
+		
+		$stmt = $this->pdo->prepare
+		(
+			'
+			SELECT
+				'.implode(', ', $select).'
+			FROM
+				'.implode(', ', $from).'
+			
+			'.implode("\n", $join).'
+			
+			WHERE
+				'.implode(' AND ', $where).'
+			ORDER BY
+				'.implode(', ', $orderBy).'
+			'
+		);
+		
+		foreach ($binds as $bind)
+			$stmt->bindParam($bind[0], $bind[1], $bind[2]);
+		$stmt->execute();
+		
+		$tagList = $stmt->fetchAll(PDO::FETCH_ASSOC);
+		return $tagList;
 	}
 	
 	final public function getFeedbackList(): array

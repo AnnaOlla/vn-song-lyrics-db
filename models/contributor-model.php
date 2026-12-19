@@ -2,9 +2,9 @@
 
 class ContributorModel extends VisitorModel
 {
-	public function __construct()
+	public function __construct(string $language, string $role = 'contributor')
 	{
-		$this->pdo = Configuration::getPdo('contributor');
+		parent::__construct($language, $role);
 	}
 	
 	//------------------------------------//
@@ -992,6 +992,41 @@ class ContributorModel extends VisitorModel
 		$stmt->execute();
 	}
 	
+	final public function addSongTagRelation
+	(
+		int $songId,
+		int $tagId,
+		int $userAddedId
+	): void
+	{
+		$stmt = $this->pdo->prepare
+		(
+			'
+			INSERT INTO song_tag_relations
+			(
+				song_id,
+				tag_id,
+				user_added_id,
+				timestamp_added,
+				status
+			)
+			VALUES
+			(
+				:song_id,
+				:tag_id,
+				:user_added_id,
+				NOW(),
+				"unchecked"
+			)
+			'
+		);
+		
+		$stmt->bindParam(':song_id',       $songId,      PDO::PARAM_INT);
+		$stmt->bindParam(':tag_id',        $tagId,       PDO::PARAM_INT);
+		$stmt->bindParam(':user_added_id', $userAddedId, PDO::PARAM_INT);
+		$stmt->execute();
+	}
+	
 	//---------------------------------------------//
 	//      Methods Updating Info in Database      //
 	//---------------------------------------------//
@@ -1923,6 +1958,55 @@ class ContributorModel extends VisitorModel
 			'
 			DELETE FROM
 				song_language_relations
+			WHERE
+				'.implode(' AND ', $where).'
+			'
+		);
+		
+		foreach ($binds as $bind)
+			$stmt->bindParam($bind[0], $bind[1], $bind[2]);
+		$stmt->execute();
+	}
+	
+	final public function deleteSongTagRelation
+	(
+		int|null    $songId      = null,
+		int|null    $tagId       = null,
+		string|null $whereStatus = null
+	): void
+	{
+		if ($songId === null && $tagId === null)
+			throw HttpStatus::InternalServerError->exception('Method called without conditions', get_defined_vars());
+		
+		if (!in_array($whereStatus, [null, 'unchecked', 'checked', 'hidden'], true))
+			throw HttpStatus::InternalServerError->exception(__METHOD__.' called with incorrect status', get_defined_vars());
+		
+		$where = [];
+		$binds = [];
+		
+		if ($whereStatus !== null)
+		{
+			$where[] = 'status = :status';
+			$binds[] = [':status',  $whereStatus, PDO::PARAM_STR];
+		}
+		
+		if ($songId !== null)
+		{
+			$where[] = 'song_id = :song_id';
+			$binds[] = [':song_id', $songId, PDO::PARAM_INT];
+		}
+		
+		if ($tagId !== null)
+		{
+			$where[] = 'tag_id = :tag_id';
+			$binds[] = [':tag_id', $tagId, PDO::PARAM_INT];
+		}
+		
+		$stmt = $this->pdo->prepare
+		(
+			'
+			DELETE FROM
+				song_tag_relations
 			WHERE
 				'.implode(' AND ', $where).'
 			'

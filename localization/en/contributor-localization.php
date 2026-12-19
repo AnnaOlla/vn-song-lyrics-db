@@ -338,6 +338,7 @@ return
 			'language'      => 'Language',
 			'lyrics'        => 'Lyrics',
 			'notes'         => 'Notes',
+			'tags'          => 'Tags',
 			
 			'performs_as'   => 'as',
 			
@@ -384,7 +385,8 @@ return
 								   '<br/><br/>'.
 								   '{nt}1{/nt}　→　If used both in notes and lyrics, creates a clickable link between them.'.
 								   '<br/><br/>'.
-								   'More details on how to use these features are in the <a href="/en/writing-guide#formatting" target="_blank">Writing Guide</a>.'
+								   'More details on how to use these features are in the <a href="/en/writing-guide#formatting" target="_blank">Writing Guide</a>.',
+				'tags'          => 'Apply all matching tags if necessary.'
 			]
 		],
 		

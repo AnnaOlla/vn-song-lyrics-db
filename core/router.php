@@ -74,6 +74,7 @@ final class Router
 		self::addRoute('/{language}/character-list',   'handleCharacterListPage');
 		self::addRoute('/{language}/song-list',        'handleSongListPage');
 		self::addRoute('/{language}/translation-list', 'handleTranslationListPage');
+		self::addRoute('/{language}/song-tag-list',    'handleSongTagListPage');
 		
 		self::addRoute('/{language}/game/{gameUri}',                                               'handleGamePage');
 		self::addRoute('/{language}/album/{albumUri}',                                             'handleAlbumPage');
@@ -144,6 +145,7 @@ final class Router
 		self::addRoute('/{language}/control-panel/update-translation-list-sitemap', 'handleUpdateTranslationListSitemap');
 		
 		self::addRoute('/{language}/control-panel/add-language',            'handleAddLanguagePage');
+		self::addRoute('/{language}/control-panel/add-tag',                 'handleAddTagPage');
 		self::addRoute('/{language}/control-panel/switch-maintenance-mode', 'handleSwitchMaintenanceMode');
 		self::addRoute('/{language}/report/change-status',                  'handleReportStatus');
 		self::addRoute('/{language}/album/{albumUri}/fill-album',           'handleFillAlbumPage');

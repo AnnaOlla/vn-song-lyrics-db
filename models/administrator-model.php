@@ -11,9 +11,9 @@ class AdministratorModel extends ContributorModel
 	private const SITEMAP_SONG_LIST_NAME        = 'sitemap-song-list.xml';
 	private const SITEMAP_TRANSLATION_LIST_NAME = 'sitemap-translation-list.xml';
 	
-	public function __construct()
+	public function __construct(string $language, string $role = 'administrator')
 	{
-		$this->pdo = Configuration::getPdo('administrator');
+		parent::__construct($language, $role);
 	}
 	
 	final public function updateGameStatus(string $gameUri, string $status, int $userReviewedId): bool
@@ -388,6 +388,48 @@ class AdministratorModel extends ContributorModel
 		return ($stmt->rowCount() !== 0);
 	}
 	
+	final public function updateSongTagRelationStatus
+	(
+		string $albumUri,
+		string $songUri,
+		string $status,
+		int    $userReviewedId
+	): bool
+	{
+		$stmt = $this->pdo->prepare
+		(
+			'
+			UPDATE
+				song_tag_relations
+			SET
+				user_reviewed_id   = :user_reviewed_id,
+				timestamp_reviewed = NOW(),
+				status             = :status
+			WHERE
+				song_id =
+				(
+					SELECT
+						id
+					FROM
+						songs
+					WHERE
+						album_id = (SELECT id FROM albums WHERE uri = :album_uri)
+					AND
+						uri = :song_uri
+				)
+			'
+		);
+		
+		$stmt->bindParam(':status',           $status,         PDO::PARAM_STR);
+		$stmt->bindParam(':album_uri',        $albumUri,       PDO::PARAM_STR);
+		$stmt->bindParam(':song_uri',         $songUri,        PDO::PARAM_STR);
+		$stmt->bindParam(':user_reviewed_id', $userReviewedId, PDO::PARAM_INT);
+		
+		$stmt->execute();
+		
+		return ($stmt->rowCount() !== 0);
+	}
+	
 	final public function addFeedbackReply(int $feedbackId, string $replyText, int $moderatorId): bool
 	{
 		$stmt = $this->pdo->prepare
@@ -534,10 +576,13 @@ class AdministratorModel extends ContributorModel
 	{
 		$uri = $this->buildUri($nameEn);
 		
+		if (!in_array($tableName, ['game_tags', 'album_tags', 'artist_tags', 'character_tags', 'song_tags'], true))
+			throw HttpStatus::InternalServerError->exception(__METHOD__.' was called with incorrect table');
+		
 		$stmt = $this->pdo->prepare
 		(
 			'
-			INSERT INTO tags
+			INSERT INTO '.$tableName.'
 			(
 				name_ru,
 				name_en,
@@ -545,7 +590,6 @@ class AdministratorModel extends ContributorModel
 				description_ru,
 				description_en,
 				description_ja,
-				table_name,
 				uri
 			)
 			VALUES
@@ -556,7 +600,6 @@ class AdministratorModel extends ContributorModel
 				:description_ru,
 				:description_en,
 				:description_ja,
-				:table_name,
 				:uri
 			)
 			'
@@ -568,7 +611,6 @@ class AdministratorModel extends ContributorModel
 		$stmt->bindParam(':description_ru',  $descriptionRu, PDO::PARAM_STR);
 		$stmt->bindParam(':description_en',  $descriptionEn, PDO::PARAM_STR);
 		$stmt->bindParam(':description_ja',  $descriptionJa, PDO::PARAM_STR);
-		$stmt->bindParam(':table_name',      $tableName,     PDO::PARAM_STR);
 		$stmt->bindParam(':uri',             $uri,           PDO::PARAM_STR);
 		
 		$stmt->execute();

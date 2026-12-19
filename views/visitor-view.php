@@ -627,7 +627,8 @@ class VisitorView extends ErrorView
 		array|null $translation,
 		array|null $performers,
 		array|null $translations,
-		array|null $originalSong
+		array|null $originalSong,
+		array|null $tags
 	): string
 	{
 		$html[] = '<section class="main-entity">';
@@ -645,6 +646,9 @@ class VisitorView extends ErrorView
 		
 		if ($originalSong !== null)
 			$html[] = $this->createLyricsReferenceToOriginalSong($originalSong);
+		
+		if ($tags !== null)
+			$html[] = $this->createLyricsTagList($tags);
 		
 		if ($translations !== null)
 			$html[] = $this->createLyricsTranslationList($album, $song, $translation, $translations);
@@ -764,31 +768,51 @@ class VisitorView extends ErrorView
 	
 	private function createLyricsPerformerList(array $performers): string
 	{
-		$parts = [];
+		$links = [];
 		
-		for ($i = 0; $i < count($performers); $i++)
+		foreach ($performers as $performer)
 		{
-			if ($performers[$i]['character_uri'] !== null)
+			if ($performer['character_uri'] !== null)
 			{
-				$hrefCharacter = Http::buildPath($this->language, 'character', $performers[$i]['character_uri']);
-				$linkCharacter = $this->createLink($hrefCharacter, $performers[$i]['character_transliterated_name']);
+				$hrefCharacter = Http::buildPath($this->language, 'character', $performer['character_uri']);
+				$linkCharacter = $this->createLink($hrefCharacter, $performer['character_transliterated_name']);
 				
-				$hrefArtist = Http::buildPath($this->language, 'artist', $performers[$i]['artist_uri']);
-				$linkArtist = $this->createLink($hrefArtist, $performers[$i]['artist_transliterated_name']);
+				$hrefArtist = Http::buildPath($this->language, 'artist', $performer['artist_uri']);
+				$linkArtist = $this->createLink($hrefArtist, $performer['artist_transliterated_name']);
 				
-				$parts[] = __('visitor.lyrics.description.character_voice', ['character' => $linkCharacter, 'artist' => $linkArtist]);
+				$links[] = __('visitor.lyrics.description.character_voice', ['character' => $linkCharacter, 'artist' => $linkArtist]);
 			}
 			else
 			{
-				$hrefArtist = Http::buildPath($this->language, 'artist', $performers[$i]['artist_uri']);
-				$linkArtist = $this->createLink($hrefArtist, $performers[$i]['artist_transliterated_name']);
+				$hrefArtist = Http::buildPath($this->language, 'artist', $performer['artist_uri']);
+				$linkArtist = $this->createLink($hrefArtist, $performer['artist_transliterated_name']);
 				
-				$parts[] = $linkArtist;
+				$links[] = $linkArtist;
 			}
 		}
 		
-		$links     = implode(__('visitor.lyrics.description.separator'), $parts);
+		$links     = implode(__('visitor.lyrics.description.separator'), $links);
 		$paragraph = $links ? '<p>'.__('visitor.lyrics.description.performers', ['performers' => $links]).'</p>' : '';
+		
+		return $paragraph;
+	}
+	
+	private function createLyricsTagList(array $tags): string
+	{
+		$links = [];
+		
+		foreach ($tags as $tag)
+		{
+			$key  = Localizer::localizeArrayKey('name');
+			
+			$href = Http::buildPath($this->language, 'song-tag-list').'#'.$tag['uri'];
+			$link = $this->createLink($href, $tag[$key]);
+			
+			$links[] = $link;
+		}
+		
+		$links     = implode(__('visitor.lyrics.description.separator'), $links);
+		$paragraph = $links ? '<p>'.__('visitor.lyrics.description.tags', ['tags' => $links]).'</p>' : '';
 		
 		return $paragraph;
 	}
@@ -1833,6 +1857,47 @@ class VisitorView extends ErrorView
 		$this->echoHtml($html);
 	}
 	
+	final public function renderSongTagListPage(array $tags): void
+	{
+		$html[] = $this->startRender
+		(
+			title:      __('visitor.song_tag_list.heading'),
+			allowIndex: false
+		);
+		
+		$html[] =
+		'
+		<article>
+			<section>
+				<h1>'.__('visitor.song_tag_list.heading').'</h1>
+		';
+		
+		$paragraphs = [];
+		
+		foreach ($tags as $tag)
+		{
+			$name        = Localizer::localizeArrayKey('name');
+			$description = Localizer::localizeArrayKey('description');
+			
+			$heading     = $this->createHeading($tag[$name], 2, ['id' => $tag['uri']]);
+			$description = $this->createParagraph($tag[$description]);
+			
+			$paragraphs[] = $heading.$description;
+		}
+		
+		$html[] = implode('<br>', $paragraphs);
+		
+		$html[] =
+		'
+			</section>
+		</article>
+		';
+		
+		$html[] = $this->endRender();
+		
+		$this->echoHtml($html);
+	}
+	
 	final public function renderGamePage(array $game, array $albums, array $characters): void
 	{
 		$html[] = $this->startRender
@@ -2210,7 +2275,8 @@ class VisitorView extends ErrorView
 		array|null $originalAlbum,
 		array|null $originalSong,
 		array      $performers,
-		array      $translations
+		array      $translations,
+		array      $tags
 	): void
 	{
 		$headingText = __('visitor.lyrics.heading.lyrics', ['name' => $song['transliterated_name']]);
@@ -2255,7 +2321,8 @@ class VisitorView extends ErrorView
 				null,
 				$performers,
 				$translations,
-				$originalSong
+				$originalSong,
+				$tags
 			).'
 			'.$this->createLyricsControls().'
 			<section class="lyrics-section">
