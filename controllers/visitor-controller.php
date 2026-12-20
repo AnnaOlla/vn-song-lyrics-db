@@ -875,6 +875,12 @@ class VisitorController extends ErrorController
 		$album         = $this->model->getAlbum($albumUri);
 		$song          = $this->model->getSong($albumUri, $songUri);
 		$performerList = $this->model->getPerformerList(albumUri: $albumUri, songUri: $songUri);
+		$tagList       = $this->model->getSongTagList
+		(
+			fetchMinInfo: true,
+			songId:       $song['id'],
+			orderBy:      ['t.name_'.$this->language.' ASC']
+		);
 		
 		if ($album && $song && $song['original_song_id'])
 		{
@@ -955,7 +961,8 @@ class VisitorController extends ErrorController
 					$originalSong,
 					$translation,
 					$performerList,
-					$translationList
+					$translationList,
+					$tagList
 				);
 				break;
 			
@@ -982,7 +989,8 @@ class VisitorController extends ErrorController
 		array|null $originalSong,
 		array      $translation,
 		array      $performerList,
-		array      $translationList
+		array      $translationList,
+		array      $tagList
 	): void
 	{
 		$this->view->renderTranslationPage
@@ -993,7 +1001,8 @@ class VisitorController extends ErrorController
 			$originalSong,
 			$translation,
 			$performerList,
-			$translationList
+			$translationList,
+			$tagList
 		);
 	}
 	

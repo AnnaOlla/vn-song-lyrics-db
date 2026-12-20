@@ -2373,7 +2373,8 @@ class VisitorView extends ErrorView
 		array|null $originalSong,
 		array      $translation,
 		array      $performers,
-		array      $translations
+		array      $translations,
+		array      $tags
 	): void
 	{
 		$headingText = __('visitor.lyrics.heading.translation', ['name' => $song['transliterated_name'], 'language' => Localizer::localizeLanguageName($translation)]);
@@ -2418,7 +2419,8 @@ class VisitorView extends ErrorView
 				$translation,
 				$performers,
 				$translations,
-				$originalSong
+				$originalSong,
+				$tags
 			).'
 			'.$this->createLyricsControls().'
 			<section class="lyrics-section">
