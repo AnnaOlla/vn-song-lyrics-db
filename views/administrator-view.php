@@ -205,7 +205,7 @@ class AdministratorView extends ContributorView
 					</section>
 					<section>
 						'.$this->createHeadingForInput(__('administrator.editor.tag.table_name'), 2, true).'
-						'.$this->createSearchableSelect
+						'.$this->createCustomSelect
 						(
 							iteratedOptions:         $tableNames,
 							selectedOption:          $tableName,
@@ -478,11 +478,11 @@ class AdministratorView extends ContributorView
 			$html[] = 
 			'
 								<th>
-									<select class="name-type-select custom-select" data-column="'.$i.'">
-										<option data-type=""                      class="custom-select-option" data-required="false"></option>
-										<option data-type="original_name[]"       class="custom-select-option" data-required="true" >'.__('administrator.fill_album.original_name').'</option>
-										<option data-type="transliterated_name[]" class="custom-select-option" data-required="true" >'.__('administrator.fill_album.transliterated_name').'</option>
-										<option data-type="localized_name[]"      class="custom-select-option" data-required="false">'.__('administrator.fill_album.localized_title').'</option>
+									<select class="name-type-select old-custom-select" data-column="'.$i.'">
+										<option data-type=""                      class="old-custom-select-option" data-required="false"></option>
+										<option data-type="original_name[]"       class="old-custom-select-option" data-required="true" >'.__('administrator.fill_album.original_name').'</option>
+										<option data-type="transliterated_name[]" class="old-custom-select-option" data-required="true" >'.__('administrator.fill_album.transliterated_name').'</option>
+										<option data-type="localized_name[]"      class="old-custom-select-option" data-required="false">'.__('administrator.fill_album.localized_title').'</option>
 									</select>
 									<section class="custom-select-filler"></section>
 								</th>

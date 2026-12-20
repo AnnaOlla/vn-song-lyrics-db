@@ -123,9 +123,9 @@ HTML;
 			'/css/core/general.css',
 			'/css/custom-inputs/button.css',
 			'/css/custom-inputs/checkbox.css',
+			'/css/custom-inputs/custom-select.css',
 			'/css/custom-inputs/fileupload.css',
-			'/css/custom-inputs/searchable-select.css',
-			'/css/custom-inputs/select.css',
+			'/css/custom-inputs/old-custom-select.css',
 			'/css/custom-inputs/textarea.css',
 			'/css/custom-inputs/textinput.css'
 		);
@@ -280,11 +280,11 @@ HTML;
 			$jsScriptUris,
 			'/js/core/emulate-event.js',
 			'/js/core/prepare-entity-name-for-filtering.js',
-			'/js/custom-inputs/checkbox.js',
 			'/js/custom-inputs/captcha-input.js',
+			'/js/custom-inputs/checkbox.js',
+			'/js/custom-inputs/custom-select.js',
 			'/js/custom-inputs/fileupload.js',
-			'/js/custom-inputs/searchable-select.js',
-			'/js/custom-inputs/select.js',
+			'/js/custom-inputs/old-custom-select.js',
 			'/js/custom-inputs/textarea.js'
 		);
 		
@@ -512,7 +512,7 @@ HTML;
 		'
 			<section>
 				<p>'.$prefix.'</p>
-				'.$select = $this->createSearchableSelect
+				'.$select = $this->createCustomSelect
 				(
 					iteratedOptions:         $statuses,
 					selectedOption:          $currentStatus,
@@ -831,7 +831,7 @@ HTML;
 		if ($disabledOptions === null)
 			$disabledOptions = [];
 		
-		$attributes['class'][] = 'custom-select';
+		$attributes['class'][] = 'old-custom-select';
 		
 		$html[] = '<select '.Http::buildAttributes($attributes).'>';
 		
@@ -854,15 +854,15 @@ HTML;
 			
 			$attributes['value'] = $sent;
 			
-			$html[] = '<option class="custom-select-option" '.Http::buildAttributes($attributes).'>'.htmlspecialchars($shown ?? '').'</option>';
+			$html[] = '<option class="old-custom-select-option" '.Http::buildAttributes($attributes).'>'.htmlspecialchars($shown ?? '').'</option>';
 		}
 		
-		$html[] = '</select><section class="custom-select-filler"></section>';
+		$html[] = '</select><section class="old-custom-select-filler"></section>';
 		
 		return implode($html);
 	}
 	
-	final protected function createSearchableSelect
+	final protected function createCustomSelect
 	(
 		array|null  $iteratedOptions         = null,
 		array|null  $disabledOptions         = null,
@@ -903,20 +903,20 @@ HTML;
 			array_unshift($iteratedOptions, $emptyOption);
 		}
 		
-		$attributesForShownInput['class'][]  = 'custom-searchable-select-shown-value';
-		$attributesForShownInput['type']     = 'text';
-		$attributesForShownInput['value']    = $selectedOption[$keyToShownValue];
+		$attributesForShownInput['class'][] = 'custom-select-shown-value';
+		$attributesForShownInput['type']    = 'text';
+		$attributesForShownInput['value']   = $selectedOption[$keyToShownValue];
 		
-		$attributesForSentInput['class'][]  = 'custom-searchable-select-sent-value';
+		$attributesForSentInput['class'][]  = 'custom-select-sent-value';
 		$attributesForSentInput['type']     = 'hidden';
 		$attributesForSentInput['value']    = $selectedOption[$keyToSentValue];
 		
 		$html[] = 
 		'
-			<span class="custom-searchable-select">
+			<span class="custom-select" role="combobox" aria-expanded="false" aria-haspopup="listbox">
 				<input '.Http::buildAttributes($attributesForSentInput).'>
 				<input '.Http::buildAttributes($attributesForShownInput).'>
-				<span class="custom-searchable-select-option-container" tabindex="-1">
+				<span class="custom-select-option-list" role="listbox" hidden tabindex="-1">
 		';
 		
 		foreach ($iteratedOptions as $iteratedOption)
@@ -925,15 +925,15 @@ HTML;
 			
 			$html[] =
 			'
-					<span class="custom-searchable-select-option" data-value="'.htmlspecialchars($iteratedOption[$keyToSentValue] ?? '').'" '.$disabled.' tabindex="-1">
-						<span class="custom-searchable-select-option-shown-value">'.htmlspecialchars($iteratedOption[$keyToShownValue] ?? '').'</span>
+					<span class="custom-select-option" role="option" data-value="'.htmlspecialchars($iteratedOption[$keyToSentValue] ?? '').'" '.$disabled.' tabindex="-1">
+						<span class="custom-select-option-value">'.htmlspecialchars($iteratedOption[$keyToShownValue] ?? '').'</span>
 			';
 			
 			foreach ($keysToShownHints as $keyToShownHint)
 			{
 				$html[] =
 				'
-						<span class="custom-searchable-select-option-shown-hint">'.htmlspecialchars($iteratedOption[$keyToShownHint] ?? '').'</span>
+						<span class="custom-select-option-hint">'.htmlspecialchars($iteratedOption[$keyToShownHint] ?? '').'</span>
 				';
 			}
 			

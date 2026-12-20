@@ -35,12 +35,12 @@
 	flex: 1 1 0;
 }
 
-.results-limit > .custom-searchable-select {
+.results-limit > .custom-select {
 	text-align:      center;
 	text-align-last: center;
 }
 
-.results-limit > .custom-searchable-select > .custom-searchable-select-shown-value {
+.results-limit > .custom-select > .custom-select-shown-value {
 	text-align:      center;
 	text-align-last: center;
 	

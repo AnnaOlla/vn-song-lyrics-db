@@ -162,6 +162,7 @@ main a:hover {
 }
 
 main > article > section,
+main > article > aside,
 main > aside   > section {
 	background-color: var(--color-section);
 	border-radius:    var(--size-border-radius);
@@ -179,6 +180,7 @@ main p, main span {
 }
 
 main > article > section > *,
+main > article > aside > *,
 main > aside   > section > * {
 	margin: var(--element-gap-medium);
 }

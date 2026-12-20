@@ -145,7 +145,7 @@ class ContributorView extends VisitorView
 			$html[] = 
 			'
 						<section class="related-entity-controls">
-							'.$this->createSearchableSelect
+							'.$this->createCustomSelect
 							(
 								iteratedOptions:         $albums,
 								selectedOption:          $relatedAlbum,
@@ -188,7 +188,7 @@ class ContributorView extends VisitorView
 			$html[] = 
 			'
 						<section class="related-entity-controls">
-							'.$this->createSearchableSelect
+							'.$this->createCustomSelect
 							(
 								iteratedOptions:         $characters,
 								selectedOption:          $relatedCharacter,
@@ -398,7 +398,7 @@ class ContributorView extends VisitorView
 			$html[] = 
 			'
 						<section class="related-entity-controls">
-							'.$this->createSearchableSelect
+							'.$this->createCustomSelect
 							(
 								iteratedOptions:         $games,
 								selectedOption:          $relatedGame,
@@ -596,7 +596,7 @@ class ContributorView extends VisitorView
 					</section>
 					<section class="has-tooltip" tooltip-id="8">
 						'.$this->createHeadingForInput(__('contributor.edit.artist.alias_of'), 2, false).'
-						'.$this->createSearchableSelect
+						'.$this->createCustomSelect
 						(
 							iteratedOptions:         $originalArtists,
 							disabledOptions:         [$artist],
@@ -786,7 +786,7 @@ class ContributorView extends VisitorView
 			$html[] = 
 			'
 						<section class="related-entity-controls">
-							'.$this->createSearchableSelect
+							'.$this->createCustomSelect
 							(
 								iteratedOptions:         $games,
 								selectedOption:          $relatedGame,
@@ -965,7 +965,7 @@ class ContributorView extends VisitorView
 					</section>
 					<section class="has-tooltip" tooltip-id="5">
 						'.$this->createHeadingForInput(__('contributor.edit.song.has_lyrics'), 2, true).'
-						'.$this->createSearchableSelect
+						'.$this->createCustomSelect
 						(
 							iteratedOptions:        $vocalOptions,
 							selectedOption:         $hasVocal !== null ? $vocalOptions[$hasVocal] : null,
@@ -1158,7 +1158,7 @@ class ContributorView extends VisitorView
 			$html[] = 
 			'
 						<section class="related-entity-controls">
-							'.$this->createSearchableSelect
+							'.$this->createCustomSelect
 							(
 								iteratedOptions:         $artists,
 								selectedOption:          $relatedPerformer,
@@ -1176,7 +1176,7 @@ class ContributorView extends VisitorView
 								]
 							).'
 							<span>'.__('contributor.edit.lyrics.performs_as').'</span>
-							'.$this->createSearchableSelect
+							'.$this->createCustomSelect
 							(
 								iteratedOptions:         $characters,
 								selectedOption:          $relatedPerformer,
@@ -1210,7 +1210,7 @@ class ContributorView extends VisitorView
 					</section>
 					<section class="has-tooltip" tooltip-id="2">
 						'.$this->createHeadingForInput(__('contributor.edit.lyrics.original_song'), 2, false).'
-						'.$this->createSearchableSelect
+						'.$this->createCustomSelect
 						(
 							iteratedOptions:        $originalSongs,
 							selectedOption:         $originalSong,
@@ -1238,7 +1238,7 @@ class ContributorView extends VisitorView
 			$html[] =
 			'
 						<section class="related-entity-controls">
-							'.$this->createSearchableSelect
+							'.$this->createCustomSelect
 							(
 								iteratedOptions:        $languages,
 								selectedOption:         $relatedLanguage,
@@ -1297,7 +1297,7 @@ class ContributorView extends VisitorView
 			$html[] =
 			'
 						<section class="related-entity-controls">
-							'.$this->createSearchableSelect
+							'.$this->createCustomSelect
 							(
 								iteratedOptions:        $tags,
 								selectedOption:         $relatedTag,
@@ -1429,7 +1429,7 @@ class ContributorView extends VisitorView
 				);
 			}
 			
-			$languageSelect = $this->createSearchableSelect
+			$languageSelect = $this->createCustomSelect
 			(
 				iteratedOptions:        $languages,
 				disabledOptions:        $forbiddenLanguages,

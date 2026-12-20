@@ -7,9 +7,8 @@ function switchElementsOnLyricsPage(e) {
 	let currentSection = currentElement.parentNode.parentNode;
 	
 	// The loop disables/enables all rows
-	// and stops before the last row.
-	// The row with submit and cancel
-	// must be untouched
+	// and stops before the last two rows
+	// Controls and Tags
 	
 	const disabled = (currentElement.value !== '');
 	const display  = (currentElement.value !== '') ? 'none' : '';
@@ -27,6 +26,7 @@ function switchElementsOnLyricsPage(e) {
 /* function main() */ {
 	addEventListenersToAddDeleteButtons(document, 'artist-select character-select');
 	addEventListenersToAddDeleteButtons(document, 'language-select');
+	addEventListenersToAddDeleteButtons(document, 'tag-select');
 	
 	const copyLyricsSelect = document.getElementById('original-song-select');
 	copyLyricsSelect.addEventListener('change', switchElementsOnLyricsPage);

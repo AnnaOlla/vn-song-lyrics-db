@@ -52,7 +52,7 @@ section.search-elements {
 	gap: var(--element-gap-medium);
 }
 
-section.search-elements > .custom-searchable-select > * {
+section.search-elements > .custom-select > * {
 	text-align: center;
 }
 
@@ -62,7 +62,7 @@ section.add-entity-elements {
 	gap: var(--element-gap-medium);
 }
 
-section.add-entity-elements > .custom-searchable-select > * {
+section.add-entity-elements > .custom-select > * {
 	text-align: center;
 }
 
@@ -152,7 +152,7 @@ section.entity-container > a:hover > img {
 		flex: 1;
 	}
 	
-	section.search-elements > .custom-searchable-select {
+	section.search-elements > .custom-select {
 		display: none;
 	}
 	

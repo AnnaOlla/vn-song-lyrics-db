@@ -42,7 +42,7 @@ class VisitorView extends ErrorView
 			);
 		}
 		
-		$select = $this->createSearchableSelect
+		$select = $this->createCustomSelect
 		(
 			iteratedOptions:         $options,
 			selectedOption:          $selectedOption,
@@ -821,13 +821,13 @@ class VisitorView extends ErrorView
 	{
 		return
 		'
-		<section class="lyrics-controls">
+		<aside class="lyrics-controls">
 			<section>
 				<section>
 					<span>'.__('visitor.lyrics.controls.font_size.name').'</span>
 				</section>
 					<section>
-					'.$this->createSearchableSelect
+					'.$this->createCustomSelect
 					(
 						iteratedOptions:         [
 											          [0 => __('visitor.lyrics.controls.font_size.size1'), 1 => -4],
@@ -853,7 +853,7 @@ class VisitorView extends ErrorView
 					<span>'.__('visitor.lyrics.controls.furigana.name').'</span>
 				</section>
 				<section>
-					'.$this->createSearchableSelect
+					'.$this->createCustomSelect
 					(
 						iteratedOptions:         [
 											          [0 => __('visitor.lyrics.controls.furigana.show'), 1 => 1],
@@ -876,7 +876,7 @@ class VisitorView extends ErrorView
 					<span>'.__('visitor.lyrics.controls.notes.name').'</span>
 				</section>
 				<section>
-					'.$this->createSearchableSelect
+					'.$this->createCustomSelect
 					(
 						iteratedOptions:         [
 											          [0 => __('visitor.lyrics.controls.notes.show'), 1 => 1],
@@ -899,7 +899,7 @@ class VisitorView extends ErrorView
 					<span>'.__('visitor.lyrics.controls.colors.name').'</span>
 				</section>
 				<section>
-					'.$this->createSearchableSelect
+					'.$this->createCustomSelect
 					(
 						iteratedOptions:         [
 											         [0 => __('visitor.lyrics.controls.colors.show'), 1 => 1],
@@ -917,7 +917,7 @@ class VisitorView extends ErrorView
 					).'
 				</section>
 			</section>
-		</section>
+		</aside>
 		';
 	}
 	
@@ -1102,7 +1102,7 @@ class VisitorView extends ErrorView
 								'placeholder' => __('base.controls.search.hint')
 							]
 						).'
-						'.$this->createSearchableSelect
+						'.$this->createCustomSelect
 						(
 							iteratedOptions:
 							[
@@ -1130,7 +1130,7 @@ class VisitorView extends ErrorView
 				<section class="add-entity-section">
 					<h2>'.__('visitor.home.add.heading').'</h2>
 					<section class="add-entity-elements">
-						'.$this->createSearchableSelect
+						'.$this->createCustomSelect
 						(
 							iteratedOptions:
 							[
@@ -1462,13 +1462,13 @@ class VisitorView extends ErrorView
 				'.$this->createHeading(__('visitor.game_list.heading'), 1).'
 				'.$this->createButtonAsRestrictedLink($buttonLabel, $buttonAccess, $buttonAttributes).'
 			</section>
-			<section>
+			<aside>
 				<form class="search-section">
 					<section>'.$searchBarBlock.'</section>
 					<section>'.$paginationBlock.'</section>
 					<section>'.$resultsLimitBlock.'</section>
 				</form>
-			</section>
+			</aside>
 		';
 		
 		$html[] = $this->createGameList($games, 2, 'list-entity');
@@ -1536,13 +1536,13 @@ class VisitorView extends ErrorView
 				'.$this->createHeading(__('visitor.album_list.heading'), 1).'
 				'.$this->createButtonAsRestrictedLink($buttonLabel, $buttonAccess, $buttonAttributes).'
 			</section>
-			<section>
+			<aside>
 				<form class="search-section">
 					<section>'.$searchBarBlock.'</section>
 					<section>'.$paginationBlock.'</section>
 					<section>'.$resultsLimitBlock.'</section>
 				</form>
-			</section>
+			</aside>
 		';
 		
 		$html[] = $this->createAlbumList($albums, 2, 'list-entity');
@@ -1610,13 +1610,13 @@ class VisitorView extends ErrorView
 				'.$this->createHeading(__('visitor.artist_list.heading'), 1).'
 				'.$this->createButtonAsRestrictedLink($buttonLabel, $buttonAccess, $buttonAttributes).'
 			</section>
-			<section>
+			<aside>
 				<form class="search-section">
 					<section>'.$searchBarBlock.'</section>
 					<section>'.$paginationBlock.'</section>
 					<section>'.$resultsLimitBlock.'</section>
 				</form>
-			</section>
+			</aside>
 		';
 		
 		$html[] = $this->createArtistList($artists, 2, 'list-entity');
@@ -1684,13 +1684,13 @@ class VisitorView extends ErrorView
 				'.$this->createHeading(__('visitor.character_list.heading'), 1).'
 				'.$this->createButtonAsRestrictedLink($buttonLabel, $buttonAccess, $buttonAttributes).'
 			</section>
-			<section>
+			<aside>
 				<form class="search-section">
 					<section>'.$searchBarBlock.'</section>
 					<section>'.$paginationBlock.'</section>
 					<section>'.$resultsLimitBlock.'</section>
 				</form>
-			</section>
+			</aside>
 		';
 		
 		$html[] = $this->createCharacterList($characters, 2, 'list-entity');
@@ -1753,13 +1753,13 @@ class VisitorView extends ErrorView
 			<section class="entity-list-heading">
 				'.$this->createHeading(__('visitor.song_list.heading'), 1).'
 			</section>
-			<section>
+			<aside>
 				<form class="search-section">
 					<section>'.$searchBarBlock.'</section>
 					<section>'.$paginationBlock.'</section>
 					<section>'.$resultsLimitBlock.'</section>
 				</form>
-			</section>
+			</aside>
 		';
 		
 		$html[] = $this->createSongList($songs, 2, 'list-entity');
@@ -1822,13 +1822,13 @@ class VisitorView extends ErrorView
 			<section class="entity-list-heading">
 				'.$this->createHeading(__('visitor.translation_list.heading'), 1).'
 			</section>
-			<section>
+			<aside>
 				<form class="search-section">
 					<section>'.$searchBarBlock.'</section>
 					<section>'.$paginationBlock.'</section>
 					<section>'.$resultsLimitBlock.'</section>
 				</form>
-			</section>
+			</aside>
 		';
 		
 		$html[] = $this->createTranslationList($translations, 2, 'list-entity');
