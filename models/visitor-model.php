@@ -438,8 +438,7 @@ class VisitorModel extends ErrorModel
 			$stmt->bindParam($bind[0], $bind[1], $bind[2]);
 		$stmt->execute();
 		
-		$gameList = $stmt->fetchAll(PDO::FETCH_ASSOC);
-		return $gameList;
+		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
 	final public function getAlbumList
@@ -548,8 +547,7 @@ class VisitorModel extends ErrorModel
 			$stmt->bindParam($bind[0], $bind[1], $bind[2]);
 		$stmt->execute();
 		
-		$albumList = $stmt->fetchAll(PDO::FETCH_ASSOC);
-		return $albumList;
+		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
 	final public function getArtistList
@@ -673,8 +671,7 @@ class VisitorModel extends ErrorModel
 			$stmt->bindParam($bind[0], $bind[1], $bind[2]);
 		$stmt->execute();
 		
-		$artistList = $stmt->fetchAll(PDO::FETCH_ASSOC);
-		return $artistList;
+		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
 	final public function getCharacterList
@@ -803,8 +800,7 @@ class VisitorModel extends ErrorModel
 			$stmt->bindParam($bind[0], $bind[1], $bind[2]);
 		$stmt->execute();
 		
-		$characterList = $stmt->fetchAll(PDO::FETCH_ASSOC);
-		return $characterList;
+		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
 	final public function getPerformerList
@@ -884,8 +880,7 @@ class VisitorModel extends ErrorModel
 			$stmt->bindParam($bind[0], $bind[1], $bind[2]);
 		$stmt->execute();
 		
-		$performerList = $stmt->fetchAll(PDO::FETCH_ASSOC);
-		return $performerList;
+		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
 	final public function getSongList
@@ -1080,8 +1075,7 @@ class VisitorModel extends ErrorModel
 			$stmt->bindParam($bind[0], $bind[1], $bind[2]);
 		$stmt->execute();
 		
-		$songList = $stmt->fetchAll(PDO::FETCH_ASSOC);
-		return $songList;
+		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
 	final public function getTranslationList
@@ -1206,8 +1200,7 @@ class VisitorModel extends ErrorModel
 			$stmt->bindParam($bind[0], $bind[1], $bind[2]);
 		$stmt->execute();
 		
-		$translationList = $stmt->fetchAll(PDO::FETCH_ASSOC);
-		return $translationList;
+		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
 	final public function getLanguageList
@@ -1268,8 +1261,7 @@ class VisitorModel extends ErrorModel
 			$stmt->bindParam($bind[0], $bind[1], $bind[2]);
 		$stmt->execute();
 		
-		$languageList = $stmt->fetchAll(PDO::FETCH_ASSOC);
-		return $languageList;
+		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
 	final public function getSongTagList
@@ -1329,8 +1321,7 @@ class VisitorModel extends ErrorModel
 			$stmt->bindParam($bind[0], $bind[1], $bind[2]);
 		$stmt->execute();
 		
-		$tagList = $stmt->fetchAll(PDO::FETCH_ASSOC);
-		return $tagList;
+		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
 	final public function getFeedbackList(): array
@@ -1362,8 +1353,7 @@ class VisitorModel extends ErrorModel
 			'
 		);
 		
-		$feedbackList = $stmt->fetchAll(PDO::FETCH_ASSOC);
-		return $feedbackList;
+		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
 	final public function getGameCount
@@ -2197,8 +2187,7 @@ class VisitorModel extends ErrorModel
 			'
 		);
 		
-		$games = $stmt->fetchAll(PDO::FETCH_ASSOC);
-		return $games;
+		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
 	final public function getLastAddedAlbums(int $count): array
@@ -2218,8 +2207,7 @@ class VisitorModel extends ErrorModel
 			'
 		);
 		
-		$albums = $stmt->fetchAll(PDO::FETCH_ASSOC);
-		return $albums;
+		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
 	final public function getLastAddedArtists(int $count): array
@@ -2239,8 +2227,7 @@ class VisitorModel extends ErrorModel
 			'
 		);
 		
-		$artists = $stmt->fetchAll(PDO::FETCH_ASSOC);
-		return $artists;
+		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
 	final public function getLastAddedCharacters(int $count): array
@@ -2260,8 +2247,7 @@ class VisitorModel extends ErrorModel
 			'
 		);
 		
-		$characters = $stmt->fetchAll(PDO::FETCH_ASSOC);
-		return $characters;
+		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
 	final public function getLastAddedLyrics(int $count): array
@@ -2291,8 +2277,7 @@ class VisitorModel extends ErrorModel
 			'
 		);
 		
-		$lyrics = $stmt->fetchAll(PDO::FETCH_ASSOC);
-		return $lyrics;
+		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
 	final public function getLastAddedTranslations(int $count, bool $includeRomanizations): array
@@ -2326,7 +2311,6 @@ class VisitorModel extends ErrorModel
 			'
 		);
 		
-		$translations = $stmt->fetchAll(PDO::FETCH_ASSOC);
-		return $translations;
+		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 }

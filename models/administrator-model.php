@@ -499,8 +499,7 @@ class AdministratorModel extends ContributorModel
 			'
 		);
 		
-		$reportList = $stmt->fetchAll(PDO::FETCH_ASSOC);
-		return $reportList;
+		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
 	final public function updateReportStatus(int $id, string $status): bool
@@ -654,8 +653,7 @@ class AdministratorModel extends ContributorModel
 			'
 		);
 		
-		$userList = $stmt->fetchAll(PDO::FETCH_ASSOC);
-		return $userList;
+		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
 	final public function fetchDataFromVgmdbPage(array $album): array|null
