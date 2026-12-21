@@ -1325,7 +1325,8 @@ class VisitorView extends ErrorView
 		$html[] = $this->startRender
 		(
 			title:        __('visitor.log_in.heading'),
-			cssSheetUris: ['/css/window-in-center-page.css']
+			cssSheetUris: ['/css/window-in-center-page.css'],
+			allowIndex:   false
 		);
 		
 		$html[] = 
@@ -1370,7 +1371,8 @@ class VisitorView extends ErrorView
 		$html[] = $this->startRender
 		(
 			title:        __('visitor.sign_up.heading'),
-			cssSheetUris: ['/css/window-in-center-page.css', '/css/shared/captcha.css']
+			cssSheetUris: ['/css/window-in-center-page.css', '/css/shared/captcha.css'],
+			allowIndex:   false
 		);
 		
 		$policy = '<a href="'.Http::buildPath($this->language, 'policy').'" target="_blank">'.__('visitor.sign_up.confirmation.policy').'</a>';
@@ -1907,7 +1909,8 @@ class VisitorView extends ErrorView
 			[
 				'/css/entity-page.css',
 				'/css/shared/entity.css'
-			]
+			],
+			allowIndex: false
 		);
 		
 		$html[] = 
@@ -1983,7 +1986,8 @@ class VisitorView extends ErrorView
 				'/css/entity-page.css',
 				'/css/shared/entity.css',
 				'/css/track-list-page.css'
-			]
+			],
+			allowIndex: false
 		);
 		
 		$html[] = 
@@ -2054,7 +2058,8 @@ class VisitorView extends ErrorView
 			[
 				'/css/entity-page.css',
 				'/css/shared/entity.css'
-			]
+			],
+			allowIndex: false
 		);
 		
 		$html[] = 
@@ -2147,7 +2152,8 @@ class VisitorView extends ErrorView
 			[
 				'/css/entity-page.css',
 				'/css/shared/entity.css'
-			]
+			],
+			allowIndex: false
 		);
 		
 		$html[] = 
