@@ -53,7 +53,7 @@ form > section > img {
 
 .related-entity-controls > select,
 .related-entity-controls > section.select-fake-filler,
-.related-entity-controls > .custom-searchable-select,
+.related-entity-controls > .custom-select,
 .related-entity-controls > option
 .related-entity-controls > button {
 	flex: 1 1 0;
