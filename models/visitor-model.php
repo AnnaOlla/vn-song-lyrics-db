@@ -11,6 +11,34 @@ class VisitorModel extends ErrorModel
 		$this->language = $language;
 	}
 	
+	//------------------------------------//
+	//        Transaction Methods         //
+	//------------------------------------//
+	
+	final public function beginTransaction(): void
+	{
+		$this->pdo->beginTransaction();
+	}
+	
+	final public function commitTransaction(): void
+	{
+		$this->pdo->commit();
+	}
+	
+	final public function rollBackTransaction(): void
+	{
+		$this->pdo->rollBack();
+	}
+	
+	final public function isInTransaction(): bool
+	{
+		return $this->pdo->inTransaction();
+	}
+	
+	//------------------------------------//
+	//      Methods Building Strings      //
+	//------------------------------------//
+	
 	final protected function buildUri(string $value): string
 	{
 		$uri = mb_strtolower($value);
@@ -18,6 +46,10 @@ class VisitorModel extends ErrorModel
 		$uri = preg_replace('/[^a-z0-9\-]*/u', '', $uri);
 		return $uri;
 	}
+	
+	//------------------------------------------//
+	//      Methods Fetching Specific Info      //
+	//------------------------------------------//
 	
 	final public function getEmailWithUserId(int $id): string|null
 	{

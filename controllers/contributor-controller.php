@@ -98,21 +98,35 @@ class ContributorController extends VisitorController
 		if ($this->model->gameExists($originalName, $transliteratedName))
 			throw HttpStatus::Conflict->exception('A duplicate was sent', get_defined_vars());
 		
-		[$gameId, $gameUri] = $this->model->addGame
-		(
-			$originalName, 
-			$transliteratedName,
-			$localizedName,
-			$logo,
-			$vndbId,
-			$userAddedId
-		);
-		
-		foreach ($albumIds as $albumId)
-			$this->model->addGameAlbumRelation($gameId, $albumId, $userAddedId);
-		
-		foreach ($characterIds as $characterId)
-			$this->model->addCharacterGameRelation($characterId, $gameId, $userAddedId);
+		try
+		{
+			$this->model->beginTransaction();
+			
+			[$gameId, $gameUri] = $this->model->addGame
+			(
+				$originalName, 
+				$transliteratedName,
+				$localizedName,
+				$logo,
+				$vndbId,
+				$userAddedId
+			);
+			
+			foreach ($albumIds as $albumId)
+				$this->model->addGameAlbumRelation($gameId, $albumId, $userAddedId);
+			
+			foreach ($characterIds as $characterId)
+				$this->model->addCharacterGameRelation($characterId, $gameId, $userAddedId);
+			
+			$this->model->commitTransaction();
+		}
+		catch (Throwable $e)
+		{
+			if ($this->model->isInTransaction())
+				$this->model->rollBackTransaction();
+			
+			throw $e;
+		}
 		
 		$link = Http::buildPath($this->language, 'game', $gameUri);
 		$this->handleRedirect($link);
@@ -201,19 +215,33 @@ class ContributorController extends VisitorController
 		if ($this->model->albumExists($originalName, $transliteratedName))
 			throw HttpStatus::Conflict->exception('A duplicate was sent', get_defined_vars());
 		
-		[$albumId, $albumUri] = $this->model->addAlbum
-		(
-			$originalName,
-			$transliteratedName,
-			$localizedName,
-			$cover,
-			$vgmdbId,
-			$songCount,
-			$userAddedId
-		);
-		
-		foreach ($gameIds as $gameId)
-			$this->model->addGameAlbumRelation($gameId, $albumId, $userAddedId);
+		try
+		{
+			$this->model->beginTransaction();
+			
+			[$albumId, $albumUri] = $this->model->addAlbum
+			(
+				$originalName,
+				$transliteratedName,
+				$localizedName,
+				$cover,
+				$vgmdbId,
+				$songCount,
+				$userAddedId
+			);
+			
+			foreach ($gameIds as $gameId)
+				$this->model->addGameAlbumRelation($gameId, $albumId, $userAddedId);
+			
+			$this->model->commitTransaction();
+		}
+		catch (Throwable $e)
+		{
+			if ($this->model->isInTransaction())
+				$this->model->rollBackTransaction();
+			
+			throw $e;
+		}
 		
 		$link = Http::buildPath($this->language, 'album', $albumUri);
 		$this->handleRedirect($link);
@@ -299,16 +327,30 @@ class ContributorController extends VisitorController
 		if ($this->model->artistExists($originalName, $transliteratedName))
 			throw HttpStatus::Conflict->exception('A duplicate was sent', get_defined_vars());
 		
-		[$artistId, $artistUri] = $this->model->addArtist
-		(
-			$originalName,
-			$transliteratedName,
-			$localizedName,
-			$photo,
-			$vgmdbId,
-			$aliasOfId,
-			$userAddedId
-		);
+		try
+		{
+			$this->model->beginTransaction();
+		
+			[$artistId, $artistUri] = $this->model->addArtist
+			(
+				$originalName,
+				$transliteratedName,
+				$localizedName,
+				$photo,
+				$vgmdbId,
+				$aliasOfId,
+				$userAddedId
+			);
+			
+			$this->model->commitTransaction();
+		}
+		catch (Throwable $e)
+		{
+			if ($this->model->isInTransaction())
+				$this->model->rollBackTransaction();
+			
+			throw $e;
+		}
 		
 		$link = Http::buildPath($this->language, 'artist', $artistUri);
 		$this->handleRedirect($link);
@@ -394,19 +436,33 @@ class ContributorController extends VisitorController
 		
 		if ($this->model->characterExists($originalName, $transliteratedName))
 			throw HttpStatus::Conflict->exception('A duplicate was sent', get_defined_vars());
+
+		try
+		{
+			$this->model->beginTransaction();
+			
+			[$characterId, $characterUri] = $this->model->addCharacter
+			(
+				$originalName,
+				$transliteratedName,
+				$localizedName,
+				$image,
+				$vndbId,
+				$userAddedId
+			);
 		
-		[$characterId, $characterUri] = $this->model->addCharacter
-		(
-			$originalName,
-			$transliteratedName,
-			$localizedName,
-			$image,
-			$vndbId,
-			$userAddedId
-		);
-		
-		foreach ($gameIds as $gameId)
-			$this->model->addCharacterGameRelation($characterId, $gameId, $userAddedId);
+			foreach ($gameIds as $gameId)
+				$this->model->addCharacterGameRelation($characterId, $gameId, $userAddedId);
+			
+			$this->model->commitTransaction();
+		}
+		catch (Throwable $e)
+		{
+			if ($this->model->isInTransaction())
+				$this->model->rollBackTransaction();
+			
+			throw $e;
+		}
 		
 		$link = Http::buildPath($this->language, 'character', $characterUri);
 		$this->handleRedirect($link);
@@ -515,17 +571,31 @@ class ContributorController extends VisitorController
 		if ($this->model->songExists($album['uri'], $originalName, $transliteratedName))
 			throw HttpStatus::Conflict->exception('A duplicate was sent', get_defined_vars());
 		
-		$this->model->addSong
-		(
-			$album['uri'],
-			$originalName,
-			$transliteratedName,
-			$localizedName,
-			$discNumber,
-			$trackNumber,
-			$hasVocal,
-			$userAddedId
-		);
+		try
+		{
+			$this->model->beginTransaction();
+			
+			$this->model->addSong
+			(
+				$album['uri'],
+				$originalName,
+				$transliteratedName,
+				$localizedName,
+				$discNumber,
+				$trackNumber,
+				$hasVocal,
+				$userAddedId
+			);
+			
+			$this->model->commitTransaction();
+		}
+		catch (Throwable $e)
+		{
+			if ($this->model->isInTransaction())
+				$this->model->rollBackTransaction();
+			
+			throw $e;
+		}
 		
 		$songCount++;
 		
@@ -690,24 +760,38 @@ class ContributorController extends VisitorController
 		if ($tagIds && array_diff($tagIds, $allTagIds))
 			throw HttpStatus::UnprocessableEntity->exception('One of tagIds was invalid', get_defined_vars());
 		
-		$this->model->addLyrics
-		(
-			$album['uri'],
-			$song['uri'],
-			$originalSongId,
-			$lyrics,
-			$notes,
-			$userAddedId
-		);
-		
-		foreach ($languageIds as $languageId)
-			$this->model->addSongLanguageRelation($song['id'], $languageId, $userAddedId);
-		
-		foreach (array_combine($artistIds, $characterIds) as $artistId => $characterId)
-			$this->model->addSongArtistCharacterRelation($song['id'], $artistId, $characterId, $userAddedId);
-		
-		foreach ($tagIds as $tagId)
-			$this->model->addSongTagRelation($song['id'], $tagId, $userAddedId);
+		try
+		{
+			$this->model->beginTransaction();
+			
+			$this->model->addLyrics
+			(
+				$album['uri'],
+				$song['uri'],
+				$originalSongId,
+				$lyrics,
+				$notes,
+				$userAddedId
+			);
+			
+			foreach ($languageIds as $languageId)
+				$this->model->addSongLanguageRelation($song['id'], $languageId, $userAddedId);
+			
+			foreach (array_combine($artistIds, $characterIds) as $artistId => $characterId)
+				$this->model->addSongArtistCharacterRelation($song['id'], $artistId, $characterId, $userAddedId);
+			
+			foreach ($tagIds as $tagId)
+				$this->model->addSongTagRelation($song['id'], $tagId, $userAddedId);
+			
+			$this->model->commitTransaction();
+		}
+		catch (Throwable $e)
+		{
+			if ($this->model->isInTransaction())
+				$this->model->rollBackTransaction();
+			
+			throw $e;
+		}
 		
 		$link = Http::buildPath($this->language, 'album', $album['uri'], 'song', $song['uri']);
 		$this->handleRedirect($link);
@@ -826,16 +910,30 @@ class ContributorController extends VisitorController
 		if ($this->model->translationExists($album['uri'], $song['uri'], $languageId, $userAddedId))
 			throw HttpStatus::Conflict->exception('A duplicate was sent', get_defined_vars());
 		
-		[$translationId, $translationUri] = $this->model->addTranslation
-		(
-			$album['uri'],
-			$song['uri'],
-			$name,
-			$languageId,
-			$lyrics,
-			$notes,
-			$userAddedId
-		);
+		try
+		{
+			$this->model->beginTransaction();
+			
+			[$translationId, $translationUri] = $this->model->addTranslation
+			(
+				$album['uri'],
+				$song['uri'],
+				$name,
+				$languageId,
+				$lyrics,
+				$notes,
+				$userAddedId
+			);
+			
+			$this->model->commitTransaction();
+		}
+		catch (Throwable $e)
+		{
+			if ($this->model->isInTransaction())
+				$this->model->rollBackTransaction();
+			
+			throw $e;
+		}
 		
 		$link = Http::buildPath($this->language, 'album', $album['uri'], 'song', $song['uri'], 'translation', $translationUri);
 		$this->handleRedirect($link);
@@ -951,28 +1049,42 @@ class ContributorController extends VisitorController
 		if (array_diff($characterIds, $allCharacterIds))
 			throw HttpStatus::UnprocessableEntity->exception('At least one of characterIds was invalid', get_defined_vars());
 		
-		[$gameId, $gameUri] = $this->model->updateGame
-		(
-			$game['uri'],
-			$originalName, 
-			$transliteratedName,
-			$localizedName,
-			$logo,
-			$vndbId,
-			$userUpdatedId
-		);
-		
-		foreach ($albumIdsToAdd as $albumId)
-			$this->model->addGameAlbumRelation($gameId, $albumId, $userUpdatedId);
-		
-		foreach ($albumIdsToDelete as $albumId)
-			$this->model->deleteGameAlbumRelation($gameId, $albumId, 'unchecked');
-		
-		foreach ($characterIdsToAdd as $characterId)
-			$this->model->addCharacterGameRelation($characterId, $gameId, $userUpdatedId);
-		
-		foreach ($characterIdsToDelete as $characterId)
-			$this->model->deleteCharacterGameRelation($characterId, $gameId, 'unchecked');
+		try
+		{
+			$this->model->beginTransaction();
+			
+			[$gameId, $gameUri] = $this->model->updateGame
+			(
+				$game['uri'],
+				$originalName, 
+				$transliteratedName,
+				$localizedName,
+				$logo,
+				$vndbId,
+				$userUpdatedId
+			);
+			
+			foreach ($albumIdsToAdd as $albumId)
+				$this->model->addGameAlbumRelation($gameId, $albumId, $userUpdatedId);
+			
+			foreach ($albumIdsToDelete as $albumId)
+				$this->model->deleteGameAlbumRelation($gameId, $albumId, 'unchecked');
+			
+			foreach ($characterIdsToAdd as $characterId)
+				$this->model->addCharacterGameRelation($characterId, $gameId, $userUpdatedId);
+			
+			foreach ($characterIdsToDelete as $characterId)
+				$this->model->deleteCharacterGameRelation($characterId, $gameId, 'unchecked');
+			
+			$this->model->commitTransaction();
+		}
+		catch (Throwable $e)
+		{
+			if ($this->model->isInTransaction())
+				$this->model->rollBackTransaction();
+			
+			throw $e;
+		}
 		
 		$link = Http::buildPath($this->language, 'game', $gameUri);
 		$this->handleRedirect($link);
@@ -1080,25 +1192,40 @@ class ContributorController extends VisitorController
 		if ($songCount < $currentSongCount)
 			throw HttpStatus::UnprocessableEntity->exception('New song count was less than current', get_defined_vars());
 		
-		[$albumId, $albumUri] = $this->model->updateAlbum
-		(
-			$album['uri'],
-			$originalName,
-			$transliteratedName,
-			$localizedName,
-			$cover,
-			$vgmdbId,
-			$songCount,
-			$userUpdatedId
-		);
+		try
+		{
+			$this->model->beginTransaction();
 		
-		foreach ($gameIdsToAdd as $gameId)
-			$this->model->addGameAlbumRelation($gameId, $albumId, $userUpdatedId);
+			[$albumId, $albumUri] = $this->model->updateAlbum
+			(
+				$album['uri'],
+				$originalName,
+				$transliteratedName,
+				$localizedName,
+				$cover,
+				$vgmdbId,
+				$songCount,
+				$userUpdatedId
+			);
+			
+			foreach ($gameIdsToAdd as $gameId)
+				$this->model->addGameAlbumRelation($gameId, $albumId, $userUpdatedId);
+			
+			foreach ($gameIdsToDelete as $gameId)
+				$this->model->deleteGameAlbumRelation($gameId, $albumId, 'unchecked');
 		
-		foreach ($gameIdsToDelete as $gameId)
-			$this->model->deleteGameAlbumRelation($gameId, $albumId, 'unchecked');
+			$this->model->commitTransaction();
+		}
+		catch (Throwable $e)
+		{
+			if ($this->model->isInTransaction())
+				$this->model->rollBackTransaction();
+			
+			throw $e;
+		}
 		
-		$this->handleRedirect(Http::buildPath($this->language, 'album', $albumUri));
+		$link = Http::buildPath($this->language, 'album', $albumUri);
+		$this->handleRedirect($link);
 		
 		unset($_SESSION['edit_album_page']);
 	}
@@ -1189,19 +1316,34 @@ class ContributorController extends VisitorController
 		if ($aliasOfId === $artist['id'])
 			throw HttpStatus::UnprocessableEntity->exception('aliasOfId caused self-reference', get_defined_vars());
 		
-		[$artistId, $artistUri] = $this->model->updateArtist
-		(
-			$artist['uri'],
-			$originalName,
-			$transliteratedName,
-			$localizedName,
-			$photo,
-			$vgmdbId,
-			$aliasOfId,
-			$userUpdatedId
-		);
+		try
+		{
+			$this->model->beginTransaction();
+			
+			[$artistId, $artistUri] = $this->model->updateArtist
+			(
+				$artist['uri'],
+				$originalName,
+				$transliteratedName,
+				$localizedName,
+				$photo,
+				$vgmdbId,
+				$aliasOfId,
+				$userUpdatedId
+			);
+			
+			$this->model->commitTransaction();
+		}
+		catch (Throwable $e)
+		{
+			if ($this->model->isInTransaction())
+				$this->model->rollBackTransaction();
+			
+			throw $e;
+		}
 		
-		$this->handleRedirect(Http::buildPath($this->language, 'artist', $artistUri));
+		$link = Http::buildPath($this->language, 'artist', $artistUri);
+		$this->handleRedirect($link);
 		
 		unset($_SESSION['edit_artist_page']);
 	}
@@ -1295,24 +1437,39 @@ class ContributorController extends VisitorController
 		if (array_diff($gameIds, $allGameIds))
 			throw HttpStatus::UnprocessableEntity->exception('At least one of gameIds was invalid', get_defined_vars());
 		
-		[$characterId, $characterUri] = $this->model->updateCharacter
-		(
-			$character['uri'],
-			$originalName,
-			$transliteratedName,
-			$localizedName,
-			$image,
-			$vndbId,
-			$userUpdatedId
-		);
+		try
+		{
+			$this->model->beginTransaction();
+			
+			[$characterId, $characterUri] = $this->model->updateCharacter
+			(
+				$character['uri'],
+				$originalName,
+				$transliteratedName,
+				$localizedName,
+				$image,
+				$vndbId,
+				$userUpdatedId
+			);
+			
+			foreach ($gameIdsToAdd as $gameId)
+				$this->model->addCharacterGameRelation($characterId, $gameId, $userUpdatedId);
+			
+			foreach ($gameIdsToDelete as $gameId)
+				$this->model->deleteCharacterGameRelation($characterId, $gameId, 'unchecked');
+			
+			$this->model->commitTransaction();
+		}
+		catch (Throwable $e)
+		{
+			if ($this->model->isInTransaction())
+				$this->model->rollBackTransaction();
+			
+			throw $e;
+		}
 		
-		foreach ($gameIdsToAdd as $gameId)
-			$this->model->addCharacterGameRelation($characterId, $gameId, $userUpdatedId);
-		
-		foreach ($gameIdsToDelete as $gameId)
-			$this->model->deleteCharacterGameRelation($characterId, $gameId, 'unchecked');
-		
-		$this->handleRedirect(Http::buildPath($this->language, 'character', $characterUri));
+		$link = Http::buildPath($this->language, 'character', $characterUri);
+		$this->handleRedirect($link);
 		
 		unset($_SESSION['edit_character_page']);
 	}
@@ -1392,20 +1549,35 @@ class ContributorController extends VisitorController
 		if (!Validation::isPrintableAscii($transliteratedName))
 			throw HttpStatus::UnprocessableEntity->exception('transliteratedName was not ASCII', get_defined_vars());
 		
-		$this->model->updateSong
-		(
-			$album['uri'],
-			$song['uri'],
-			$originalName,
-			$transliteratedName,
-			$localizedName,
-			$song['disc_number'],
-			$song['track_number'],
-			$hasVocal,
-			$userUpdatedId
-		);
+		try
+		{
+			$this->model->beginTransaction();
+			
+			$this->model->updateSong
+			(
+				$album['uri'],
+				$song['uri'],
+				$originalName,
+				$transliteratedName,
+				$localizedName,
+				$song['disc_number'],
+				$song['track_number'],
+				$hasVocal,
+				$userUpdatedId
+			);
+			
+			$this->model->commitTransaction();
+		}
+		catch (Throwable $e)
+		{
+			if ($this->model->isInTransaction())
+				$this->model->rollBackTransaction();
+			
+			throw $e;
+		}
 		
-		$this->handleRedirect(Http::buildPath($this->language, 'album', $album['uri']));
+		$link = Http::buildPath($this->language, 'album', $album['uri']);
+		$this->handleRedirect($link);
 		
 		unset($_SESSION['edit_song_page']);
 	}
@@ -1673,35 +1845,47 @@ class ContributorController extends VisitorController
 		if ($tagIds && array_diff($tagIds, $allTagIds))
 			throw HttpStatus::UnprocessableEntity->exception('One of tagIds was invalid', get_defined_vars());
 		
-		$this->model->updateLyrics
-		(
-			$album['uri'],
-			$song['uri'],
-			$originalSongId,
-			$lyrics,
-			$notes,
-			$userUpdatedId
-		);
-		
-		foreach ($languageIdsToDelete as $languageId)
-			$this->model->deleteSongLanguageRelation($song['id'], $languageId, 'unchecked');
-		
-		foreach ($languageIdsToAdd as $languageId)
-			$this->model->addSongLanguageRelation($song['id'], $languageId, $userUpdatedId);
-		
-		foreach ($performerIdsToDelete as $performerId)
-			$this->model->deleteSongArtistCharacterRelation($song['id'], $performerId['artist_id'], $performerId['character_id'], 'unchecked');
-		
-		foreach ($performerIdsToAdd as $performerId)
-			$this->model->addSongArtistCharacterRelation($song['id'], $performerId['artist_id'], $performerId['character_id'], $userUpdatedId);
-		
-		var_dump($tagIdsToDelete);
-		
-		foreach ($tagIdsToDelete as $tagId)
-			$this->model->deleteSongTagRelation($song['id'], $tagId, 'unchecked');
-		
-		foreach ($tagIdsToAdd as $tagId)
-			$this->model->addSongTagRelation($song['id'], $tagId, $userUpdatedId);
+		try
+		{
+			$this->model->beginTransaction();
+			
+			$this->model->updateLyrics
+			(
+				$album['uri'],
+				$song['uri'],
+				$originalSongId,
+				$lyrics,
+				$notes,
+				$userUpdatedId
+			);
+			
+			foreach ($languageIdsToDelete as $languageId)
+				$this->model->deleteSongLanguageRelation($song['id'], $languageId, 'unchecked');
+			
+			foreach ($languageIdsToAdd as $languageId)
+				$this->model->addSongLanguageRelation($song['id'], $languageId, $userUpdatedId);
+			
+			foreach ($performerIdsToDelete as $performerId)
+				$this->model->deleteSongArtistCharacterRelation($song['id'], $performerId['artist_id'], $performerId['character_id'], 'unchecked');
+			
+			foreach ($performerIdsToAdd as $performerId)
+				$this->model->addSongArtistCharacterRelation($song['id'], $performerId['artist_id'], $performerId['character_id'], $userUpdatedId);
+			
+			foreach ($tagIdsToDelete as $tagId)
+				$this->model->deleteSongTagRelation($song['id'], $tagId, 'unchecked');
+			
+			foreach ($tagIdsToAdd as $tagId)
+				$this->model->addSongTagRelation($song['id'], $tagId, $userUpdatedId);
+			
+			$this->model->commitTransaction();
+		}
+		catch (Throwable $e)
+		{
+			if ($this->model->isInTransaction())
+				$this->model->rollBackTransaction();
+			
+			throw $e;
+		}
 		
 		$link = Http::buildPath($this->language, 'album', $album['uri'], 'song', $song['uri']);
 		$this->handleRedirect($link);
@@ -1792,16 +1976,30 @@ class ContributorController extends VisitorController
 		if (Validation::haveNullOrEmpty($name, $lyrics))
 			throw HttpStatus::UnprocessableEntity->exception('At least one of not-null values was null/empty', get_defined_vars());
 		
-		$this->model->updateTranslation
-		(
-			$album['uri'],
-			$song['uri'],
-			$translation['uri'],
-			$name,
-			$lyrics,
-			$notes,
-			$userUpdatedId
-		);
+		try
+		{
+			$this->model->beginTransaction();
+			
+			$this->model->updateTranslation
+			(
+				$album['uri'],
+				$song['uri'],
+				$translation['uri'],
+				$name,
+				$lyrics,
+				$notes,
+				$userUpdatedId
+			);
+			
+			$this->model->commitTransaction();
+		}
+		catch (Throwable $e)
+		{
+			if ($this->model->isInTransaction())
+				$this->model->rollBackTransaction();
+			
+			throw $e;
+		}
 		
 		$link = Http::buildPath($this->language, 'album', $album['uri'], 'song', $song['uri'], 'translation', $translation['uri']);
 		$this->handleRedirect($link);
