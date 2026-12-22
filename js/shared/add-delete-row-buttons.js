@@ -10,7 +10,7 @@ function addInputRow(e, entityClass) {
 	
 	section.insertBefore(newRow, nextRow);
 	
-	const selects = newRow.querySelectorAll('.custom-searchable-select');
+	const selects = newRow.querySelectorAll('.custom-select');
 	for (select of selects) {
 		const hiddenInput = select.children[0];
 		const actualInput = select.children[1];
@@ -21,9 +21,9 @@ function addInputRow(e, entityClass) {
 		hiddenInput.disabled = false;
 		actualInput.disabled = false;
 		
-		actualInput.addEventListener('focus', customSearchableSelectOnFocus);
-		actualInput.addEventListener('blur',  customSearchableSelectOnBlur);
-		actualInput.addEventListener('input', customSearchableSelectOnInput);
+		actualInput.addEventListener('focus', customSelectOnFocus);
+		actualInput.addEventListener('blur',  customSelectOnBlur);
+		actualInput.addEventListener('input', customSelectOnInput);
 	}
 	
 	const buttons = newRow.getElementsByTagName('button');
@@ -44,7 +44,7 @@ function deleteInputRow(e, entityClass) {
 	if (buttons.length / 2 > 1) {
 		thisRow.remove();
 	} else {
-		const select = section.querySelector('.custom-searchable-select');
+		const select = section.querySelector('.custom-select');
 		const hiddenInput = select.children[0];
 		const actualInput = select.children[1];
 		
