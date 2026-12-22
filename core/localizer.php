@@ -98,11 +98,6 @@ final class Localizer
 		return $text;
 	}
 	
-	public static function localizeLanguageKey(): string
-	{
-		return 'language_name_'.self::$language;
-	}
-	
 	public static function localizeArrayKey(string $key): string
 	{
 		return $key.'_'.self::$language;
