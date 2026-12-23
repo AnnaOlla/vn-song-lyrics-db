@@ -41,8 +41,8 @@ class ContributorController extends VisitorController
 	
 	private function handleAddGamePageGet(): void
 	{
-		$albums     = $this->model->getAlbumList(fetchMinInfo: true);
-		$characters = $this->model->getCharacterList(fetchMinInfo: true);
+		$albums     = $this->model->getAlbums(fetchMinInfo: true);
+		$characters = $this->model->getCharacters(fetchMinInfo: true);
 		
 		$_SESSION['add_game_page']['nonce'] = Cryptography::generateNonce();
 		
@@ -75,9 +75,9 @@ class ContributorController extends VisitorController
 		$characterIds       = Parsing::parseNullableIntegerArray($characterIds, 1);
 		$characterIds       = Parsing::removeNullValues($characterIds);
 		
-		$allAlbumIds        = $this->model->getAlbumList(fetchMinInfo: true);
+		$allAlbumIds        = $this->model->getAlbums(fetchMinInfo: true);
 		$allAlbumIds        = array_column($allAlbumIds, 'id');
-		$allCharacterIds    = $this->model->getCharacterList(fetchMinInfo: true);
+		$allCharacterIds    = $this->model->getCharacters(fetchMinInfo: true);
 		$allCharacterIds    = array_column($allCharacterIds, 'id');
 		
 		if (!Validation::areNoncesEqual($serverNonce, $userNonce))
@@ -165,7 +165,7 @@ class ContributorController extends VisitorController
 	
 	private function handleAddAlbumPageGet(): void
 	{
-		$games = $this->model->getGameList(fetchMinInfo: true);
+		$games = $this->model->getGames(fetchMinInfo: true);
 		
 		$_SESSION['add_album_page']['nonce'] = Cryptography::generateNonce();
 		
@@ -197,7 +197,7 @@ class ContributorController extends VisitorController
 		$gameIds            = Parsing::parseNullableIntegerArray($gameIds, 1);
 		$gameIds            = Parsing::removeNullValues($gameIds);
 		
-		$allGameIds         = $this->model->getGameList(fetchMinInfo: true);
+		$allGameIds         = $this->model->getGames(fetchMinInfo: true);
 		$allGameIds         = array_column($allGameIds, 'id');
 		
 		if (!Validation::areNoncesEqual($serverNonce, $userNonce))
@@ -280,7 +280,7 @@ class ContributorController extends VisitorController
 	
 	private function handleAddArtistPageGet(): void
 	{
-		$originalArtists = $this->model->getArtistList(fetchMinInfo: true, mayBeAlias: false);
+		$originalArtists = $this->model->getArtists(fetchMinInfo: true, mayBeAlias: false);
 		
 		$_SESSION['add_artist_page']['nonce'] = Cryptography::generateNonce();
 		
@@ -309,7 +309,7 @@ class ContributorController extends VisitorController
 		$vgmdbId            = Parsing::parseNullableVgmdbId($vgmdbLink, 'artist');
 		$aliasOfId          = Parsing::parseNullableInteger($aliasOfId, 1);
 		
-		$originalArtists    = $this->model->getArtistList(fetchMinInfo: true, mayBeAlias: false);
+		$originalArtists    = $this->model->getArtists(fetchMinInfo: true, mayBeAlias: false);
 		$originalArtists    = array_column($originalArtists, 'id');
 		
 		if (!Validation::areNoncesEqual($serverNonce, $userNonce))
@@ -389,7 +389,7 @@ class ContributorController extends VisitorController
 	
 	private function handleAddCharacterPageGet(): void
 	{
-		$games = $this->model->getGameList(fetchMinInfo: true);
+		$games = $this->model->getGames(fetchMinInfo: true);
 		
 		$_SESSION['add_character_page']['nonce'] = Cryptography::generateNonce();
 		
@@ -419,7 +419,7 @@ class ContributorController extends VisitorController
 		$gameIds            = Parsing::parseNullableIntegerArray($gameIds, 1);
 		$gameIds            = Parsing::removeNullValues($gameIds);
 		
-		$allGameIds         = $this->model->getGameList(fetchMinInfo: true);
+		$allGameIds         = $this->model->getGames(fetchMinInfo: true);
 		$allGameIds         = array_column($allGameIds, 'id');
 		
 		if (!Validation::areNoncesEqual($serverNonce, $userNonce))
@@ -656,10 +656,10 @@ class ContributorController extends VisitorController
 	
 	private function handleAddLyricsPageGet(array $album, array $song): void
 	{
-		$artists    = $this->model->getArtistList(fetchMinInfo: true);
-		$characters = $this->model->getCharacterList(fetchMinInfo: true);
-		$languages  = $this->model->getLanguageList(orderBy: ['name_'.$this->language.' ASC']);
-		$originals  = $this->model->getSongList
+		$artists    = $this->model->getArtists(fetchMinInfo: true);
+		$characters = $this->model->getCharacters(fetchMinInfo: true);
+		$languages  = $this->model->getLanguages(orderBy: ['name_'.$this->language.' ASC']);
+		$originals  = $this->model->getSongs
 		(
 			fetchMinInfo: true,
 			isOriginal:   true,
@@ -667,7 +667,7 @@ class ContributorController extends VisitorController
 			hasVocal:     true,
 			orderBy:      ['sn.transliterated_name ASC']
 		);
-		$tags       = $this->model->getSongTagList
+		$tags       = $this->model->getSongTags
 		(
 			fetchMinInfo: true,
 			orderBy:      ['name_'.$this->language.' ASC']
@@ -711,14 +711,14 @@ class ContributorController extends VisitorController
 		$notes             = Parsing::trimNullableText($notes);
 		$tagIds            = Parsing::parseNullableIntegerArray($tagIds, 1);
 		
-		$allArtistIds      = $this->model->getArtistList(fetchMinInfo: true);
+		$allArtistIds      = $this->model->getArtists(fetchMinInfo: true);
 		$allArtistIds      = array_column($allArtistIds, 'id');
-		$allCharacterIds   = $this->model->getCharacterList(fetchMinInfo: true);
+		$allCharacterIds   = $this->model->getCharacters(fetchMinInfo: true);
 		$allCharacterIds   = array_column($allCharacterIds, 'id');
 		$allCharacterIds[] = null;
-		$allLanguageIds    = $this->model->getLanguageList();
+		$allLanguageIds    = $this->model->getLanguages();
 		$allLanguageIds    = array_column($allLanguageIds, 'language_id');
-		$allOriginalIds    = $this->model->getSongList
+		$allOriginalIds    = $this->model->getSongs
 		(
 			fetchMinInfo: true,
 			isOriginal:   true,
@@ -727,7 +727,7 @@ class ContributorController extends VisitorController
 		);
 		$allOriginalIds    = array_column($allOriginalIds, 'id');
 		$allOriginalIds[]  = null;
-		$allTagIds         = $this->model->getSongTagList(fetchMinInfo: true);
+		$allTagIds         = $this->model->getSongTags(fetchMinInfo: true);
 		$allTagIds         = array_column($allTagIds, 'id');
 		
 		if (!Validation::areNoncesEqual($serverNonce, $userNonce))
@@ -851,8 +851,8 @@ class ContributorController extends VisitorController
 	
 	private function handleAddTranslationPageGet(array $album, array $song): void
 	{
-		$languages          = $this->model->getLanguageList(orderBy: ['name_'.$this->language.' ASC']);
-		$translationsByUser = $this->model->getTranslationList
+		$languages          = $this->model->getLanguages(orderBy: ['name_'.$this->language.' ASC']);
+		$translationsByUser = $this->model->getTranslations
 		(
 			fetchMinInfo: true,
 			albumUri:     $album['uri'],
@@ -883,7 +883,7 @@ class ContributorController extends VisitorController
 		$lyrics               = Parsing::trimNullableText($lyrics);
 		$notes                = Parsing::trimNullableText($notes);
 		
-		$translationsByUser   = $this->model->getTranslationList
+		$translationsByUser   = $this->model->getTranslations
 		(
 			fetchMinInfo: true,
 			albumUri:     $album['uri'],
@@ -891,7 +891,7 @@ class ContributorController extends VisitorController
 			userAddedUri: $_SESSION['user']['username']
 		);
 		
-		$allLanguages       = $this->model->getLanguageList();
+		$allLanguages       = $this->model->getLanguages();
 		$allLanguages       = array_column($allLanguages, 'language_id');
 		$forbiddenLanguages = array_column($translationsByUser, 'language_id');
 		
@@ -980,20 +980,20 @@ class ContributorController extends VisitorController
 	
 	private function handleEditGamePageGet(array $game): void
 	{
-		$relatedAlbumList     = $this->model->getAlbumList(fetchMinInfo: true, gameUri: $game['uri']);
-		$relatedCharacterList = $this->model->getCharacterList(fetchMinInfo: true, gameUri: $game['uri']);
-		$fullAlbumList        = $this->model->getAlbumList(fetchMinInfo: true);
-		$fullCharacterList    = $this->model->getCharacterList(fetchMinInfo: true);
+		$relatedAlbums     = $this->model->getAlbums(fetchMinInfo: true, gameUri: $game['uri']);
+		$relatedCharacters = $this->model->getCharacters(fetchMinInfo: true, gameUri: $game['uri']);
+		$allAlbums         = $this->model->getAlbums(fetchMinInfo: true);
+		$allCharacters     = $this->model->getCharacters(fetchMinInfo: true);
 		
 		$_SESSION['edit_game_page']['nonce'] = Cryptography::generateNonce();
 		
 		$this->view->renderEditGamePage
 		(
 			$game,
-			$relatedAlbumList,
-			$relatedCharacterList,
-			$fullAlbumList,
-			$fullCharacterList
+			$relatedAlbums,
+			$relatedCharacters,
+			$allAlbums,
+			$allCharacters
 		);
 	}
 	
@@ -1023,16 +1023,16 @@ class ContributorController extends VisitorController
 		$characterIds         = Parsing::parseNullableIntegerArray($characterIds, 1);
 		$characterIds         = Parsing::removeNullValues($characterIds);
 		
-		$allAlbumIds          = $this->model->getAlbumList(fetchMinInfo: true);
+		$allAlbumIds          = $this->model->getAlbums(fetchMinInfo: true);
 		$allAlbumIds          = array_column($allAlbumIds, 'id');
-		$currentAlbumIds      = $this->model->getAlbumList(gameUri: $game['uri'], fetchMinInfo: true);
+		$currentAlbumIds      = $this->model->getAlbums(gameUri: $game['uri'], fetchMinInfo: true);
 		$currentAlbumIds      = array_column($currentAlbumIds, 'id');
 		$albumIdsToAdd        = array_diff($albumIds, $currentAlbumIds);
 		$albumIdsToDelete     = array_diff($currentAlbumIds, $albumIds);
 		
-		$allCharacterIds      = $this->model->getCharacterList(fetchMinInfo: true);
+		$allCharacterIds      = $this->model->getCharacters(fetchMinInfo: true);
 		$allCharacterIds      = array_column($allCharacterIds, 'id');
-		$currentCharacterIds  = $this->model->getCharacterList(gameUri: $game['uri'], fetchMinInfo: true);
+		$currentCharacterIds  = $this->model->getCharacters(gameUri: $game['uri'], fetchMinInfo: true);
 		$currentCharacterIds  = array_column($currentCharacterIds, 'id');
 		$characterIdsToAdd    = array_diff($characterIds, $currentCharacterIds);
 		$characterIdsToDelete = array_diff($currentCharacterIds, $characterIds);
@@ -1131,18 +1131,18 @@ class ContributorController extends VisitorController
 	
 	private function handleEditAlbumPageGet(array $album): void
 	{
-		$relatedGameList  = $this->model->getGameList(fetchMinInfo: true, albumUri: $album['uri']);
+		$relatedGames     = $this->model->getGames(fetchMinInfo: true, albumUri: $album['uri']);
 		$currentSongCount = $this->model->getSongCurrentCount($album['uri']);
-		$fullGameList     = $this->model->getGameList(fetchMinInfo: true);
+		$allGames         = $this->model->getGames(fetchMinInfo: true);
 		
 		$_SESSION['edit_album_page']['nonce'] = Cryptography::generateNonce();
 		
 		$this->view->renderEditAlbumPage
 		(
 			$album,
-			$relatedGameList,
+			$relatedGames,
 			$currentSongCount,
-			$fullGameList
+			$allGames
 		);
 	}
 	
@@ -1171,9 +1171,9 @@ class ContributorController extends VisitorController
 		$gameIds             = Parsing::parseNullableIntegerArray($gameIds, 1);
 		$gameIds             = Parsing::removeNullValues($gameIds);
 		
-		$allGameIds          = $this->model->getGameList(fetchMinInfo: true);
+		$allGameIds          = $this->model->getGames(fetchMinInfo: true);
 		$allGameIds          = array_column($allGameIds, 'id');
-		$currentGameIds      = $this->model->getGameList(albumUri: $album['uri'], fetchMinInfo: true);
+		$currentGameIds      = $this->model->getGames(albumUri: $album['uri'], fetchMinInfo: true);
 		$currentGameIds      = array_column($currentGameIds, 'id');
 		$gameIdsToAdd        = array_diff($gameIds, $currentGameIds);
 		$gameIdsToDelete     = array_diff($currentGameIds, $gameIds);
@@ -1269,7 +1269,7 @@ class ContributorController extends VisitorController
 	
 	private function handleEditArtistPageGet(array $artist): void
 	{
-		$originalArtists = $this->model->getArtistList(fetchMinInfo: true, mayBeAlias: false);
+		$originalArtists = $this->model->getArtists(fetchMinInfo: true, mayBeAlias: false);
 		
 		$_SESSION['edit_artist_page']['nonce'] = Cryptography::generateNonce();
 		
@@ -1298,7 +1298,7 @@ class ContributorController extends VisitorController
 		$vgmdbId             = Parsing::parseNullableVgmdbId($vgmdbLink, 'artist');
 		$aliasOfId           = Parsing::parseNullableInteger($aliasOfId, 1);
 		
-		$originalArtists     = $this->model->getArtistList(fetchMinInfo: true, mayBeAlias: false);
+		$originalArtists     = $this->model->getArtists(fetchMinInfo: true, mayBeAlias: false);
 		$originalArtists     = array_column($originalArtists, 'id');
 		
 		if (!Validation::areNoncesEqual($serverNonce, $userNonce))
@@ -1387,12 +1387,12 @@ class ContributorController extends VisitorController
 	
 	private function handleEditCharacterPageGet(array $character): void
 	{
-		$relatedGamesList = $this->model->getGameList(fetchMinInfo: true, characterUri: $character['uri']);
-		$fullGameList     = $this->model->getGameList(fetchMinInfo: true);
+		$relatedGames = $this->model->getGames(fetchMinInfo: true, characterUri: $character['uri']);
+		$allGames     = $this->model->getGames(fetchMinInfo: true);
 		
 		$_SESSION['edit_character_page']['nonce'] = Cryptography::generateNonce();
 		
-		$this->view->renderEditCharacterPage($character, $relatedGamesList, $fullGameList);
+		$this->view->renderEditCharacterPage($character, $relatedGames, $allGames);
 	}
 	
 	private function handleEditCharacterPagePost(array $character): void
@@ -1418,9 +1418,9 @@ class ContributorController extends VisitorController
 		$gameIds             = Parsing::parseNullableIntegerArray($gameIds, 1);
 		$gameIds             = Parsing::removeNullValues($gameIds);
 		
-		$allGameIds          = $this->model->getGameList(fetchMinInfo: true);
+		$allGameIds          = $this->model->getGames(fetchMinInfo: true);
 		$allGameIds          = array_column($allGameIds, 'id');
-		$currentGameIds      = $this->model->getGameList(characterUri: $character['uri'], fetchMinInfo: true);
+		$currentGameIds      = $this->model->getGames(characterUri: $character['uri'], fetchMinInfo: true);
 		$currentGameIds      = array_column($currentGameIds, 'id');
 		$gameIdsToAdd        = array_diff($gameIds, $currentGameIds);
 		$gameIdsToDelete     = array_diff($currentGameIds, $gameIds);
@@ -1586,7 +1586,7 @@ class ContributorController extends VisitorController
 	{
 		$album        = $this->model->getAlbum($albumUri);
 		$song         = $this->model->getSong($albumUri, $songUri);
-		$translations = $this->model->getTranslationList
+		$translations = $this->model->getTranslations
 		(
 			fetchMinInfo: true,
 			albumUri:     $albumUri,
@@ -1640,29 +1640,29 @@ class ContributorController extends VisitorController
 	
 	private function handleEditLyricsPageGet(array $album, array $song): void
 	{
-		$relatedPerformers = $this->model->getPerformerList
+		$relatedPerformers = $this->model->getPerformers
 		(
 			fetchMinInfo: true,
 			albumUri:     $album['uri'],
 			songUri:      $song['uri']
 		);
-		$relatedLanguages  = $this->model->getLanguageList
+		$relatedLanguages  = $this->model->getLanguages
 		(
 			fetchMinInfo: false,
 			songId:       $song['id'],
 			orderBy:      ['name_'.$this->language.' ASC']
 		);
-		$relatedTags       = $this->model->getSongTagList
+		$relatedTags       = $this->model->getSongTags
 		(
 			fetchMinInfo: false,
 			songId:       $song['id'],
 			orderBy:      ['name_'.$this->language.' ASC']
 		);
 		
-		$artists    = $this->model->getArtistList(fetchMinInfo: true);
-		$characters = $this->model->getCharacterList(fetchMinInfo: true);
-		$languages  = $this->model->getLanguageList(orderBy: ['name_'.$this->language.' ASC']);
-		$originals  = $this->model->getSongList
+		$artists    = $this->model->getArtists(fetchMinInfo: true);
+		$characters = $this->model->getCharacters(fetchMinInfo: true);
+		$languages  = $this->model->getLanguages(orderBy: ['name_'.$this->language.' ASC']);
+		$originals  = $this->model->getSongs
 		(
 			fetchMinInfo: true,
 			isOriginal:   true,
@@ -1670,7 +1670,7 @@ class ContributorController extends VisitorController
 			hasVocal:     true,
 			orderBy:      ['sn.transliterated_name ASC']
 		);
-		$tags       = $this->model->getSongTagList
+		$tags       = $this->model->getSongTags
 		(
 			fetchMinInfo: false,
 			orderBy:      ['name_'.$this->language.' ASC']
@@ -1717,9 +1717,9 @@ class ContributorController extends VisitorController
 		$notes                = Parsing::trimNullableText($notes);
 		$tagIds               = Parsing::parseNullableIntegerArray($tagIds, 1);
 		
-		$allLanguageIds       = $this->model->getLanguageList();
+		$allLanguageIds       = $this->model->getLanguages();
 		$allLanguageIds       = array_column($allLanguageIds, 'language_id');
-		$allOriginalIds       = $this->model->getSongList
+		$allOriginalIds       = $this->model->getSongs
 		(
 			fetchMinInfo: true,
 			isOriginal:   true,
@@ -1728,11 +1728,11 @@ class ContributorController extends VisitorController
 		);
 		$allOriginalIds       = array_column($allOriginalIds, 'id');
 		$allOriginalIds[]     = null;
-		$allTagIds            = $this->model->getSongTagList(fetchMinInfo: true);
+		$allTagIds            = $this->model->getSongTags(fetchMinInfo: true);
 		$allTagIds            = array_column($allTagIds, 'id');
-		$allArtistIds         = $this->model->getArtistList(fetchMinInfo: true);
+		$allArtistIds         = $this->model->getArtists(fetchMinInfo: true);
 		$allArtistIds         = array_column($allArtistIds, 'id');
-		$allCharacterIds      = $this->model->getCharacterList(fetchMinInfo: true);
+		$allCharacterIds      = $this->model->getCharacters(fetchMinInfo: true);
 		$allCharacterIds      = array_column($allCharacterIds, 'id');
 		$allCharacterIds[]    = null;
 		
@@ -1740,7 +1740,7 @@ class ContributorController extends VisitorController
 		for ($i = 0; $i < count($artistIds); $i++)
 			$performerIds[] = ['artist_id' => $artistIds[$i], 'character_id' => $characterIds[$i]];
 		
-		$currentPerformerIds  = $this->model->getPerformerList(albumUri: $album['uri'], songUri: $song['uri'], fetchMinInfo: true);
+		$currentPerformerIds  = $this->model->getPerformers(albumUri: $album['uri'], songUri: $song['uri'], fetchMinInfo: true);
 		$currentPerformerIds  = array_map
 		(
 			function ($array)
@@ -1768,7 +1768,7 @@ class ContributorController extends VisitorController
 			}
 		);
 		
-		$currentLanguageIds   = $this->model->getLanguageList
+		$currentLanguageIds   = $this->model->getLanguages
 		(
 			fetchMinInfo: true,
 			songId:       $song['id']
@@ -1793,7 +1793,7 @@ class ContributorController extends VisitorController
 			}
 		);
 		
-		$currentTagIds        = $this->model->getSongTagList
+		$currentTagIds        = $this->model->getSongTags
 		(
 			fetchMinInfo: true,
 			songId:       $song['id']
@@ -2363,7 +2363,7 @@ class ContributorController extends VisitorController
 	{
 		$album        = $this->model->getAlbum($albumUri);
 		$song         = $this->model->getSong($albumUri, $songUri);
-		$translations = $this->model->getTranslationList
+		$translations = $this->model->getTranslations
 		(
 			fetchMinInfo: true,
 			albumUri:     $albumUri,

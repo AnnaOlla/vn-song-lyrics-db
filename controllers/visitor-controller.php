@@ -368,7 +368,7 @@ class VisitorController extends ErrorController
 		if ($limit === null || $page === null)
 			throw HttpStatus::BadRequest->exception('Limit or page were not set', get_defined_vars());
 		
-		$list  = $this->model->getGameList(page: $page, limit: $limit, search: $search);
+		$list  = $this->model->getGames(page: $page, limit: $limit, search: $search);
 		$count = $this->model->getGameCount(search: $search);
 		
 		$this->view->renderGameListPage($list, $count, $page, $limit, $search);
@@ -413,7 +413,7 @@ class VisitorController extends ErrorController
 		if ($limit === null || $page === null)
 			throw HttpStatus::BadRequest->exception('Limit or page were not set', get_defined_vars());
 		
-		$list  = $this->model->getAlbumList(page: $page, limit: $limit, search: $search);
+		$list  = $this->model->getAlbums(page: $page, limit: $limit, search: $search);
 		$count = $this->model->getAlbumCount(search: $search);
 		
 		$this->view->renderAlbumListPage($list, $count, $page, $limit, $search);
@@ -458,7 +458,7 @@ class VisitorController extends ErrorController
 		if ($limit === null || $page === null)
 			throw HttpStatus::BadRequest->exception('Limit or page were not set', get_defined_vars());
 		
-		$list  = $this->model->getArtistList(page: $page, limit: $limit, search: $search);
+		$list  = $this->model->getArtists(page: $page, limit: $limit, search: $search);
 		$count = $this->model->getArtistCount(search: $search);
 		
 		$this->view->renderArtistListPage($list, $count, $page, $limit, $search);
@@ -503,7 +503,7 @@ class VisitorController extends ErrorController
 		if ($limit === null || $page === null)
 			throw HttpStatus::BadRequest->exception('Limit or page were not set', get_defined_vars());
 		
-		$list  = $this->model->getCharacterList(page: $page, limit: $limit, search: $search);
+		$list  = $this->model->getCharacters(page: $page, limit: $limit, search: $search);
 		$count = $this->model->getCharacterCount(search: $search);
 		
 		$this->view->renderCharacterListPage($list, $count, $page, $limit, $search);
@@ -548,7 +548,7 @@ class VisitorController extends ErrorController
 		if ($limit === null || $page === null)
 			throw HttpStatus::BadRequest->exception('Limit or page were not set', get_defined_vars());
 		
-		$list  = $this->model->getSongList(page: $page, limit: $limit, search: $search, hasVocal: true);
+		$list  = $this->model->getSongs(page: $page, limit: $limit, search: $search, hasVocal: true);
 		$count = $this->model->getSongCount(search: $search, hasVocal: true);
 		
 		$this->view->renderSongListPage($list, $count, $page, $limit, $search);
@@ -593,10 +593,44 @@ class VisitorController extends ErrorController
 		if ($limit === null || $page === null)
 			throw HttpStatus::BadRequest->exception('Limit or page were not set', get_defined_vars());
 		
-		$list  = $this->model->getTranslationList(page: $page, limit: $limit, search: $search);
+		$list  = $this->model->getTranslations(page: $page, limit: $limit, search: $search);
 		$count = $this->model->getTranslationCount(search: $search);
 		
 		$this->view->renderTranslationListPage($list, $count, $page, $limit, $search);
+	}
+	
+	final public function handleSongTagListPage(): void
+	{
+		$tags = $this->model->getSongTags
+		(
+			fetchMinInfo: false,
+			orderBy:      ['name_'.$this->language.' ASC']
+		);
+		
+		switch ($_SERVER['REQUEST_METHOD'])
+		{
+			case 'GET':
+				$this->handleSongTagListPageGet($tags);
+				break;
+			
+			case 'CONNECT':
+			case 'DELETE':
+			case 'HEAD':
+			case 'OPTIONS':
+			case 'PATCH':
+			case 'POST':
+			case 'PUT':
+			case 'TRACE':
+				throw HttpStatus::MethodNotAllowed->exception();
+			
+			default:
+				throw HttpStatus::NotImplemented->exception();
+		}
+	}
+	
+	private function handleSongTagListPageGet(array $tags): void
+	{
+		$this->view->renderSongTagListPage($tags);
 	}
 	
 	final public function handleGamePage(string $gameUri): void
@@ -632,10 +666,10 @@ class VisitorController extends ErrorController
 	
 	private function handleGamePageGet(array $game): void
 	{
-		$albumList     = $this->model->getAlbumList    (gameUri: $game['uri']);
-		$characterList = $this->model->getCharacterList(gameUri: $game['uri']);
+		$albums     = $this->model->getAlbums    (gameUri: $game['uri']);
+		$characters = $this->model->getCharacters(gameUri: $game['uri']);
 		
-		$this->view->renderGamePage($game, $albumList, $characterList);
+		$this->view->renderGamePage($game, $albums, $characters);
 	}
 	
 	final public function handleAlbumPage(string $albumUri): void
@@ -671,14 +705,14 @@ class VisitorController extends ErrorController
 	
 	private function handleAlbumPageGet(array $album): void
 	{
-		$songList = $this->model->getSongList
+		$songs = $this->model->getSongs
 		(
 			albumUri: $album['uri'],
 			orderBy: ['sn.disc_number ASC', 'sn.track_number ASC']
 		);
-		$gameList = $this->model->getGameList(albumUri: $album['uri']);
+		$games = $this->model->getGames(albumUri: $album['uri']);
 		
-		$this->view->renderAlbumPage($album, $songList, $gameList);
+		$this->view->renderAlbumPage($album, $songs, $games);
 	}
 	
 	final public function handleArtistPage(string $artistUri): void
@@ -714,11 +748,11 @@ class VisitorController extends ErrorController
 	
 	private function handleArtistPageGet(array $artist): void
 	{
-		$aliasList     = $this->model->getArtistList(aliasesOfId: $artist['id']);
-		$characterList = $this->model->getCharacterList(artistUri: $artist['uri']);
-		$songList      = $this->model->getSongList(artistUri: $artist['uri']);
+		$aliases    = $this->model->getArtists(aliasesOfId: $artist['id']);
+		$characters = $this->model->getCharacters(artistUri: $artist['uri']);
+		$songs      = $this->model->getSongs(artistUri: $artist['uri']);
 		
-		$this->view->renderArtistPage($artist, $aliasList, $characterList, $songList);
+		$this->view->renderArtistPage($artist, $aliases, $characters, $songs);
 	}
 	
 	final public function handleCharacterPage(string $characterUri): void
@@ -754,19 +788,19 @@ class VisitorController extends ErrorController
 	
 	private function handleCharacterPageGet(array $character): void
 	{		
-		$gameList   = $this->model->getGameList(characterUri: $character['uri']);
-		$artistList = $this->model->getArtistList(characterUri: $character['uri']);
-		$songList   = $this->model->getSongList(characterUri: $character['uri']);
+		$games   = $this->model->getGames(characterUri: $character['uri']);
+		$artists = $this->model->getArtists(characterUri: $character['uri']);
+		$songs   = $this->model->getSongs(characterUri: $character['uri']);
 		
-		$this->view->renderCharacterPage($character, $gameList, $artistList, $songList);
+		$this->view->renderCharacterPage($character, $games, $artists, $songs);
 	}
 	
 	final public function handleLyricsPage(string $albumUri, string $songUri): void
 	{
-		$album         = $this->model->getAlbum($albumUri);
-		$song          = $this->model->getSong($albumUri, $songUri);
-		$performerList = $this->model->getPerformerList(albumUri: $album['uri'], songUri: $song['uri']);
-		$tagList       = $this->model->getSongTagList
+		$album      = $this->model->getAlbum($albumUri);
+		$song       = $this->model->getSong($albumUri, $songUri);
+		$performers = $this->model->getPerformers(albumUri: $album['uri'], songUri: $song['uri']);
+		$tags       = $this->model->getSongTags
 		(
 			fetchMinInfo: true,
 			songId:       $song['id'],
@@ -775,9 +809,9 @@ class VisitorController extends ErrorController
 		
 		if ($song['original_song_id'])
 		{
-			$originalSong    = $this->model->getSong(songId: $song['original_song_id']);
-			$originalAlbum   = $this->model->getAlbum(albumUri: $originalSong['album_uri']);
-			$translationList = $this->model->getTranslationList
+			$originalSong  = $this->model->getSong(songId: $song['original_song_id']);
+			$originalAlbum = $this->model->getAlbum(albumUri: $originalSong['album_uri']);
+			$translations  = $this->model->getTranslations
 			(
 				albumUri: $originalAlbum['uri'],
 				songUri:  $originalSong['uri'],
@@ -786,9 +820,9 @@ class VisitorController extends ErrorController
 		}
 		else
 		{
-			$originalSong    = null;
-			$originalAlbum   = null;
-			$translationList = $this->model->getTranslationList
+			$originalSong  = null;
+			$originalAlbum = null;
+			$translations  = $this->model->getTranslations
 			(
 				albumUri: $album['uri'],
 				songUri:  $song['uri'],
@@ -830,11 +864,11 @@ class VisitorController extends ErrorController
 				(
 					$album,
 					$song,
-					$performerList,
+					$performers,
 					$originalAlbum,
 					$originalSong,
-					$translationList,
-					$tagList
+					$translations,
+					$tags
 				);
 				break;
 			
@@ -857,25 +891,25 @@ class VisitorController extends ErrorController
 	(
 		array      $album,
 		array      $song,
-		array      $performerList,
+		array      $performers,
 		array|null $originalAlbum,
 		array|null $originalSong,
-		array      $translationList,
-		array      $tagList
+		array      $translations,
+		array      $tags
 	): void
 	{
 		if (!$song['lyrics'] && !$originalSong || !$song['lyrics'] && $originalSong && !$originalSong['lyrics'])
 			$this->view->renderNoLyricsPage($album, $song);
 		else
-			$this->view->renderLyricsPage($album, $song, $originalAlbum, $originalSong, $performerList, $translationList, $tagList);
+			$this->view->renderLyricsPage($album, $song, $originalAlbum, $originalSong, $performers, $translations, $tags);
 	}
 	
 	final public function handleTranslationPage(string $albumUri, string $songUri, string $translationUri): void
 	{
-		$album         = $this->model->getAlbum($albumUri);
-		$song          = $this->model->getSong($albumUri, $songUri);
-		$performerList = $this->model->getPerformerList(albumUri: $albumUri, songUri: $songUri);
-		$tagList       = $this->model->getSongTagList
+		$album      = $this->model->getAlbum($albumUri);
+		$song       = $this->model->getSong($albumUri, $songUri);
+		$performers = $this->model->getPerformers(albumUri: $albumUri, songUri: $songUri);
+		$tags       = $this->model->getSongTags
 		(
 			fetchMinInfo: true,
 			songId:       $song['id'],
@@ -892,7 +926,7 @@ class VisitorController extends ErrorController
 				$originalSong['uri'],
 				$translationUri
 			);
-			$translationList = $this->model->getTranslationList
+			$translations  = $this->model->getTranslations
 			(
 				albumUri: $originalSong['album_uri'],
 				songUri:  $originalSong['uri'],
@@ -909,7 +943,7 @@ class VisitorController extends ErrorController
 				$songUri,
 				$translationUri
 			);
-			$translationList = $this->model->getTranslationList
+			$translations  = $this->model->getTranslations
 			(
 				albumUri: $albumUri,
 				songUri:  $songUri,
@@ -960,9 +994,9 @@ class VisitorController extends ErrorController
 					$originalAlbum,
 					$originalSong,
 					$translation,
-					$performerList,
-					$translationList,
-					$tagList
+					$performers,
+					$translations,
+					$tags
 				);
 				break;
 			
@@ -988,9 +1022,9 @@ class VisitorController extends ErrorController
 		array|null $originalAlbum,
 		array|null $originalSong,
 		array      $translation,
-		array      $performerList,
-		array      $translationList,
-		array      $tagList
+		array      $performers,
+		array      $translations,
+		array      $tags
 	): void
 	{
 		$this->view->renderTranslationPage
@@ -1000,44 +1034,10 @@ class VisitorController extends ErrorController
 			$originalAlbum,
 			$originalSong,
 			$translation,
-			$performerList,
-			$translationList,
-			$tagList
+			$performers,
+			$translations,
+			$tags
 		);
-	}
-	
-	final public function handleSongTagListPage(): void
-	{
-		$tagList = $this->model->getSongTagList
-		(
-			fetchMinInfo: false,
-			orderBy:      ['name_'.$this->language.' ASC']
-		);
-		
-		switch ($_SERVER['REQUEST_METHOD'])
-		{
-			case 'GET':
-				$this->handleSongTagListPageGet($tagList);
-				break;
-			
-			case 'CONNECT':
-			case 'DELETE':
-			case 'HEAD':
-			case 'OPTIONS':
-			case 'PATCH':
-			case 'POST':
-			case 'PUT':
-			case 'TRACE':
-				throw HttpStatus::MethodNotAllowed->exception();
-			
-			default:
-				throw HttpStatus::NotImplemented->exception();
-		}
-	}
-	
-	private function handleSongTagListPageGet(array $tagList): void
-	{
-		$this->view->renderSongTagListPage($tagList);
 	}
 	
 	final public function handleFeedbackPage(): void
@@ -1079,7 +1079,7 @@ class VisitorController extends ErrorController
 		
 		$_SESSION['feedback_page']['nonce'] = Cryptography::generateNonce();
 		
-		$feedbacks = $this->model->getFeedbackList();
+		$feedbacks = $this->model->getFeedbacks();
 		$this->view->renderFeedbackPage($feedbacks, $feedback, $error, $captchaBase64Image);
 	}
 	

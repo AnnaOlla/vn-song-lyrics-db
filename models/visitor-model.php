@@ -346,7 +346,7 @@ class VisitorModel extends ErrorModel
 		return $this->pdo->lastInsertId();
 	}
 	
-	final public function getGameList
+	final public function getGames
 	(
 		bool        $fetchMinInfo = false,
 		string|null $albumUri     = null,
@@ -473,7 +473,7 @@ class VisitorModel extends ErrorModel
 		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
-	final public function getAlbumList
+	final public function getAlbums
 	(
 		bool        $fetchMinInfo = false,
 		string|null $gameUri      = null,
@@ -582,7 +582,7 @@ class VisitorModel extends ErrorModel
 		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
-	final public function getArtistList
+	final public function getArtists
 	(
 		bool        $fetchMinInfo = false,
 		string|null $characterUri = null,
@@ -706,7 +706,7 @@ class VisitorModel extends ErrorModel
 		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
-	final public function getCharacterList
+	final public function getCharacters
 	(
 		bool        $fetchMinInfo = false,
 		string|null $gameUri      = null,
@@ -835,7 +835,7 @@ class VisitorModel extends ErrorModel
 		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
-	final public function getPerformerList
+	final public function getPerformers
 	(
 		bool        $fetchMinInfo = false,
 		string|null $albumUri     = null,
@@ -915,7 +915,7 @@ class VisitorModel extends ErrorModel
 		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
-	final public function getSongList
+	final public function getSongs
 	(
 		bool        $fetchMinInfo   = false,
 		string|null $albumUri       = null,
@@ -1110,7 +1110,7 @@ class VisitorModel extends ErrorModel
 		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
-	final public function getTranslationList
+	final public function getTranslations
 	(
 		bool        $fetchMinInfo = false,
 		string|null $albumUri     = null,
@@ -1235,7 +1235,7 @@ class VisitorModel extends ErrorModel
 		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
-	final public function getLanguageList
+	final public function getLanguages
 	(
 		bool     $fetchMinInfo = false,
 		int|null $songId       = null,
@@ -1296,7 +1296,7 @@ class VisitorModel extends ErrorModel
 		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
-	final public function getSongTagList
+	final public function getSongTags
 	(
 		bool     $fetchMinInfo = false,
 		int|null $songId       = null,
@@ -1356,7 +1356,7 @@ class VisitorModel extends ErrorModel
 		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
-	final public function getFeedbackList(): array
+	final public function getFeedbacks(): array
 	{
 		$stmt = $this->pdo->query
 		(

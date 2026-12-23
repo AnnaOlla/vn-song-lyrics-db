@@ -600,7 +600,7 @@ class AdministratorController extends ContributorController
 	
 	private function handleReportListPageGet(): void
 	{
-		$reports = $this->model->getReportList();
+		$reports = $this->model->getReports();
 		$this->view->renderReportListPage($reports);
 	}
 	
@@ -619,7 +619,7 @@ class AdministratorController extends ContributorController
 	
 	private function handleUserListPageGet(): void
 	{
-		$users = $this->model->getUserList();
+		$users = $this->model->getUsers();
 		$this->view->renderUserListPage($users);
 	}
 	
@@ -775,7 +775,7 @@ class AdministratorController extends ContributorController
 	
 	private function handleUncheckedGameListPageGet(): void
 	{
-		$list = $this->model->getGameList(status: 'unchecked');
+		$list = $this->model->getGames(status: 'unchecked');
 		$this->view->renderGameListPage($list, 0, null, null, null);
 	}
 	
@@ -794,7 +794,7 @@ class AdministratorController extends ContributorController
 	
 	private function handleUncheckedAlbumListPageGet(): void
 	{
-		$list = $this->model->getAlbumList(status: 'unchecked');
+		$list = $this->model->getAlbums(status: 'unchecked');
 		$this->view->renderAlbumListPage($list, 0, null, null, null);
 	}
 	
@@ -813,7 +813,7 @@ class AdministratorController extends ContributorController
 	
 	private function handleUncheckedArtistListPageGet(): void
 	{
-		$list = $this->model->getArtistList(status: 'unchecked');
+		$list = $this->model->getArtists(status: 'unchecked');
 		$this->view->renderArtistListPage($list, 0, null, null, null);
 	}
 	
@@ -832,7 +832,7 @@ class AdministratorController extends ContributorController
 	
 	private function handleUncheckedCharacterListPageGet(): void
 	{
-		$list = $this->model->getCharacterList(status: 'unchecked');
+		$list = $this->model->getCharacters(status: 'unchecked');
 		$this->view->renderCharacterListPage($list, 0, null, null, null);
 	}
 	
@@ -851,7 +851,7 @@ class AdministratorController extends ContributorController
 	
 	private function handleUncheckedSongListPageGet(): void
 	{
-		$list = $this->model->getSongList(hasVocal: true, lyricsAreAdded: true, status: 'unchecked');
+		$list = $this->model->getSongs(hasVocal: true, lyricsAreAdded: true, status: 'unchecked');
 		$this->view->renderSongListPage($list, 0, null, null, null);
 	}
 	
@@ -870,7 +870,7 @@ class AdministratorController extends ContributorController
 	
 	private function handleUncheckedTranslationListPageGet(): void
 	{
-		$list = $this->model->getTranslationList(status: 'unchecked');
+		$list = $this->model->getTranslations(status: 'unchecked');
 		$this->view->renderTranslationListPage($list, 0, null, null, null);
 	}
 	

@@ -474,7 +474,7 @@ class AdministratorModel extends ContributorModel
 		return ($stmt->rowCount() !== 0);
 	}
 	
-	final public function getReportList(): array
+	final public function getReports(): array
 	{
 		$stmt = $this->pdo->query
 		(
@@ -617,7 +617,7 @@ class AdministratorModel extends ContributorModel
 		return $this->pdo->lastInsertId();
 	}
 	
-	final public function getUserList(): array
+	final public function getUsers(): array
 	{
 		$stmt = $this->pdo->query
 		(
