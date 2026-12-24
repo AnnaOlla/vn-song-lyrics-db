@@ -190,18 +190,9 @@ class VisitorModel extends ErrorModel
 		return ($stmt->rowCount() !== 0);
 	}
 	
-	final public function getUserData
+	final public function getUser
 	(
-		bool        $fetchMinInfo = true,
-		int|null    $id           = null,
-		string|null $username     = null,
-		string|null $uri          = null
-	): array|null
-	{
-		if ($id === null && $username === null && $uri === null)
-			throw HttpStatus::InternalServerError->exception(__METHOD__.' was called without arguments');
-		
-		$select =
+		array $select = 
 		[
 			'u.username       AS username',
 			'u.id             AS id',
@@ -212,15 +203,17 @@ class VisitorModel extends ErrorModel
 			'r.name_ru        AS language_name_ru',
 			'r.name_en        AS language_name_en',
 			'r.name_ja        AS language_name_ja'
-		];
+		],
+		int|null    $id       = null,
+		string|null $username = null,
+		string|null $uri      = null
+	): array|null
+	{
+		if ($id === null && $username === null && $uri === null)
+			throw HttpStatus::InternalServerError->exception(__METHOD__.' was called without arguments');
+		
 		$where  = ['TRUE'];
 		$binds  = [];
-		
-		if (!$fetchMinInfo)
-		{
-			$select[] = 'u.timestamp_created AS timestamp_created';
-			$select[] = 'u.about_me          AS about_me';
-		}
 		
 		if ($id !== null)
 		{
@@ -348,33 +341,24 @@ class VisitorModel extends ErrorModel
 	
 	final public function getGames
 	(
-		bool        $fetchMinInfo = false,
+		array       $select       = ['g.transliterated_name'],
 		string|null $albumUri     = null,
 		string|null $characterUri = null,
 		string|null $userAddedUri = null,
 		string|null $status       = null,
-		array       $orderBy      = ['g.transliterated_name ASC', 'g.id ASC'],
+		array       $orderBy      = ['g.transliterated_name'],
 		int|null    $page         = null,
 		int|null    $limit        = null,
 		string|null $search       = null
 	): array
 	{
-		$select = ['g.id', 'g.original_name', 'g.transliterated_name', 'g.localized_name'];
-		$from   = ['games AS g'];
 		$join   = [];
 		$where  = ['TRUE'];
 		$binds  = [];
 		$limits = '';
 		
-		if (!$fetchMinInfo)
-		{
-			$select[] = 'g.is_image_uploaded';
-			$select[] = 'g.uri';
-		}
-		
 		if ($albumUri !== null)
 		{
-			$select[] = 'gar.status AS game_album_relation_status';
 			$join[]   =
 			'
 			JOIN
@@ -392,7 +376,6 @@ class VisitorModel extends ErrorModel
 		
 		if ($characterUri !== null)
 		{
-			$select[] = 'cgr.status AS character_game_relation_status';
 			$join[]   =
 			'
 			JOIN
@@ -453,7 +436,7 @@ class VisitorModel extends ErrorModel
 			SELECT
 				'.implode(', ', $select).'
 			FROM
-				'.implode(', ', $from).'
+				games AS g
 			
 			'.implode("\n", $join).'
 			
@@ -475,33 +458,23 @@ class VisitorModel extends ErrorModel
 	
 	final public function getAlbums
 	(
-		bool        $fetchMinInfo = false,
+		array       $select       = ['a.transliterated_name'],
 		string|null $gameUri      = null,
 		string|null $userAddedUri = null,
 		string|null $status       = null,
-		array       $orderBy      = ['a.transliterated_name ASC', 'a.id ASC'],
+		array       $orderBy      = ['a.transliterated_name'],
 		int|null    $page         = null,
 		int|null    $limit        = null,
 		string|null $search       = null
 	): array
 	{
-		$select = ['a.id', 'a.original_name', 'a.transliterated_name', 'a.localized_name'];
-		$from   = ['albums AS a'];
 		$join   = [];
 		$where  = ['TRUE'];
 		$binds  = [];
 		$limits = '';
 		
-		if (!$fetchMinInfo)
-		{
-			$select[] = 'a.is_image_uploaded';
-			$select[] = 'a.uri';
-			$select[] = 'a.song_count';
-		}
-		
 		if ($gameUri !== null)
 		{
-			$select[] = 'gar.status AS game_album_relation_status';
 			$join[]   =
 			'
 			JOIN
@@ -562,7 +535,7 @@ class VisitorModel extends ErrorModel
 			SELECT
 				'.implode(', ', $select).'
 			FROM
-				'.implode(', ', $from).'
+				albums AS a
 			
 			'.implode("\n", $join).'
 			
@@ -584,47 +557,37 @@ class VisitorModel extends ErrorModel
 	
 	final public function getArtists
 	(
-		bool        $fetchMinInfo = false,
+		array       $select       = ['a.transliterated_name'],
 		string|null $characterUri = null,
 		string|null $userAddedUri = null,
 		string|null $status       = null,
 		int|null    $aliasesOfId  = null,
 		bool|null   $mayBeAlias   = null,
-		array       $orderBy      = ['a.transliterated_name ASC', 'a.id ASC'],
+		array       $orderBy      = ['a.transliterated_name'],
 		int|null    $page         = null,
 		int|null    $limit        = null,
 		string|null $search       = null
 	): array
 	{
-		$select   = ['a.id', 'a.original_name', 'a.transliterated_name', 'a.localized_name'];
 		$distinct = '';
-		$from     = ['artists AS a'];
 		$join     = [];
 		$where    = ['TRUE'];
 		$binds    = [];
 		$limits   = '';
 		
-		if (!$fetchMinInfo)
-		{
-			$select[] = 'a.is_image_uploaded';
-			$select[] = 'a.uri';
-			$select[] = 'a.status';
-		}
-		
 		if ($characterUri !== null)
 		{
 			$distinct = 'DISTINCT';
-			$select[] = 'sar.status AS song_artist_character_relation_status';
 			$join[]   =
 			'
 			JOIN
-				song_artist_character_relations AS sar
+				song_artist_character_relations AS sacr
 			ON
-				a.id = sar.artist_id
+				a.id = sacr.artist_id
 			JOIN
 				characters AS c
 			ON
-				c.id = sar.character_id
+				c.id = sacr.character_id
 			';
 			$where[]  = 'c.uri = :character_uri';
 			$binds[]  = [':character_uri', $characterUri, PDO::PARAM_STR];
@@ -686,7 +649,7 @@ class VisitorModel extends ErrorModel
 			SELECT '.$distinct.'
 				'.implode(', ', $select).'
 			FROM
-				'.implode(', ', $from).'
+				artists AS a
 			
 			'.implode("\n", $join).'
 			
@@ -708,34 +671,25 @@ class VisitorModel extends ErrorModel
 	
 	final public function getCharacters
 	(
-		bool        $fetchMinInfo = false,
+		array       $select       = ['c.transliterated_name'],
 		string|null $gameUri      = null,
 		string|null $artistUri    = null,
 		string|null $userAddedUri = null,
 		string|null $status       = null,
-		array       $orderBy      = ['c.transliterated_name ASC', 'c.id ASC'],
+		array       $orderBy      = ['c.transliterated_name'],
 		int|null    $page         = null,
 		int|null    $limit        = null,
 		string|null $search       = null
 	): array
 	{
-		$select   = ['c.id', 'c.original_name', 'c.transliterated_name', 'c.localized_name'];
 		$distinct = '';
-		$from     = ['characters AS c'];
 		$join     = [];
 		$where    = ['TRUE'];
 		$binds    = [];
 		$limits   = '';
 		
-		if (!$fetchMinInfo)
-		{
-			$select[] = 'c.is_image_uploaded';
-			$select[] = 'c.uri';
-		}
-		
 		if ($gameUri !== null)
 		{
-			$select[] = 'cgr.status AS character_game_relation_status';
 			$join[]   =
 			'
 			JOIN
@@ -754,17 +708,16 @@ class VisitorModel extends ErrorModel
 		if ($artistUri !== null)
 		{
 			$distinct = 'DISTINCT';
-			$select[] = 'sar.status AS song_artist_character_relation_status';
 			$join[]   =
 			'
 			JOIN
-				song_artist_character_relations AS sar
+				song_artist_character_relations AS sacr
 			ON
-				c.id = sar.character_id
+				c.id = sacr.character_id
 			JOIN
 				artists AS a
 			ON
-				a.id = sar.artist_id
+				a.id = sacr.artist_id
 			';
 			$where[]  = 'a.uri = :artist_uri';
 			$binds[]  = [':artist_uri', $artistUri, PDO::PARAM_STR];
@@ -815,7 +768,7 @@ class VisitorModel extends ErrorModel
 			SELECT '.$distinct.'
 				'.implode(', ', $select).'
 			FROM
-				'.implode(', ', $from).'
+				characters AS c
 			
 			'.implode("\n", $join).'
 			
@@ -837,34 +790,14 @@ class VisitorModel extends ErrorModel
 	
 	final public function getPerformers
 	(
-		bool        $fetchMinInfo = false,
-		string|null $albumUri     = null,
-		string|null $songUri      = null,
-		array       $orderBy      = ['ch.transliterated_name ASC', 'ar.transliterated_name ASC']
+		array       $select   = ['ar.transliterated_name'],
+		string|null $albumUri = null,
+		string|null $songUri  = null,
+		array       $orderBy  = ['ar.transliterated_name']
 	): array
 	{
-		$select =
-		[
-			'ar.id                  AS artist_id',
-			'ar.original_name       AS artist_original_name',
-			'ar.transliterated_name AS artist_transliterated_name',
-			'ar.localized_name      AS artist_localized_name',
-			
-			'ch.id                  AS character_id',
-			'ch.original_name       AS character_original_name',
-			'ch.transliterated_name AS character_transliterated_name',
-			'ch.localized_name      AS character_localized_name',
-			
-			'sacr.status            AS song_artist_character_relation_status'
-		];
 		$where  = ['TRUE'];
 		$binds  = [];
-		
-		if (!$fetchMinInfo)
-		{
-			$select[] = 'ar.uri                 AS artist_uri';
-			$select[] = 'ch.uri                 AS character_uri';
-		}
 		
 		if ($albumUri !== null)
 		{
@@ -917,7 +850,7 @@ class VisitorModel extends ErrorModel
 	
 	final public function getSongs
 	(
-		bool        $fetchMinInfo   = false,
+		array       $select         = ['sn.transliterated_name'],
 		string|null $albumUri       = null,
 		string|null $artistUri      = null,
 		string|null $characterUri   = null,
@@ -927,45 +860,26 @@ class VisitorModel extends ErrorModel
 		string|null $userAddedUri   = null,
 		string|null $status         = null,
 		bool|null   $lyricsAreAdded = null,
-		array       $orderBy        = ['sn.transliterated_name ASC', 'sn.id ASC'],
+		array       $orderBy        = ['sn.transliterated_name'],
 		int|null    $page           = null,
 		int|null    $limit          = null,
 		string|null $search         = null
 	): array
 	{
-		$select   = ['sn.id', 'sn.original_name', 'sn.transliterated_name', 'sn.localized_name'];
 		$distinct = '';
-		$from     = ['songs AS sn'];
 		$join     = [];
 		$where    = ['TRUE'];
 		$binds    = [];
 		$limits   = '';
 		
-		if (!$fetchMinInfo)
-		{
-			$select[] = 'sn.uri';
-			$select[] = 'sn.has_vocal';
-			$select[] = 'sn.disc_number';
-			$select[] = 'sn.track_number';
-			$select[] = 'sn.user_added_id';
-			$select[] = 'sn.status';
-			$select[] = 'al.original_name       AS album_original_name';
-			$select[] = 'al.transliterated_name AS album_transliterated_name';
-			$select[] = 'al.localized_name      AS album_localized_name';
-			$select[] = 'al.uri                 AS album_uri';
-			$select[] = 'al.is_image_uploaded';
-		}
-		
 		if ($albumUri !== null)
 		{
-			$where[]  = 'al.id = sn.album_id';
 			$where[]  = 'al.uri = :album_uri';
 			$binds[]  = [':album_uri', $albumUri, PDO::PARAM_STR];
 		}
 		
 		if ($artistUri !== null || $characterUri !== null)
 		{
-			$select[] = 'sacr.status AS song_artist_character_relation_status';
 			$distinct = 'DISTINCT';
 			$join[]   = 
 			'
@@ -1086,7 +1000,7 @@ class VisitorModel extends ErrorModel
 			SELECT '.$distinct.'
 				'.implode(', ', $select).'
 			FROM
-				'.implode(', ', $from).'
+				songs AS sn
 			JOIN
 				albums AS al
 			ON
@@ -1112,56 +1026,21 @@ class VisitorModel extends ErrorModel
 	
 	final public function getTranslations
 	(
-		bool        $fetchMinInfo = false,
+		array       $select       = ['tr.name'],
 		string|null $albumUri     = null,
 		string|null $songUri      = null,
 		string|null $userAddedUri = null,
 		string|null $status       = null,
-		array       $orderBy      = ['tr.id'],
+		array       $orderBy      = ['tr.name'],
 		int|null    $page         = null,
 		int|null    $limit        = null,
 		string|null $search       = null
 	): array
 	{
-		$select = ['tr.id', 'tr.name', 'tr.language_id'];
-		$from   = ['translations AS tr'];
-		$join   =
-		[
-			'
-			JOIN
-				songs AS sn
-			ON
-				sn.id = tr.song_id
-			',
-			'
-			JOIN
-				albums AS al
-			ON
-				al.id = sn.album_id
-			',
-			'
-			JOIN
-				languages AS lg
-			ON
-				lg.id = tr.language_id
-			'
-		];
+		$join   = [];
 		$where  = ['TRUE'];
 		$binds  = [];
 		$limits = '';
-		
-		if (!$fetchMinInfo)
-		{
-			$select[] = 'al.transliterated_name AS album_transliterated_name';
-			$select[] = 'al.uri                 AS album_uri';
-			$select[] = 'al.is_image_uploaded   AS is_image_uploaded';
-			$select[] = 'sn.transliterated_name AS song_transliterated_name';
-			$select[] = 'sn.uri                 AS song_uri';
-			$select[] = 'tr.uri';
-			$select[] = 'lg.name_ru             AS language_name_ru';
-			$select[] = 'lg.name_en             AS language_name_en';
-			$select[] = 'lg.name_ja             AS language_name_ja';
-		}
 		
 		if ($albumUri !== null)
 		{
@@ -1215,7 +1094,19 @@ class VisitorModel extends ErrorModel
 			SELECT
 				'.implode(', ', $select).'
 			FROM
-				'.implode(', ', $from).'
+				translations AS tr
+			JOIN
+				songs AS sn
+			ON
+				sn.id = tr.song_id
+			JOIN
+				albums AS al
+			ON
+				al.id = sn.album_id
+			JOIN
+				languages AS lg
+			ON
+				lg.id = tr.language_id
 			
 			'.implode("\n", $join).'
 			
@@ -1237,29 +1128,17 @@ class VisitorModel extends ErrorModel
 	
 	final public function getLanguages
 	(
-		bool     $fetchMinInfo = false,
-		int|null $songId       = null,
-		array    $orderBy      = ['lg.id ASC']
+		array    $select  = ['lg.id'],
+		int|null $songId  = null,
+		array    $orderBy = ['lg.id']
 	): array
 	{
-		$select = ['lg.id AS language_id'];
-		$from   = ['languages AS lg'];
-		$join   = [];
-		$where  = ['TRUE'];
-		$binds  = [];
-		
-		if (!$fetchMinInfo)
-		{
-			$select[] = 'lg.own_name AS language_own_name';
-			$select[] = 'lg.name_ru  AS language_name_ru';
-			$select[] = 'lg.name_en  AS language_name_en';
-			$select[] = 'lg.name_ja  AS language_name_ja';
-		}
+		$join  = [];
+		$where = ['TRUE'];
+		$binds = [];
 		
 		if ($songId !== null)
 		{
-			$select[] = 'slr.status as song_language_relation_status';
-			
 			$join[] =
 			'
 			JOIN
@@ -1278,7 +1157,7 @@ class VisitorModel extends ErrorModel
 			SELECT
 				'.implode(', ', $select).'
 			FROM
-				'.implode(', ', $from).'
+				languages AS lg
 			
 			'.implode("\n", $join).'
 			
@@ -1298,28 +1177,17 @@ class VisitorModel extends ErrorModel
 	
 	final public function getSongTags
 	(
-		bool     $fetchMinInfo = false,
-		int|null $songId       = null,
-		array    $orderBy      = ['t.id ASC']
+		array    $select  = ['t.id'],
+		int|null $songId  = null,
+		array    $orderBy = ['t.id']
 	): array
 	{
-		$select = ['t.id', 't.name_ru', 't.name_en', 't.name_ja', 't.uri'];
-		$from   = ['song_tags as t'];
 		$join   = [];
 		$where  = ['TRUE'];
 		$binds  = [];
 		
-		if (!$fetchMinInfo)
-		{
-			$select[] = 't.description_ru';
-			$select[] = 't.description_en';
-			$select[] = 't.description_ja';
-		}
-		
 		if ($songId !== null)
 		{
-			$select[] = 'str.status as song_tag_relation_status';
-			
 			$join[] =
 			'
 			JOIN
@@ -1338,7 +1206,7 @@ class VisitorModel extends ErrorModel
 			SELECT
 				'.implode(', ', $select).'
 			FROM
-				'.implode(', ', $from).'
+				song_tags as t
 			
 			'.implode("\n", $join).'
 			
@@ -2312,7 +2180,7 @@ class VisitorModel extends ErrorModel
 		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 	
-	final public function getLastAddedTranslations(int $count, bool $includeRomanizations): array
+	final public function getLastAddedTranslations(int $count): array
 	{
 		$stmt = $this->pdo->query
 		(

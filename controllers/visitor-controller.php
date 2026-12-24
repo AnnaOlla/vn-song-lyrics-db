@@ -120,7 +120,7 @@ class VisitorController extends ErrorController
 			return;
 		}
 		
-		$userData = $this->model->getUserData(id: $userId);
+		$userData = $this->model->getUser(id: $userId);
 		$this->createUserSession($userData);
 		
 		$this->model->updateLastLogInTimestamp($userId);
@@ -268,7 +268,7 @@ class VisitorController extends ErrorController
 		}
 		
 		$userId   = $this->model->createUser($username, $password, $email);
-		$userData = $this->model->getUserData(id: $userId);
+		$userData = $this->model->getUser(id: $userId);
 		
 		$this->createUserSession($userData);
 		$this->model->addUserFingerprint($userId, $ipAddress);
@@ -324,7 +324,7 @@ class VisitorController extends ErrorController
 		$artists       = $this->model->getLastAddedArtists($count);
 		$characters    = $this->model->getLastAddedCharacters($count);
 		$lyrics        = $this->model->getLastAddedLyrics($count);
-		$translations  = $this->model->getLastAddedTranslations($count, false);
+		$translations  = $this->model->getLastAddedTranslations($count);
 		
 		$this->view->renderHomePage($games, $albums, $artists, $characters, $lyrics, $translations);
 	}
@@ -368,7 +368,21 @@ class VisitorController extends ErrorController
 		if ($limit === null || $page === null)
 			throw HttpStatus::BadRequest->exception('Limit or page were not set', get_defined_vars());
 		
-		$list  = $this->model->getGames(page: $page, limit: $limit, search: $search);
+		$list = $this->model->getGames
+		(
+			select:
+			[
+				'g.original_name',
+				'g.transliterated_name',
+				'g.localized_name',
+				'g.uri',
+				'g.is_image_uploaded'
+			],
+			page:    $page,
+			limit:   $limit,
+			search:  $search,
+			orderBy: ['g.transliterated_name']
+		);
 		$count = $this->model->getGameCount(search: $search);
 		
 		$this->view->renderGameListPage($list, $count, $page, $limit, $search);
@@ -413,7 +427,21 @@ class VisitorController extends ErrorController
 		if ($limit === null || $page === null)
 			throw HttpStatus::BadRequest->exception('Limit or page were not set', get_defined_vars());
 		
-		$list  = $this->model->getAlbums(page: $page, limit: $limit, search: $search);
+		$list = $this->model->getAlbums
+		(
+			select:
+			[
+				'a.original_name',
+				'a.transliterated_name',
+				'a.localized_name',
+				'a.uri',
+				'a.is_image_uploaded'
+			],
+			page:    $page,
+			limit:   $limit,
+			search:  $search,
+			orderBy: ['a.transliterated_name']
+		);
 		$count = $this->model->getAlbumCount(search: $search);
 		
 		$this->view->renderAlbumListPage($list, $count, $page, $limit, $search);
@@ -458,7 +486,21 @@ class VisitorController extends ErrorController
 		if ($limit === null || $page === null)
 			throw HttpStatus::BadRequest->exception('Limit or page were not set', get_defined_vars());
 		
-		$list  = $this->model->getArtists(page: $page, limit: $limit, search: $search);
+		$list = $this->model->getArtists
+		(
+			select:
+			[
+				'a.original_name',
+				'a.transliterated_name',
+				'a.localized_name',
+				'a.uri',
+				'a.is_image_uploaded'
+			],
+			page:    $page,
+			limit:   $limit,
+			search:  $search,
+			orderBy: ['a.transliterated_name']
+		);
 		$count = $this->model->getArtistCount(search: $search);
 		
 		$this->view->renderArtistListPage($list, $count, $page, $limit, $search);
@@ -503,7 +545,21 @@ class VisitorController extends ErrorController
 		if ($limit === null || $page === null)
 			throw HttpStatus::BadRequest->exception('Limit or page were not set', get_defined_vars());
 		
-		$list  = $this->model->getCharacters(page: $page, limit: $limit, search: $search);
+		$list = $this->model->getCharacters
+		(
+			select:
+			[
+				'c.original_name',
+				'c.transliterated_name',
+				'c.localized_name',
+				'c.uri',
+				'c.is_image_uploaded'
+			],
+			page:    $page,
+			limit:   $limit,
+			search:  $search,
+			orderBy: ['c.transliterated_name']
+		);
 		$count = $this->model->getCharacterCount(search: $search);
 		
 		$this->view->renderCharacterListPage($list, $count, $page, $limit, $search);
@@ -548,7 +604,25 @@ class VisitorController extends ErrorController
 		if ($limit === null || $page === null)
 			throw HttpStatus::BadRequest->exception('Limit or page were not set', get_defined_vars());
 		
-		$list  = $this->model->getSongs(page: $page, limit: $limit, search: $search, hasVocal: true);
+		$list = $this->model->getSongs
+		(
+			select:
+			[
+				'sn.original_name',
+				'sn.transliterated_name',
+				'sn.localized_name',
+				'sn.uri',
+				'sn.has_vocal',
+				'al.uri AS album_uri',
+				'al.is_image_uploaded',
+				'al.transliterated_name AS album_transliterated_name'
+			],
+			page:     $page,
+			limit:    $limit,
+			search:   $search,
+			hasVocal: true,
+			orderBy:  ['sn.transliterated_name']
+		);
 		$count = $this->model->getSongCount(search: $search, hasVocal: true);
 		
 		$this->view->renderSongListPage($list, $count, $page, $limit, $search);
@@ -593,7 +667,23 @@ class VisitorController extends ErrorController
 		if ($limit === null || $page === null)
 			throw HttpStatus::BadRequest->exception('Limit or page were not set', get_defined_vars());
 		
-		$list  = $this->model->getTranslations(page: $page, limit: $limit, search: $search);
+		$list = $this->model->getTranslations
+		(
+			select:
+			[
+				'tr.name',
+				'tr.uri',
+				'sn.uri AS song_uri',
+				'al.uri AS album_uri',
+				'al.is_image_uploaded',
+				'al.transliterated_name AS album_transliterated_name',
+				'lg.name_'.$this->language.' AS language_name_'.$this->language
+			],
+			page:    $page,
+			limit:   $limit,
+			search:  $search,
+			orderBy: ['tr.name']
+		);
 		$count = $this->model->getTranslationCount(search: $search);
 		
 		$this->view->renderTranslationListPage($list, $count, $page, $limit, $search);
@@ -603,8 +693,8 @@ class VisitorController extends ErrorController
 	{
 		$tags = $this->model->getSongTags
 		(
-			fetchMinInfo: false,
-			orderBy:      ['name_'.$this->language.' ASC']
+			select:  ['t.name_'.$this->language, 't.description_'.$this->language, 't.uri'],
+			orderBy: ['t.name_'.$this->language]
 		);
 		
 		switch ($_SERVER['REQUEST_METHOD'])
@@ -666,8 +756,34 @@ class VisitorController extends ErrorController
 	
 	private function handleGamePageGet(array $game): void
 	{
-		$albums     = $this->model->getAlbums    (gameUri: $game['uri']);
-		$characters = $this->model->getCharacters(gameUri: $game['uri']);
+		$albums = $this->model->getAlbums
+		(
+			select:
+			[
+				'a.original_name',
+				'a.transliterated_name',
+				'a.localized_name',
+				'a.uri',
+				'a.is_image_uploaded',
+				'gar.status AS game_album_relation_status'
+			],
+			gameUri: $game['uri'],
+			orderBy: ['a.transliterated_name']
+		);
+		$characters = $this->model->getCharacters
+		(
+			select:
+			[
+				'c.original_name',
+				'c.transliterated_name',
+				'c.localized_name',
+				'c.uri',
+				'c.is_image_uploaded',
+				'cgr.status AS character_game_relation_status'
+			],
+			gameUri: $game['uri'],
+			orderBy: ['c.transliterated_name']
+		);
 		
 		$this->view->renderGamePage($game, $albums, $characters);
 	}
@@ -707,10 +823,33 @@ class VisitorController extends ErrorController
 	{
 		$songs = $this->model->getSongs
 		(
+			select:
+			[
+				'sn.disc_number',
+				'sn.track_number',
+				'sn.original_name',
+				'sn.transliterated_name',
+				'sn.localized_name',
+				'sn.uri',
+				'sn.has_vocal'
+			],
 			albumUri: $album['uri'],
-			orderBy: ['sn.disc_number ASC', 'sn.track_number ASC']
+			orderBy:  ['sn.disc_number ASC', 'sn.track_number ASC']
 		);
-		$games = $this->model->getGames(albumUri: $album['uri']);
+		$games = $this->model->getGames
+		(
+			select:
+			[
+				'g.original_name',
+				'g.transliterated_name',
+				'g.localized_name',
+				'g.uri',
+				'g.is_image_uploaded',
+				'gar.status AS game_album_relation_status'
+			],
+			albumUri: $album['uri'],
+			orderBy: ['g.transliterated_name']
+		);
 		
 		$this->view->renderAlbumPage($album, $songs, $games);
 	}
@@ -748,9 +887,53 @@ class VisitorController extends ErrorController
 	
 	private function handleArtistPageGet(array $artist): void
 	{
-		$aliases    = $this->model->getArtists(aliasesOfId: $artist['id']);
-		$characters = $this->model->getCharacters(artistUri: $artist['uri']);
-		$songs      = $this->model->getSongs(artistUri: $artist['uri']);
+		$aliases = $this->model->getArtists
+		(
+			select:
+			[
+				'a.original_name',
+				'a.transliterated_name',
+				'a.localized_name',
+				'a.uri',
+				'a.is_image_uploaded',
+				'a.status'
+			],
+			aliasesOfId: $artist['id'],
+			orderBy: ['a.transliterated_name']
+		);
+		$characters = $this->model->getCharacters
+		(
+			select:
+			[
+				'c.id',
+				'c.original_name',
+				'c.transliterated_name',
+				'c.localized_name',
+				'c.uri',
+				'c.is_image_uploaded',
+				'sacr.status AS song_artist_character_relation_status'
+			],
+			artistUri: $artist['uri'],
+			orderBy: ['c.transliterated_name']
+		);
+		$songs = $this->model->getSongs
+		(
+			select:
+			[
+				'sn.id',
+				'sn.original_name',
+				'sn.transliterated_name',
+				'sn.localized_name',
+				'sn.uri',
+				'sn.has_vocal',
+				'al.transliterated_name AS album_transliterated_name',
+				'al.uri AS album_uri',
+				'al.is_image_uploaded',
+				'sacr.status AS song_artist_character_relation_status'
+			],
+			artistUri: $artist['uri'],
+			orderBy: ['sn.transliterated_name']
+		);
 		
 		$this->view->renderArtistPage($artist, $aliases, $characters, $songs);
 	}
@@ -788,9 +971,52 @@ class VisitorController extends ErrorController
 	
 	private function handleCharacterPageGet(array $character): void
 	{		
-		$games   = $this->model->getGames(characterUri: $character['uri']);
-		$artists = $this->model->getArtists(characterUri: $character['uri']);
-		$songs   = $this->model->getSongs(characterUri: $character['uri']);
+		$games = $this->model->getGames
+		(
+			select:
+			[
+				'g.original_name',
+				'g.transliterated_name',
+				'g.localized_name',
+				'g.uri',
+				'g.is_image_uploaded',
+				'cgr.status AS character_game_relation_status'
+			],
+			characterUri: $character['uri'],
+			orderBy: ['g.transliterated_name']
+		);
+		$artists = $this->model->getArtists
+		(
+			select:
+			[
+				'a.original_name',
+				'a.transliterated_name',
+				'a.localized_name',
+				'a.uri',
+				'a.is_image_uploaded',
+				'sacr.status AS song_artist_character_relation_status'
+			],
+			characterUri: $character['uri'],
+			orderBy: ['a.transliterated_name']
+		);
+		$songs = $this->model->getSongs
+		(
+			select:
+			[
+				'sn.id',
+				'sn.original_name',
+				'sn.transliterated_name',
+				'sn.localized_name',
+				'sn.uri',
+				'sn.has_vocal',
+				'al.transliterated_name AS album_transliterated_name',
+				'al.uri AS album_uri',
+				'al.is_image_uploaded',
+				'sacr.status AS song_artist_character_relation_status'
+			],
+			characterUri: $character['uri'],
+			orderBy: ['sn.transliterated_name']
+		);
 		
 		$this->view->renderCharacterPage($character, $games, $artists, $songs);
 	}
@@ -799,12 +1025,24 @@ class VisitorController extends ErrorController
 	{
 		$album      = $this->model->getAlbum($albumUri);
 		$song       = $this->model->getSong($albumUri, $songUri);
-		$performers = $this->model->getPerformers(albumUri: $album['uri'], songUri: $song['uri']);
-		$tags       = $this->model->getSongTags
+		$performers = $this->model->getPerformers
 		(
-			fetchMinInfo: true,
-			songId:       $song['id'],
-			orderBy:      ['t.name_'.$this->language.' ASC']
+			select:
+			[
+				'ar.transliterated_name AS artist_transliterated_name',
+				'ar.uri                 AS artist_uri',
+				'ch.transliterated_name AS character_transliterated_name',
+				'ch.uri                 AS character_uri'
+			],
+			albumUri: $album['uri'],
+			songUri:  $song['uri'],
+			orderBy: ['ch.transliterated_name', 'ar.transliterated_name']
+		);
+		$tags = $this->model->getSongTags
+		(
+			select:  ['t.name_'.$this->language, 't.uri'],
+			songId:  $song['id'],
+			orderBy: ['t.name_'.$this->language]
 		);
 		
 		if ($song['original_song_id'])
@@ -813,9 +1051,10 @@ class VisitorController extends ErrorController
 			$originalAlbum = $this->model->getAlbum(albumUri: $originalSong['album_uri']);
 			$translations  = $this->model->getTranslations
 			(
+				select:   ['tr.uri', 'lg.name_'.$this->language.' AS language_name_'.$this->language],
 				albumUri: $originalAlbum['uri'],
 				songUri:  $originalSong['uri'],
-				orderBy:  ['lg.name_'.$this->language.' ASC', 'tr.id ASC']
+				orderBy:  ['lg.name_'.$this->language, 'tr.id']
 			);
 		}
 		else
@@ -824,9 +1063,10 @@ class VisitorController extends ErrorController
 			$originalAlbum = null;
 			$translations  = $this->model->getTranslations
 			(
+				select:   ['tr.uri', 'lg.name_'.$this->language.' AS language_name_'.$this->language],
 				albumUri: $album['uri'],
 				songUri:  $song['uri'],
-				orderBy:  ['lg.name_'.$this->language.' ASC', 'tr.id ASC']
+				orderBy:  ['lg.name_'.$this->language, 'tr.id']
 			);
 		}
 		
@@ -908,12 +1148,24 @@ class VisitorController extends ErrorController
 	{
 		$album      = $this->model->getAlbum($albumUri);
 		$song       = $this->model->getSong($albumUri, $songUri);
-		$performers = $this->model->getPerformers(albumUri: $albumUri, songUri: $songUri);
-		$tags       = $this->model->getSongTags
+		$performers = $this->model->getPerformers
 		(
-			fetchMinInfo: true,
-			songId:       $song['id'],
-			orderBy:      ['t.name_'.$this->language.' ASC']
+			select:
+			[
+				'ar.transliterated_name AS artist_transliterated_name',
+				'ar.uri                 AS artist_uri',
+				'ch.transliterated_name AS character_transliterated_name',
+				'ch.uri                 AS character_uri'
+			],
+			albumUri: $album['uri'],
+			songUri:  $song['uri'],
+			orderBy: ['ch.transliterated_name', 'ar.transliterated_name']
+		);
+		$tags = $this->model->getSongTags
+		(
+			select:  ['t.name_'.$this->language, 't.uri'],
+			songId:  $song['id'],
+			orderBy: ['t.name_'.$this->language]
 		);
 		
 		if ($album && $song && $song['original_song_id'])
@@ -928,9 +1180,10 @@ class VisitorController extends ErrorController
 			);
 			$translations  = $this->model->getTranslations
 			(
+				select:   ['tr.uri', 'lg.name_'.$this->language.' AS language_name_'.$this->language],
 				albumUri: $originalSong['album_uri'],
 				songUri:  $originalSong['uri'],
-				orderBy:  ['lg.name_'.$this->language.' ASC', 'tr.id ASC']
+				orderBy:  ['lg.name_'.$this->language, 'tr.id']
 			);
 		}
 		else
@@ -945,9 +1198,10 @@ class VisitorController extends ErrorController
 			);
 			$translations  = $this->model->getTranslations
 			(
+				select:   ['tr.uri', 'lg.name_'.$this->language.' AS language_name_'.$this->language],
 				albumUri: $albumUri,
 				songUri:  $songUri,
-				orderBy:  ['lg.name_'.$this->language.' ASC', 'tr.id ASC']
+				orderBy:  ['lg.name_'.$this->language, 'tr.id']
 			);
 		}
 		
@@ -1593,7 +1847,7 @@ class VisitorController extends ErrorController
 	
 	final public function handleUserPage(string $userUri): void
 	{
-		$user = $this->model->getUserData(uri: $userUri, fetchMinInfo: false);
+		$user = $this->model->getUser(uri: $userUri, fetchMinInfo: false);
 		
 		if (!$user)
 			throw HttpStatus::NotFound->exception();

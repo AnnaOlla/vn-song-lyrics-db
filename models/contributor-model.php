@@ -391,8 +391,6 @@ class ContributorModel extends VisitorModel
 		$isImageUploaded = $logo ? true : false;
 		$uri             = $this->buildUri($transliteratedName);
 		
-		$this->pdo->beginTransaction();
-		
 		$stmt = $this->pdo->prepare
 		(
 			'
@@ -439,11 +437,7 @@ class ContributorModel extends VisitorModel
 			$this->saveUploadedImage($logo, $fullPath);
 		}
 		
-		$id = $this->pdo->lastInsertId();
-		
-		$this->pdo->commit();
-		
-		return [$id, $uri];
+		return [$this->pdo->lastInsertId(), $uri];
 	}
 	
 	final public function addAlbum
@@ -459,8 +453,6 @@ class ContributorModel extends VisitorModel
 	{
 		$isImageUploaded = $cover ? true : false;
 		$uri             = $this->buildUri($transliteratedName);
-		
-		$this->pdo->beginTransaction();
 		
 		$stmt = $this->pdo->prepare
 		(
@@ -511,11 +503,7 @@ class ContributorModel extends VisitorModel
 			$this->saveUploadedImage($cover, $fullPath);
 		}
 		
-		$id = $this->pdo->lastInsertId();
-		
-		$this->pdo->commit();
-		
-		return [$id, $uri];
+		return [$this->pdo->lastInsertId(), $uri];
 	}
 	
 	final public function addArtist
@@ -531,8 +519,6 @@ class ContributorModel extends VisitorModel
 	{
 		$isImageUploaded = $photo ? true : false;
 		$uri             = $this->buildUri($transliteratedName);
-		
-		$this->pdo->beginTransaction();
 		
 		$stmt = $this->pdo->prepare
 		(
@@ -583,11 +569,7 @@ class ContributorModel extends VisitorModel
 			$this->saveUploadedImage($photo, $fullPath);
 		}
 		
-		$id = $this->pdo->lastInsertId();
-		
-		$this->pdo->commit();
-		
-		return [$id, $uri];
+		return [$this->pdo->lastInsertId(), $uri];
 	}
 	
 	final public function addCharacter
@@ -602,8 +584,6 @@ class ContributorModel extends VisitorModel
 	{
 		$isImageUploaded = $image ? true : false;
 		$uri             = $this->buildUri($transliteratedName);
-		
-		$this->pdo->beginTransaction();
 		
 		$stmt = $this->pdo->prepare
 		(
@@ -651,11 +631,7 @@ class ContributorModel extends VisitorModel
 			$this->saveUploadedImage($image, $fullPath);
 		}
 		
-		$id = $this->pdo->lastInsertId();
-		
-		$this->pdo->commit();
-		
-		return [$id, $uri];
+		return [$this->pdo->lastInsertId(), $uri];
 	}
 	
 	final public function addSong
@@ -717,9 +693,7 @@ class ContributorModel extends VisitorModel
 		$stmt->bindParam(':user_added_id',       $userAddedId,        PDO::PARAM_INT);
 		$stmt->execute();
 		
-		$id = $this->pdo->lastInsertId();
-		
-		return [$id, $uri];
+		return [$this->pdo->lastInsertId(), $uri];
 	}
 	
 	final public function addLyrics
@@ -843,9 +817,7 @@ class ContributorModel extends VisitorModel
 		$stmt->bindParam(':user_added_id', $userAddedId, PDO::PARAM_INT);
 		$stmt->execute();
 		
-		$id = $this->pdo->lastInsertId();
-		
-		return [$id, $uri];
+		return [$this->pdo->lastInsertId(), $uri];
 	}
 	
 	final public function addGameAlbumRelation
@@ -1055,8 +1027,6 @@ class ContributorModel extends VisitorModel
 		
 		$newUri = $this->buildUri($transliteratedName);
 		
-		$this->pdo->beginTransaction();
-		
 		$stmt = $this->pdo->prepare
 		(
 			'
@@ -1116,11 +1086,7 @@ class ContributorModel extends VisitorModel
 			$this->renameUploadedFile($oldFullPath, $newFullPath);
 		}
 		
-		$id = $this->pdo->lastInsertId();
-		
-		$this->pdo->commit();
-		
-		return [$id, $newUri];
+		return [$this->pdo->lastInsertId(), $newUri];
 	}
 	
 	final public function updateAlbum
@@ -1147,8 +1113,6 @@ class ContributorModel extends VisitorModel
 		}
 		
 		$newUri = $this->buildUri($transliteratedName);
-		
-		$this->pdo->beginTransaction();
 		
 		$stmt = $this->pdo->prepare
 		(
@@ -1211,11 +1175,7 @@ class ContributorModel extends VisitorModel
 			$this->renameUploadedFile($oldFullPath, $newFullPath);
 		}
 		
-		$id = $this->pdo->lastInsertId();
-		
-		$this->pdo->commit();
-		
-		return [$id, $newUri];
+		return [$this->pdo->lastInsertId(), $newUri];
 	}
 	
 	final public function updateArtist
@@ -1242,8 +1202,6 @@ class ContributorModel extends VisitorModel
 		}
 		
 		$newUri = $this->buildUri($transliteratedName);
-		
-		$this->pdo->beginTransaction();
 		
 		$stmt = $this->pdo->prepare
 		(
@@ -1306,11 +1264,7 @@ class ContributorModel extends VisitorModel
 			$this->renameUploadedFile($oldFullPath, $newFullPath);
 		}
 		
-		$id = $this->pdo->lastInsertId();
-		
-		$this->pdo->commit();
-		
-		return [$id, $newUri];
+		return [$this->pdo->lastInsertId(), $newUri];
 	}
 	
 	final public function updateCharacter
@@ -1336,8 +1290,6 @@ class ContributorModel extends VisitorModel
 		}
 		
 		$newUri = $this->buildUri($transliteratedName);
-		
-		$this->pdo->beginTransaction();
 		
 		$stmt = $this->pdo->prepare
 		(
@@ -1398,11 +1350,7 @@ class ContributorModel extends VisitorModel
 			$this->renameUploadedFile($oldFullPath, $newFullPath);
 		}
 		
-		$id = $this->pdo->lastInsertId();
-		
-		$this->pdo->commit();
-		
-		return [$id, $newUri];
+		return [$this->pdo->lastInsertId(), $newUri];
 	}
 	
 	final public function updateSong
@@ -1511,9 +1459,7 @@ class ContributorModel extends VisitorModel
 		if ($stmt->rowCount() === 0)
 			throw HttpStatus::InternalServerError->exception('Failed to update lyrics', get_defined_vars());
 		
-		$id = $this->pdo->lastInsertId();
-		
-		return [$id, $songUri];
+		return [$this->pdo->lastInsertId(), $songUri];
 	}
 	
 	final public function updateTranslation
@@ -1578,9 +1524,7 @@ class ContributorModel extends VisitorModel
 		if ($stmt->rowCount() === 0)
 			throw HttpStatus::InternalServerError->exception('Failed to update translation', get_defined_vars());
 		
-		$id = $this->pdo->lastInsertId();
-		
-		return [$id, $translationUri];
+		return [$this->pdo->lastInsertId(), $translationUri];
 	}
 	
 	//-----------------------------------------------//
@@ -1589,8 +1533,6 @@ class ContributorModel extends VisitorModel
 	
 	final public function deleteGame(array $game): void
 	{
-		$this->pdo->beginTransaction();
-		
 		$stmt = $this->pdo->prepare
 		(
 			'
@@ -1612,14 +1554,10 @@ class ContributorModel extends VisitorModel
 			$fullPath = $this->buildFullPath(AssetFolder::Base->value, AssetFolder::Games->value, $filename);
 			$this->deleteUploadedFile($fullPath);
 		}
-		
-		$this->pdo->commit();
 	}
 	
 	final public function deleteAlbum(array $album): void
 	{
-		$this->pdo->beginTransaction();
-		
 		$stmt = $this->pdo->prepare
 		(
 			'
@@ -1641,14 +1579,10 @@ class ContributorModel extends VisitorModel
 			$fullPath = $this->buildFullPath(AssetFolder::Base->value, AssetFolder::Albums->value, $filename);
 			$this->deleteUploadedFile($fullPath);
 		}
-		
-		$this->pdo->commit();
 	}
 	
 	final public function deleteArtist(array $artist): void
 	{
-		$this->pdo->beginTransaction();
-		
 		$stmt = $this->pdo->prepare
 		(
 			'
@@ -1670,14 +1604,10 @@ class ContributorModel extends VisitorModel
 			$fullPath = $this->buildFullPath(AssetFolder::Base->value, AssetFolder::Artists->value, $filename);
 			$this->deleteUploadedFile($fullPath);
 		}
-		
-		$this->pdo->commit();
 	}
 	
 	final public function deleteCharacter(array $character): void
 	{
-		$this->pdo->beginTransaction();
-		
 		$stmt = $this->pdo->prepare
 		(
 			'
@@ -1699,8 +1629,6 @@ class ContributorModel extends VisitorModel
 			$fullPath = $this->buildFullPath(AssetFolder::Base->value, AssetFolder::Characters->value, $filename);
 			$this->deleteUploadedFile($fullPath);
 		}
-		
-		$this->pdo->commit();
 	}
 	
 	final public function deleteSong(array $song): void
