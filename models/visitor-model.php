@@ -57,7 +57,7 @@ class VisitorModel extends ErrorModel
 		$stmt->bindParam(':id', $id, PDO::PARAM_INT);
 		$stmt->execute();
 		
-		$encrypted = $stmt->fetch(PDO::FETCH_COLUMN);
+		$encrypted = $stmt->fetchColumn();
 		$decrypted = Cryptography::decryptData($encrypted);
 		
 		return $decrypted;
@@ -71,7 +71,7 @@ class VisitorModel extends ErrorModel
 		$stmt->bindParam(':email', $email, PDO::PARAM_STR);
 		$stmt->execute();
 		
-		$value = $stmt->fetch(PDO::FETCH_COLUMN);
+		$value = $stmt->fetchColumn();
 		return ($value !== false ? $value : null);
 	}
 	
@@ -95,7 +95,7 @@ class VisitorModel extends ErrorModel
 		$stmt->bindParam(':id', $id, PDO::PARAM_INT);
 		$stmt->execute();
 		
-		$hash = $stmt->fetch(PDO::FETCH_COLUMN);
+		$hash = $stmt->fetchColumn();
 		return Cryptography::isPasswordCorrect($password, $hash);
 	}
 	
@@ -1309,8 +1309,7 @@ class VisitorModel extends ErrorModel
 			$stmt->bindParam($bind[0], $bind[1], $bind[2]);
 		$stmt->execute();
 		
-		$gameCount = $stmt->fetch(PDO::FETCH_ASSOC)['result'];
-		return $gameCount;
+		return $stmt->fetchColumn();
 	}
 	
 	final public function getAlbumCount
@@ -1366,8 +1365,7 @@ class VisitorModel extends ErrorModel
 			$stmt->bindParam($bind[0], $bind[1], $bind[2]);
 		$stmt->execute();
 		
-		$albumCount = $stmt->fetch(PDO::FETCH_ASSOC)['result'];
-		return $albumCount;
+		return $stmt->fetchColumn();
 	}
 	
 	final public function getArtistCount
@@ -1423,8 +1421,7 @@ class VisitorModel extends ErrorModel
 			$stmt->bindParam($bind[0], $bind[1], $bind[2]);
 		$stmt->execute();
 		
-		$artistCount = $stmt->fetch(PDO::FETCH_ASSOC)['result'];
-		return $artistCount;
+		return $stmt->fetchColumn();
 	}
 	
 	final public function getCharacterCount
@@ -1556,8 +1553,7 @@ class VisitorModel extends ErrorModel
 			$stmt->bindParam($bind[0], $bind[1], $bind[2]);
 		$stmt->execute();
 		
-		$songCount = $stmt->fetch(PDO::FETCH_ASSOC)['result'];
-		return $songCount;
+		return $stmt->fetchColumn();
 	}
 	
 	final public function getTranslationCount
@@ -1608,8 +1604,7 @@ class VisitorModel extends ErrorModel
 			$stmt->bindParam($bind[0], $bind[1], $bind[2]);
 		$stmt->execute();
 		
-		$songCount = $stmt->fetch(PDO::FETCH_ASSOC)['result'];
-		return $songCount;
+		return $stmt->fetchColumn();
 	}
 	
 	final public function getGame(string $gameUri): array|bool
@@ -1660,8 +1655,7 @@ class VisitorModel extends ErrorModel
 		$stmt->bindParam(':game_uri', $gameUri, PDO::PARAM_STR);
 		$stmt->execute();
 		
-		$game = $stmt->fetch(PDO::FETCH_ASSOC);
-		return $game;
+		return $stmt->fetch(PDO::FETCH_ASSOC);
 	}
 	
 	final public function getAlbum(string $albumUri): array|bool
@@ -1721,8 +1715,7 @@ class VisitorModel extends ErrorModel
 		$stmt->bindParam(':album_uri', $albumUri, PDO::PARAM_STR);
 		$stmt->execute();
 		
-		$album = $stmt->fetch(PDO::FETCH_ASSOC);
-		return $album;
+		return $stmt->fetch(PDO::FETCH_ASSOC);
 	}
 	
 	final public function getArtist(string $artistUri): array|bool
@@ -1780,8 +1773,7 @@ class VisitorModel extends ErrorModel
 		$stmt->bindParam(':artist_uri', $artistUri, PDO::PARAM_STR);
 		$stmt->execute();
 		
-		$artist = $stmt->fetch(PDO::FETCH_ASSOC);
-		return $artist;
+		return $stmt->fetch(PDO::FETCH_ASSOC);
 	}
 	
 	final public function getCharacter(string $characterUri): array|bool
@@ -1832,8 +1824,7 @@ class VisitorModel extends ErrorModel
 		$stmt->bindParam(':character_uri', $characterUri, PDO::PARAM_STR);
 		$stmt->execute();
 		
-		$character = $stmt->fetch(PDO::FETCH_ASSOC);
-		return $character;
+		return $stmt->fetch(PDO::FETCH_ASSOC);
 	}
 	
 	final public function getSong
@@ -1959,8 +1950,7 @@ class VisitorModel extends ErrorModel
 			$stmt->bindParam($bind[0], $bind[1], $bind[2]);
 		$stmt->execute();
 		
-		$song = $stmt->fetch(PDO::FETCH_ASSOC);
-		return $song;
+		return $stmt->fetch(PDO::FETCH_ASSOC);
 	}
 	
 	final public function getTranslation
@@ -2041,8 +2031,7 @@ class VisitorModel extends ErrorModel
 		$stmt->bindParam(':album_uri',       $albumUri,       PDO::PARAM_STR);
 		$stmt->execute();
 		
-		$translation = $stmt->fetch(PDO::FETCH_ASSOC);
-		return $translation;
+		return $stmt->fetch(PDO::FETCH_ASSOC);
 	}
 	
 	final public function getLanguage(int $languageId): array
@@ -2066,8 +2055,7 @@ class VisitorModel extends ErrorModel
 		$stmt->bindParam(':language_id', $languageId, PDO::PARAM_INT);
 		$stmt->execute();
 		
-		$language = $stmt->fetch(PDO::FETCH_ASSOC);
-		return $language;
+		return $stmt->fetch(PDO::FETCH_ASSOC);
 	}
 	
 	final public function getLastAddedGames(int $count): array

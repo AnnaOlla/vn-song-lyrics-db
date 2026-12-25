@@ -119,8 +119,7 @@ class ContributorModel extends VisitorModel
 		$stmt->bindParam(':album_uri', $albumUri, PDO::PARAM_STR);
 		$stmt->execute();
 		
-		$count = $stmt->fetch(PDO::FETCH_ASSOC);
-		return $count['result'];
+		return $stmt->fetchColumn();
 	}
 	
 	final public function getLastDiscAndTrack(string $albumUri): array|false
@@ -149,8 +148,7 @@ class ContributorModel extends VisitorModel
 		$stmt->bindParam(':album_uri', $albumUri, PDO::PARAM_STR);
 		$stmt->execute();
 		
-		$song = $stmt->fetch(PDO::FETCH_ASSOC);
-		return $song;
+		return $stmt->fetchColumn();
 	}
 	
 	//-------------------------------------------//
@@ -185,7 +183,7 @@ class ContributorModel extends VisitorModel
 		$stmt->bindParam(':uri',                 $uri,                PDO::PARAM_STR);
 		$stmt->execute();
 		
-		return $stmt->fetch(PDO::FETCH_COLUMN);
+		return $stmt->fetchColumn();
 	}
 	
 	final public function albumExists(string $originalName, string $transliteratedName): bool
@@ -216,7 +214,7 @@ class ContributorModel extends VisitorModel
 		$stmt->bindParam(':uri',                 $uri,                PDO::PARAM_STR);
 		$stmt->execute();
 		
-		return $stmt->fetch(PDO::FETCH_COLUMN);
+		return $stmt->fetchColumn();
 	}
 	
 	final public function artistExists(string $originalName, string $transliteratedName): bool
@@ -247,7 +245,7 @@ class ContributorModel extends VisitorModel
 		$stmt->bindParam(':uri',                 $uri,                PDO::PARAM_STR);
 		$stmt->execute();
 		
-		return $stmt->fetch(PDO::FETCH_COLUMN);
+		return $stmt->fetchColumn();
 	}
 	
 	final public function characterExists(string $originalName, string $transliteratedName): bool
@@ -278,7 +276,7 @@ class ContributorModel extends VisitorModel
 		$stmt->bindParam(':uri',                 $uri,                PDO::PARAM_STR);
 		$stmt->execute();
 		
-		return $stmt->fetch(PDO::FETCH_COLUMN);
+		return $stmt->fetchColumn();
 	}
 	
 	final public function songExists
@@ -324,7 +322,7 @@ class ContributorModel extends VisitorModel
 		
 		$stmt->execute();
 		
-		return $stmt->fetch(PDO::FETCH_COLUMN);
+		return $stmt->fetchColumn();
 	}
 	
 	final public function translationExists
@@ -371,7 +369,7 @@ class ContributorModel extends VisitorModel
 		$stmt->bindParam(':album_uri',       $albumUri,       PDO::PARAM_STR);
 		$stmt->execute();
 		
-		return $stmt->fetch(PDO::FETCH_COLUMN);
+		return $stmt->fetchColumn();
 	}
 	
 	//-------------------------------------------//
