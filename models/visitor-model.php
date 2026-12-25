@@ -421,11 +421,18 @@ class VisitorModel extends ErrorModel
 		
 		if ($search !== null)
 		{
-			$where[]  = '(REGEXP_REPLACE(g.original_name,       "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")'.
-			            ' OR'.
-			            ' REGEXP_REPLACE(g.transliterated_name, "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")'.
-						' OR'.
-						' REGEXP_REPLACE(g.localized_name,      "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%"))';
+			$where[]  =
+			'
+			(
+				REGEXP_REPLACE(g.original_name,           "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")
+				OR
+				REGEXP_REPLACE(g.transliterated_name,     "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")
+				OR
+				REGEXP_REPLACE(g.localized_name,          "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")
+				OR
+				REGEXP_REPLACE(g.alt_transliterated_name, "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")
+			)
+			';
 			
 			$binds[]  = [':search', $search, PDO::PARAM_STR];
 		}
@@ -520,12 +527,18 @@ class VisitorModel extends ErrorModel
 		
 		if ($search !== null)
 		{
-			$where[]  = '(REGEXP_REPLACE(a.original_name,       "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")'.
-			            ' OR'.
-			            ' REGEXP_REPLACE(a.transliterated_name, "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")'.
-						' OR'.
-						' REGEXP_REPLACE(a.localized_name,      "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%"))';
-			
+			$where[]  =
+			'
+			(
+				REGEXP_REPLACE(a.original_name,           "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")
+				OR
+				REGEXP_REPLACE(a.transliterated_name,     "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")
+				OR
+				REGEXP_REPLACE(a.localized_name,          "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")
+				OR
+				REGEXP_REPLACE(a.alt_transliterated_name, "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")
+			)
+			';
 			$binds[]  = [':search', $search, PDO::PARAM_STR];
 		}
 		
@@ -634,12 +647,18 @@ class VisitorModel extends ErrorModel
 		
 		if ($search !== null)
 		{
-			$where[]  = '(REGEXP_REPLACE(a.original_name,       "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")'.
-			            ' OR'.
-			            ' REGEXP_REPLACE(a.transliterated_name, "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")'.
-						' OR'.
-						' REGEXP_REPLACE(a.localized_name,      "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%"))';
-			
+			$where[]  =
+			'
+			(
+				REGEXP_REPLACE(a.original_name,           "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")
+				OR
+				REGEXP_REPLACE(a.transliterated_name,     "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")
+				OR
+				REGEXP_REPLACE(a.localized_name,          "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")
+				OR
+				REGEXP_REPLACE(a.alt_transliterated_name, "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")
+			)
+			';
 			$binds[]  = [':search', $search, PDO::PARAM_STR];
 		}
 		
@@ -753,12 +772,18 @@ class VisitorModel extends ErrorModel
 		
 		if ($search !== null)
 		{
-			$where[]  = '(REGEXP_REPLACE(c.original_name,       "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")'.
-			            ' OR'.
-			            ' REGEXP_REPLACE(c.transliterated_name, "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")'.
-						' OR'.
-						' REGEXP_REPLACE(c.localized_name,      "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%"))';
-			
+			$where[]  =
+			'
+			(
+				REGEXP_REPLACE(c.original_name,           "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")
+				OR
+				REGEXP_REPLACE(c.transliterated_name,     "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")
+				OR
+				REGEXP_REPLACE(c.localized_name,          "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")
+				OR
+				REGEXP_REPLACE(c.alt_transliterated_name, "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")
+			)
+			';
 			$binds[]  = [':search', $search, PDO::PARAM_STR];
 		}
 		
@@ -985,12 +1010,18 @@ class VisitorModel extends ErrorModel
 		
 		if ($search !== null)
 		{
-			$where[]  = '(REGEXP_REPLACE(sn.original_name,       "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")'.
-			            ' OR'.
-			            ' REGEXP_REPLACE(sn.transliterated_name, "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")'.
-						' OR'.
-						' REGEXP_REPLACE(sn.localized_name,      "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%"))';
-			
+			$where[]  =
+			'
+			(
+				REGEXP_REPLACE(sn.original_name,           "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")
+				OR
+				REGEXP_REPLACE(sn.transliterated_name,     "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")
+				OR
+				REGEXP_REPLACE(sn.localized_name,          "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")
+				OR
+				REGEXP_REPLACE(sn.alt_transliterated_name, "[^\\\\p{L}\\\\p{Nd}]", "") LIKE CONCAT("%", REGEXP_REPLACE(:search, "[^\\\\p{L}\\\\p{Nd}]", ""), "%")
+			)
+			';
 			$binds[]  = [':search', $search, PDO::PARAM_STR];
 		}
 		
