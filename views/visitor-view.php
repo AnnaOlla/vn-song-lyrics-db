@@ -566,7 +566,7 @@ class VisitorView extends ErrorView
 		$textEntities[] = $this->createHeading($game['transliterated_name'], $headingLevel);
 		$textEntities[] = $this->createParagraph($game['original_name']);
 		$textEntities[] = $this->createParagraph($game['localized_name']);
-		$textEntities[] = $this->createVndbLinkParagraph(__('visitor.game.details'), $game, 'v');
+		$textEntities[] = $this->createParagraphAsLink($game['vndb_link'], $game['vndb_link']);
 		
 		return $this->createInfoBlockWithImage($image, $textEntities, 'main-entity');
 	}
@@ -579,7 +579,7 @@ class VisitorView extends ErrorView
 		$textEntities[] = $this->createHeading($album['transliterated_name'], $headingLevel);
 		$textEntities[] = $this->createParagraph($album['original_name']);
 		$textEntities[] = $this->createParagraph($album['localized_name']);
-		$textEntities[] = $this->createVgmdbLinkParagraph(__('visitor.album.details'), $album, 'album');
+		$textEntities[] = $this->createParagraphAsLink($album['vgmdb_link'], $album['vgmdb_link']);
 		$textEntities[] = $this->createParagraph(__('visitor.album.song_count').$album['song_count']);
 		
 		return $this->createInfoBlockWithImage($image, $textEntities, 'main-entity');
@@ -593,7 +593,7 @@ class VisitorView extends ErrorView
 		$textEntities[] = $this->createHeading($artist['transliterated_name'], $headingLevel);
 		$textEntities[] = $this->createParagraph($artist['original_name']);
 		$textEntities[] = $this->createParagraph($artist['localized_name']);
-		$textEntities[] = $this->createVgmdbLinkParagraph(__('visitor.artist.details'), $artist, 'artist');
+		$textEntities[] = $this->createParagraphAsLink($artist['vgmdb_link'], $artist['vgmdb_link']);
 		
 		if ($artist['alias_of_transliterated_name'] && $artist['alias_of_uri'])
 		{
@@ -614,7 +614,7 @@ class VisitorView extends ErrorView
 		$textEntities[] = $this->createHeading($character['transliterated_name'], $headingLevel);
 		$textEntities[] = $this->createParagraph($character['original_name']);
 		$textEntities[] = $this->createParagraph($character['localized_name']);
-		$textEntities[] = $this->createVndbLinkParagraph(__('visitor.character.details'), $character, 'c');
+		$textEntities[] = $this->createParagraphAsLink($character['vndb_link'], $character['vndb_link']);
 		
 		return $this->createInfoBlockWithImage($image, $textEntities, 'main-entity');
 	}

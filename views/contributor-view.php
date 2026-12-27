@@ -33,21 +33,14 @@ class ContributorView extends VisitorView
 		string     $nonce
 	): void
 	{
-		if ($game)
+		if (!$game)
 		{
-			$originalName       = $game['original_name'];
-			$transliteratedName = $game['transliterated_name'];
-			$localizedName      = $game['localized_name'];
-			$isImageUploaded    = $game['is_image_uploaded'];
-			$vndbLink           = $game['vndb_id'] ? 'https://vndb.org/v'.$game['vndb_id'] : null;
-		}
-		else
-		{
-			$originalName       = null;
-			$transliteratedName = null;
-			$localizedName      = null;
-			$isImageUploaded    = false;
-			$vndbLink           = null;
+			$game['original_name']           = null;
+			$game['transliterated_name']     = null;
+			$game['localized_name']          = null;
+			$game['alt_transliterated_name'] = null;
+			$game['is_image_uploaded']       = null;
+			$game['vndb_link']               = null;
 		}
 		
 		if (Validation::isNullOrEmpty($relatedAlbums))
@@ -91,27 +84,31 @@ class ContributorView extends VisitorView
 					'.$this->createHiddenInput(['name' => 'nonce', 'value' => $nonce]).'
 					<section class="has-tooltip" tooltip-id="1">
 						'.$this->createHeadingForInput(__('contributor.edit.game.original_name'), 2, true).'
-						'.$this->createTextInput(['name' => 'original_name', 'placeholder' => '蒼の彼方のフォーリズム', 'value' => $originalName, 'required' => true]).'
+						'.$this->createTextInput(['name' => 'original_name', 'placeholder' => '蒼の彼方のフォーリズム', 'value' => $game['original_name'], 'required' => true]).'
 					</section>
 					<section class="has-tooltip" tooltip-id="2">
 						'.$this->createHeadingForInput(__('contributor.edit.game.transliterated_name'), 2, true).'
-						'.$this->createTextInput(['name' => 'transliterated_name', 'placeholder' => 'Ao no Kanata no Foo Rizumu', 'value' => $transliteratedName, 'required' => true, 'pattern' => '[ -~]+']).'
+						'.$this->createTextInput(['name' => 'transliterated_name', 'placeholder' => 'Ao no Kanata no Foo Rizumu', 'value' => $game['transliterated_name'], 'required' => true, 'pattern' => '[ -~]+']).'
 					</section>
 					<section class="has-tooltip" tooltip-id="3">
+						'.$this->createHeadingForInput(__('contributor.edit.game.alt_transliterated_name'), 2, false).'
+						'.$this->createTextInput(['name' => 'alt_transliterated_name', 'placeholder' => 'Ao no Kanata no Four Rhythm', 'value' => $game['alt_transliterated_name']]).'
+					</section>
+					<section class="has-tooltip" tooltip-id="4">
 						'.$this->createHeadingForInput(__('contributor.edit.game.localized_name'), 2, false).'
-						'.$this->createTextInput(['name' => 'localized_name', 'placeholder' => 'Aokana - Four Rhythms Across the Blue', 'value' => $localizedName]).'
+						'.$this->createTextInput(['name' => 'localized_name', 'placeholder' => 'Aokana - Four Rhythms Across the Blue', 'value' => $game['localized_name']]).'
 					</section>
 		';
 		
-		if ($isImageUploaded)
+		if ($game['is_image_uploaded'])
 		{
 			$html[] = 
 			'
-					<section class="has-tooltip" tooltip-id="4">
+					<section class="has-tooltip" tooltip-id="5">
 						'.$this->createHeadingForInput(__('contributor.edit.game.old_image'), 2, false).'
 						'.$this->createGameImage($game).'
 					</section>
-					<section class="has-tooltip" tooltip-id="5">
+					<section class="has-tooltip" tooltip-id="6">
 						'.$this->createHeadingForInput(__('contributor.edit.game.new_image'), 2, false).'
 						'.$this->createFileupload(['name' => 'logo', 'accept' => self::ACCEPTED_IMAGE_TYPES]).'
 					</section>
@@ -121,7 +118,7 @@ class ContributorView extends VisitorView
 		{
 			$html[] = 
 			'
-					<section class="has-tooltip" tooltip-id="6">
+					<section class="has-tooltip" tooltip-id="7">
 						'.$this->createHeadingForInput(__('contributor.edit.game.image'), 2, false).'
 						'.$this->createFileupload(['name' => 'logo', 'accept' => self::ACCEPTED_IMAGE_TYPES]).'
 					</section>
@@ -130,11 +127,11 @@ class ContributorView extends VisitorView
 		
 		$html[] = 
 		'
-					<section class="has-tooltip" tooltip-id="7">
-						'.$this->createHeadingForInput(__('contributor.edit.game.vndb_link'), 2, false).'
-						'.$this->createUrlInput(['name' => 'vndb_link', 'placeholder' => 'https://vndb.org/v12849', 'pattern' => 'https:\/\/vndb\.org\/v\d+', 'value' => $vndbLink]).'
-					</section>
 					<section class="has-tooltip" tooltip-id="8">
+						'.$this->createHeadingForInput(__('contributor.edit.game.vndb_link'), 2, false).'
+						'.$this->createUrlInput(['name' => 'vndb_link', 'placeholder' => 'https://vndb.org/v12849', 'pattern' => 'https:\/\/vndb\.org\/v\d+', 'value' => $game['vndb_link']]).'
+					</section>
+					<section class="has-tooltip" tooltip-id="9">
 						'.$this->createHeadingForInput(__('contributor.edit.game.related_albums'), 2, false).'
 		';
 		
@@ -177,7 +174,7 @@ class ContributorView extends VisitorView
 		$html[] = 
 		'
 					</section>
-					<section class="has-tooltip" tooltip-id="9">
+					<section class="has-tooltip" tooltip-id="10">
 						'.$this->createHeadingForInput(__('contributor.edit.game.related_characters'), 2, false).'
 		';
 		
@@ -220,7 +217,7 @@ class ContributorView extends VisitorView
 		$html[] = 
 		'
 					</section>
-					<section class="has-tooltip" tooltip-id="10">
+					<section class="has-tooltip" tooltip-id="11">
 						<section class="page-controls">
 							'.$this->createReturnButton($returnLink, __('base.controls.button.return')).'
 							'.$this->createFillerSection().'
@@ -242,6 +239,7 @@ class ContributorView extends VisitorView
 				__('contributor.edit.shared.hint'),
 				__('contributor.edit.game.original_name'),
 				__('contributor.edit.game.transliterated_name'),
+				__('contributor.edit.game.alt_transliterated_name'),
 				__('contributor.edit.game.localized_name'),
 				__('contributor.edit.game.old_image'),
 				__('contributor.edit.game.new_image'),
@@ -260,6 +258,7 @@ class ContributorView extends VisitorView
 				__('contributor.edit.shared.tooltip.hint'),
 				__('contributor.edit.game.tooltip.original_name'),
 				__('contributor.edit.game.tooltip.transliterated_name'),
+				__('contributor.edit.game.tooltip.alt_transliterated_name'),
 				__('contributor.edit.game.tooltip.localized_name'),
 				__('contributor.edit.game.tooltip.old_image'),
 				__('contributor.edit.game.tooltip.new_image'),
@@ -296,23 +295,15 @@ class ContributorView extends VisitorView
 		string     $nonce
 	): void
 	{
-		if ($album)
+		if (!$album)
 		{
-			$originalName       = $album['original_name'];
-			$transliteratedName = $album['transliterated_name'];
-			$localizedName      = $album['localized_name'];
-			$isImageUploaded    = $album['is_image_uploaded'];
-			$vgmdbLink          = $album['vgmdb_id'] ? 'https://vgmdb.net/album/'.$album['vgmdb_id'] : null;
-			$songCount          = $album['song_count'];
-		}
-		else
-		{
-			$originalName       = null;
-			$transliteratedName = null;
-			$localizedName      = null;
-			$isImageUploaded    = false;
-			$vgmdbLink          = null;
-			$songCount          = null;
+			$album['original_name']           = null;
+			$album['transliterated_name']     = null;
+			$album['localized_name']          = null;
+			$album['alt_transliterated_name'] = null;
+			$album['is_image_uploaded']       = null;
+			$album['vgmdb_link']              = null;
+			$album['song_count']              = null;
 		}
 		
 		if (Validation::isNullOrEmpty($relatedGames))
@@ -344,27 +335,31 @@ class ContributorView extends VisitorView
 					'.$this->createHiddenInput(['name' => 'nonce', 'value' => $nonce]).'
 					<section class="has-tooltip" tooltip-id="1">
 						'.$this->createHeadingForInput(__('contributor.edit.album.original_name'), 2, true).'
-						'.$this->createTextInput(['name' => 'original_name', 'placeholder' => '蒼の彼方のフォーリズム サウンドトラックCD vol.1', 'value' => $originalName, 'required' => true]).'
+						'.$this->createTextInput(['name' => 'original_name', 'placeholder' => '蒼の彼方のフォーリズム Vocal & Sound Collection', 'value' => $album['original_name'], 'required' => true]).'
 					</section>
 					<section class="has-tooltip" tooltip-id="2">
 						'.$this->createHeadingForInput(__('contributor.edit.album.transliterated_name'), 2, true).'
-						'.$this->createTextInput(['name' => 'transliterated_name', 'placeholder' => 'Ao no Kanata no Foo Rizumu Saundotorakku CD VOL.1', 'value' => $transliteratedName, 'required' => true, 'pattern' => '[ -~]+']).'
+						'.$this->createTextInput(['name' => 'transliterated_name', 'placeholder' => 'Ao no Kanata no Foo Rizumu VOCAL & SOUND COLLECTION', 'value' => $album['transliterated_name'], 'required' => true, 'pattern' => '[ -~]+']).'
 					</section>
 					<section class="has-tooltip" tooltip-id="3">
+						'.$this->createHeadingForInput(__('contributor.edit.album.alt_transliterated_name'), 2, false).'
+						'.$this->createTextInput(['name' => 'alt_transliterated_name', 'placeholder' => 'Ao no Kanata no Four Rhythm Vocal & Sound Collection', 'value' => $album['alt_transliterated_name']]).'
+					</section>
+					<section class="has-tooltip" tooltip-id="4">
 						'.$this->createHeadingForInput(__('contributor.edit.album.localized_name'), 2, false).'
-						'.$this->createTextInput(['name' => 'localized_name', 'placeholder' => 'FOUR RHYTHM ACROSS THE BLUE SOUND TRACK CD VOL.01', 'value' => $localizedName]).'
+						'.$this->createTextInput(['name' => 'localized_name', 'placeholder' => 'FOUR RHYTHM ACROSS THE BLUE VOCAL & SOUND COLLECTION', 'value' => $album['localized_name']]).'
 					</section>
 		';
 		
-		if ($isImageUploaded)
+		if ($album['is_image_uploaded'])
 		{
 			$html[] = 
 			'
-					<section class="has-tooltip" tooltip-id="4">
+					<section class="has-tooltip" tooltip-id="5">
 						'.$this->createHeadingForInput(__('contributor.edit.album.old_image'), 2, false).'
 						'.$this->createAlbumImage($album).'
 					</section>
-					<section class="has-tooltip" tooltip-id="5">
+					<section class="has-tooltip" tooltip-id="6">
 						'.$this->createHeadingForInput(__('contributor.edit.album.new_image'), 2, false).'
 						'.$this->createFileupload(['name' => 'cover', 'accept' => self::ACCEPTED_IMAGE_TYPES]).'
 					</section>
@@ -374,7 +369,7 @@ class ContributorView extends VisitorView
 		{
 			$html[] = 
 			'
-					<section class="has-tooltip" tooltip-id="6">
+					<section class="has-tooltip" tooltip-id="7">
 						'.$this->createHeadingForInput(__('contributor.edit.album.image'), 2, false).'
 						'.$this->createFileupload(['name' => 'cover', 'accept' => self::ACCEPTED_IMAGE_TYPES]).'
 					</section>
@@ -383,11 +378,11 @@ class ContributorView extends VisitorView
 		
 		$html[] = 
 		'
-					<section class="has-tooltip" tooltip-id="7">
-						'.$this->createHeadingForInput(__('contributor.edit.album.vgmdb_link'), 2, false).'
-						'.$this->createUrlInput(['name' => 'vgmdb_link', 'placeholder' => 'https://vgmdb.net/album/56642', 'pattern' => 'https:\/\/vgmdb\.net\/album\/\d+', 'value' => $vgmdbLink]).'
-					</section>
 					<section class="has-tooltip" tooltip-id="8">
+						'.$this->createHeadingForInput(__('contributor.edit.album.vgmdb_link'), 2, false).'
+						'.$this->createUrlInput(['name' => 'vgmdb_link', 'placeholder' => 'https://vgmdb.net/album/52834', 'pattern' => 'https:\/\/vgmdb\.net\/album\/\d+', 'value' => $album['vgmdb_link']]).'
+					</section>
+					<section class="has-tooltip" tooltip-id="9">
 						'.$this->createHeadingForInput(__('contributor.edit.album.related_games'), 2, false).'
 		';
 		
@@ -431,11 +426,11 @@ class ContributorView extends VisitorView
 		$html[] = 
 		'
 					</section>
-					<section class="has-tooltip" tooltip-id="9">
-						'.$this->createHeadingForInput(__('contributor.edit.album.song_count'), 2, true).'
-						'.$this->createTextInput(['name' => 'song_count', 'placeholder' => '28', 'pattern' => '\d+', 'value' => $songCount, 'required' => true]).'
-					</section>
 					<section class="has-tooltip" tooltip-id="10">
+						'.$this->createHeadingForInput(__('contributor.edit.album.song_count'), 2, true).'
+						'.$this->createTextInput(['name' => 'song_count', 'placeholder' => '28', 'pattern' => '\d+', 'value' => $album['song_count'], 'required' => true]).'
+					</section>
+					<section class="has-tooltip" tooltip-id="11">
 						<section class="page-controls">
 							'.$this->createReturnButton($returnLink, __('base.controls.button.return')).'
 							'.$this->createFillerSection().'
@@ -457,6 +452,7 @@ class ContributorView extends VisitorView
 				__('contributor.edit.shared.hint'),
 				__('contributor.edit.album.original_name'),
 				__('contributor.edit.album.transliterated_name'),
+				__('contributor.edit.album.alt_transliterated_name'),
 				__('contributor.edit.album.localized_name'),
 				__('contributor.edit.album.old_image'),
 				__('contributor.edit.album.new_image'),
@@ -475,6 +471,7 @@ class ContributorView extends VisitorView
 				__('contributor.edit.shared.tooltip.hint'),
 				__('contributor.edit.album.tooltip.original_name'),
 				__('contributor.edit.album.tooltip.transliterated_name'),
+				__('contributor.edit.album.tooltip.alt_transliterated_name'),
 				__('contributor.edit.album.tooltip.localized_name'),
 				__('contributor.edit.album.tooltip.old_image'),
 				__('contributor.edit.album.tooltip.new_image'),
@@ -508,31 +505,25 @@ class ContributorView extends VisitorView
 		string     $nonce
 	): void
 	{
-		if ($artist)
+		if (!$artist)
 		{
-			$originalName       = $artist['original_name'];
-			$transliteratedName = $artist['transliterated_name'];
-			$localizedName      = $artist['localized_name'];
-			$isImageUploaded    = $artist['is_image_uploaded'];
-			$vgmdbLink          = $artist['vgmdb_id'] ? 'https://vgmdb.net/artist/'.$artist['vgmdb_id'] : null;
-			$originalArtist     = array_find
-			(
-				$originalArtists,
-				function (array $original) use ($artist)
-				{
-					return $artist['alias_of_artist_id'] === $original['id'];
-				}
-			);
+			$artist['original_name']           = null;
+			$artist['transliterated_name']     = null;
+			$artist['alt_transliterated_name'] = null;
+			$artist['localized_name']          = null;
+			$artist['is_image_uploaded']       = null;
+			$artist['vgmdb_link']              = null;
+			$artist['alias_of_artist_id']      = null;
 		}
-		else
-		{
-			$originalName       = null;
-			$transliteratedName = null;
-			$localizedName      = null;
-			$isImageUploaded    = false;
-			$vgmdbLink          = null;
-			$originalArtist     = null;
-		}
+		
+		$originalArtist = array_find
+		(
+			$originalArtists,
+			function (array $original) use ($artist)
+			{
+				return $artist['alias_of_artist_id'] === $original['id'];
+			}
+		);
 		
 		$returnLink = Http::buildPath($this->language, 'artist-list').Http::buildQuery(self::ENTITY_LIST_DEFAULT_QUERY);
 		
@@ -551,27 +542,31 @@ class ContributorView extends VisitorView
 					'.$this->createHiddenInput(['name' => 'nonce', 'value' => $nonce]).'
 					<section class="has-tooltip" tooltip-id="1">
 						'.$this->createHeadingForInput(__('contributor.edit.artist.original_name'), 2, true).'
-						'.$this->createTextInput(['name' => 'original_name', 'placeholder' => 'いとうかなこ', 'value' => $originalName, 'required' => true]).'
+						'.$this->createTextInput(['name' => 'original_name', 'placeholder' => 'いとうかなこ', 'value' => $artist['original_name'], 'required' => true]).'
 					</section>
 					<section class="has-tooltip" tooltip-id="2">
 						'.$this->createHeadingForInput(__('contributor.edit.artist.transliterated_name'), 2, true).'
-						'.$this->createTextInput(['name' => 'transliterated_name', 'placeholder' => 'Itou Kanako', 'value' => $transliteratedName, 'required' => true, 'pattern' => '[ -~]+']).'
+						'.$this->createTextInput(['name' => 'transliterated_name', 'placeholder' => 'Itou Kanako', 'value' => $artist['transliterated_name'], 'required' => true, 'pattern' => '[ -~]+']).'
 					</section>
 					<section class="has-tooltip" tooltip-id="3">
+						'.$this->createHeadingForInput(__('contributor.edit.artist.alt_transliterated_name'), 2, false).'
+						'.$this->createTextInput(['name' => 'alt_transliterated_name', 'placeholder' => 'Kanako Ito', 'value' => $artist['alt_transliterated_name']]).'
+					</section>
+					<section class="has-tooltip" tooltip-id="4">
 						'.$this->createHeadingForInput(__('contributor.edit.artist.localized_name'), 2, false).'
-						'.$this->createTextInput(['name' => 'localized_name', 'placeholder' => 'Kanako Ito', 'value' => $localizedName]).'
+						'.$this->createTextInput(['name' => 'localized_name', 'placeholder' => 'Kanako Ito', 'value' => $artist['localized_name']]).'
 					</section>
 		';
 		
-		if ($isImageUploaded)
+		if ($artist['is_image_uploaded'])
 		{
 			$html[] = 
 			'
-					<section class="has-tooltip" tooltip-id="4">
+					<section class="has-tooltip" tooltip-id="5">
 						'.$this->createHeadingForInput(__('contributor.edit.artist.old_image'), 2, false).'
 						'.$this->createArtistImage($artist).'
 					</section>
-					<section class="has-tooltip" tooltip-id="5">
+					<section class="has-tooltip" tooltip-id="6">
 						'.$this->createHeadingForInput(__('contributor.edit.artist.new_image'), 2, false).'
 						'.$this->createFileupload(['name' => 'photo', 'accept' => self::ACCEPTED_IMAGE_TYPES]).'
 					</section>
@@ -581,7 +576,7 @@ class ContributorView extends VisitorView
 		{
 			$html[] = 
 			'
-					<section class="has-tooltip" tooltip-id="6">
+					<section class="has-tooltip" tooltip-id="7">
 						'.$this->createHeadingForInput(__('contributor.edit.artist.image'), 2, false).'
 						'.$this->createFileupload(['name' => 'photo', 'accept' => self::ACCEPTED_IMAGE_TYPES]).'
 					</section>
@@ -590,11 +585,11 @@ class ContributorView extends VisitorView
 		
 		$html[] = 
 		'
-					<section class="has-tooltip" tooltip-id="7">
-						'.$this->createHeadingForInput(__('contributor.edit.artist.vgmdb_link'), 2, false).'
-						'.$this->createUrlInput(['name' => 'vgmdb_link', 'placeholder' => 'https://vgmdb.net/artist/69', 'pattern' => 'https:\/\/vgmdb\.net\/artist\/\d+', 'value' => $vgmdbLink]).'
-					</section>
 					<section class="has-tooltip" tooltip-id="8">
+						'.$this->createHeadingForInput(__('contributor.edit.artist.vgmdb_link'), 2, false).'
+						'.$this->createUrlInput(['name' => 'vgmdb_link', 'placeholder' => 'https://vgmdb.net/artist/69', 'pattern' => 'https:\/\/vgmdb\.net\/artist\/\d+', 'value' => $artist['vgmdb_link']]).'
+					</section>
+					<section class="has-tooltip" tooltip-id="9">
 						'.$this->createHeadingForInput(__('contributor.edit.artist.alias_of'), 2, false).'
 						'.$this->createCustomSelect
 						(
@@ -614,7 +609,7 @@ class ContributorView extends VisitorView
 							]
 						).'
 					</section>
-					<section class="has-tooltip" tooltip-id="9">
+					<section class="has-tooltip" tooltip-id="10">
 						<section class="page-controls">
 							'.$this->createReturnButton($returnLink, __('base.controls.button.return')).'
 							'.$this->createFillerSection().'
@@ -636,6 +631,7 @@ class ContributorView extends VisitorView
 				__('contributor.edit.shared.hint'),
 				__('contributor.edit.artist.original_name'),
 				__('contributor.edit.artist.transliterated_name'),
+				__('contributor.edit.artist.alt_transliterated_name'),
 				__('contributor.edit.artist.localized_name'),
 				__('contributor.edit.artist.old_image'),
 				__('contributor.edit.artist.new_image'),
@@ -653,6 +649,7 @@ class ContributorView extends VisitorView
 				__('contributor.edit.shared.tooltip.hint'),
 				__('contributor.edit.artist.tooltip.original_name'),
 				__('contributor.edit.artist.tooltip.transliterated_name'),
+				__('contributor.edit.artist.tooltip.alt_transliterated_name'),
 				__('contributor.edit.artist.tooltip.localized_name'),
 				__('contributor.edit.artist.tooltip.old_image'),
 				__('contributor.edit.artist.tooltip.new_image'),
@@ -686,21 +683,14 @@ class ContributorView extends VisitorView
 		string     $nonce
 	): void
 	{
-		if ($character)
+		if (!$character)
 		{
-			$originalName       = $character['original_name'];
-			$transliteratedName = $character['transliterated_name'];
-			$localizedName      = $character['localized_name'];
-			$isImageUploaded    = $character['is_image_uploaded'];
-			$vndbLink           = $character['vndb_id'] ? 'https://vndb.org/c'.$character['vndb_id'] : null;
-		}
-		else
-		{
-			$originalName       = null;
-			$transliteratedName = null;
-			$localizedName      = null;
-			$isImageUploaded    = false;
-			$vndbLink           = null;
+			$character['original_name']           = null;
+			$character['transliterated_name']     = null;
+			$character['localized_name']          = null;
+			$character['alt_transliterated_name'] = null;
+			$character['is_image_uploaded']       = null;
+			$character['vndb_link']               = null;
 		}
 		
 		if (Validation::isNullOrEmpty($relatedGames))
@@ -732,27 +722,31 @@ class ContributorView extends VisitorView
 					'.$this->createHiddenInput(['name' => 'nonce', 'value' => $nonce]).'
 					<section class="has-tooltip" tooltip-id="1">
 						'.$this->createHeadingForInput(__('contributor.edit.character.original_name'), 2, true).'
-						'.$this->createTextInput(['name' => 'original_name', 'placeholder' => '桐生萌郁', 'value' => $originalName, 'required' => true]).'
+						'.$this->createTextInput(['name' => 'original_name', 'placeholder' => '桐生萌郁', 'value' => $character['original_name'], 'required' => true]).'
 					</section>
 					<section class="has-tooltip" tooltip-id="2">
 						'.$this->createHeadingForInput(__('contributor.edit.character.transliterated_name'), 2, true).'
-						'.$this->createTextInput(['name' => 'transliterated_name', 'placeholder' => 'Kiryuu Moeka', 'value' => $transliteratedName, 'required' => true, 'pattern' => '[ -~]+']).'
+						'.$this->createTextInput(['name' => 'transliterated_name', 'placeholder' => 'Kiryuu Moeka', 'value' => $character['transliterated_name'], 'required' => true, 'pattern' => '[ -~]+']).'
 					</section>
 					<section class="has-tooltip" tooltip-id="3">
+						'.$this->createHeadingForInput(__('contributor.edit.character.alt_transliterated_name'), 2, false).'
+						'.$this->createTextInput(['name' => 'localized_name', 'placeholder' => 'Moeka Kiryu', 'value' => $character['alt_transliterated_name']]).'
+					</section>
+					<section class="has-tooltip" tooltip-id="4">
 						'.$this->createHeadingForInput(__('contributor.edit.character.localized_name'), 2, false).'
-						'.$this->createTextInput(['name' => 'localized_name', 'placeholder' => 'Moeka Kiryu', 'value' => $localizedName]).'
+						'.$this->createTextInput(['name' => 'localized_name', 'placeholder' => 'Moeka Kiryuu', 'value' => $character['localized_name']]).'
 					</section>
 		';
 		
-		if ($isImageUploaded)
+		if ($character['is_image_uploaded'])
 		{
 			$html[] = 
 			'
-					<section class="has-tooltip" tooltip-id="4">
+					<section class="has-tooltip" tooltip-id="5">
 						'.$this->createHeadingForInput(__('contributor.edit.character.old_image'), 2, false).'
 						'.$this->createCharacterImage($character).'
 					</section>
-					<section class="has-tooltip" tooltip-id="5">
+					<section class="has-tooltip" tooltip-id="6">
 						'.$this->createHeadingForInput(__('contributor.edit.character.new_image'), 2, false).'
 						'.$this->createFileupload(['name' => 'image', 'accept' => self::ACCEPTED_IMAGE_TYPES]).'
 					</section>
@@ -762,7 +756,7 @@ class ContributorView extends VisitorView
 		{
 			$html[] = 
 			'
-					<section class="has-tooltip" tooltip-id="6">
+					<section class="has-tooltip" tooltip-id="7">
 						'.$this->createHeadingForInput(__('contributor.edit.character.image'), 2, false).'
 						'.$this->createFileupload(['name' => 'image', 'accept' => self::ACCEPTED_IMAGE_TYPES]).'
 					</section>
@@ -771,11 +765,11 @@ class ContributorView extends VisitorView
 		
 		$html[] = 
 		'
-					<section class="has-tooltip" tooltip-id="7">
-						'.$this->createHeadingForInput(__('contributor.edit.character.vndb_link'), 2, false).'
-						'.$this->createUrlInput(['name' => 'vndb_link', 'placeholder' => 'https://vndb.org/c6496', 'pattern' => 'https:\/\/vndb\.org\/c\d+', 'value' => $vndbLink]).'
-					</section>
 					<section class="has-tooltip" tooltip-id="8">
+						'.$this->createHeadingForInput(__('contributor.edit.character.vndb_link'), 2, false).'
+						'.$this->createUrlInput(['name' => 'vndb_link', 'placeholder' => 'https://vndb.org/c6496', 'pattern' => 'https:\/\/vndb\.org\/c\d+', 'value' => $character['vndb_link']]).'
+					</section>
+					<section class="has-tooltip" tooltip-id="9">
 						'.$this->createHeadingForInput(__('contributor.edit.character.related_games'), 2, false).'
 		';
 		
@@ -819,7 +813,7 @@ class ContributorView extends VisitorView
 		$html[] = 
 		'
 					</section>
-					<section class="has-tooltip" tooltip-id="9">
+					<section class="has-tooltip" tooltip-id="10">
 						<section class="page-controls">
 							'.$this->createReturnButton($returnLink, __('base.controls.button.return')).'
 							'.$this->createFillerSection().'
@@ -841,6 +835,7 @@ class ContributorView extends VisitorView
 				__('contributor.edit.shared.hint'),
 				__('contributor.edit.character.original_name'),
 				__('contributor.edit.character.transliterated_name'),
+				__('contributor.edit.character.alt_transliterated_name'),
 				__('contributor.edit.character.localized_name'),
 				__('contributor.edit.character.old_image'),
 				__('contributor.edit.character.new_image'),
@@ -858,6 +853,7 @@ class ContributorView extends VisitorView
 				__('contributor.edit.shared.tooltip.hint'),
 				__('contributor.edit.character.tooltip.original_name'),
 				__('contributor.edit.character.tooltip.transliterated_name'),
+				__('contributor.edit.character.tooltip.alt_transliterated_name'),
 				__('contributor.edit.character.tooltip.localized_name'),
 				__('contributor.edit.character.tooltip.old_image'),
 				__('contributor.edit.character.tooltip.new_image'),
@@ -893,26 +889,20 @@ class ContributorView extends VisitorView
 		string     $nonce
 	): void
 	{
-		if ($song)
+		if (!$song)
 		{
-			$discNumber           = $song['disc_number'];
-			$trackNumber          = $song['track_number'];
-			$originalName         = $song['original_name'];
-			$transliteratedName   = $song['transliterated_name'];
-			$localizedName        = $song['localized_name'];
-			$hasVocal             = $song['has_vocal'];
+			$song['disc_number']             = null;
+			$song['track_number']            = null;
+			$song['original_name']           = null;
+			$song['transliterated_name']     = null;
+			$song['alt_transliterated_name'] = null;
+			$song['localized_name']          = null;
+			$song['has_vocal']               = null;
 			
-			$numberButtonDisabled = true;
+			$discButtonDisabled = false;
 		}
 		else
-		{
-			$originalName         = null;
-			$transliteratedName   = null;
-			$localizedName        = null;
-			$hasVocal             = null;
-			
-			$numberButtonDisabled = false;
-		}
+			$discButtonDisabled = true;
 		
 		$returnLink = Http::buildPath($this->language, 'album', $album['uri']);
 		
@@ -945,25 +935,29 @@ class ContributorView extends VisitorView
 					<section class="has-tooltip" tooltip-id="1">
 						'.$this->createHeadingForInput(__('contributor.edit.song.disc_and_track'), 2, true).'
 						<section class="disc-track-controls">
-							'.$this->createTextInput(['name' => 'disc_number', 'id' => 'disc-number', 'value' => $discNumber, 'readonly' => true, 'required' => true]).'
-							'.$this->createTextInput(['name' => 'track_number', 'id' => 'track-number', 'value' => $trackNumber, 'readonly' => true, 'required' => true]).'
-							'.$this->createButton(__('contributor.edit.song.next_disc'), ['id' => 'next-disc', 'disabled' => $numberButtonDisabled]).'
-							'.$this->createButton(__('contributor.edit.song.previous_disc'), ['id' => 'previous-disc', 'disabled' => $numberButtonDisabled]).'
+							'.$this->createTextInput(['name' => 'disc_number',  'id' => 'disc-number',  'value' => $song['disc_number'],  'readonly' => true, 'required' => true]).'
+							'.$this->createTextInput(['name' => 'track_number', 'id' => 'track-number', 'value' => $song['track_number'], 'readonly' => true, 'required' => true]).'
+							'.$this->createButton(__('contributor.edit.song.next_disc'),     ['id' => 'next-disc',     'disabled' => $discButtonDisabled]).'
+							'.$this->createButton(__('contributor.edit.song.previous_disc'), ['id' => 'previous-disc', 'disabled' => $discButtonDisabled]).'
 						</section>
 					</section>
 					<section class="has-tooltip" tooltip-id="2">
 						'.$this->createHeadingForInput(__('contributor.edit.song.original_name'), 2, true).'
-						'.$this->createTextInput(['name' => 'original_name', 'placeholder' => '星たちの歌', 'value' => $originalName, 'required' => true]).'
+						'.$this->createTextInput(['name' => 'original_name', 'placeholder' => '星たちの歌', 'value' => $song['original_name'], 'required' => true]).'
 					</section>
 					<section class="has-tooltip" tooltip-id="3">
 						'.$this->createHeadingForInput(__('contributor.edit.song.transliterated_name'), 2, true).'
-						'.$this->createTextInput(['name' => 'transliterated_name', 'placeholder' => 'Hoshitachi no Uta', 'value' => $transliteratedName, 'required' => true, 'pattern' => '[ -~]+']).'
+						'.$this->createTextInput(['name' => 'transliterated_name', 'placeholder' => 'Hoshitachi no Uta', 'value' => $song['transliterated_name'], 'required' => true, 'pattern' => '[ -~]+']).'
 					</section>
 					<section class="has-tooltip" tooltip-id="4">
 						'.$this->createHeadingForInput(__('contributor.edit.song.localized_name'), 2, false).'
-						'.$this->createTextInput(['name' => 'localized_name', 'placeholder' => 'Song of the Stars', 'value' => $localizedName]).'
+						'.$this->createTextInput(['name' => 'alt_transliterated_name', 'placeholder' => 'Hoshi-tachi no Uta', 'value' => $song['alt_transliterated_name']]).'
 					</section>
 					<section class="has-tooltip" tooltip-id="5">
+						'.$this->createHeadingForInput(__('contributor.edit.song.localized_name'), 2, false).'
+						'.$this->createTextInput(['name' => 'localized_name', 'placeholder' => 'Song of the Stars', 'value' => $song['localized_name']]).'
+					</section>
+					<section class="has-tooltip" tooltip-id="6">
 						'.$this->createHeadingForInput(__('contributor.edit.song.has_lyrics'), 2, true).'
 						'.$this->createCustomSelect
 						(
@@ -981,7 +975,7 @@ class ContributorView extends VisitorView
 							]
 						).'
 					</section>
-					<section class="has-tooltip" tooltip-id="6">
+					<section class="has-tooltip" tooltip-id="7">
 						<section class="page-controls">
 							'.$this->createReturnButton($returnLink, __('base.controls.button.return')).'
 							'.$this->createFillerSection().'
@@ -1004,6 +998,7 @@ class ContributorView extends VisitorView
 				__('contributor.edit.song.disc_and_track'),
 				__('contributor.edit.song.original_name'),
 				__('contributor.edit.song.transliterated_name'),
+				__('contributor.edit.song.alt_transliterated_name'),
 				__('contributor.edit.song.localized_name'),
 				__('contributor.edit.song.has_lyrics'),
 				__('contributor.edit.shared.controls')
@@ -1018,6 +1013,7 @@ class ContributorView extends VisitorView
 				__('contributor.edit.song.tooltip.disc_and_track'),
 				__('contributor.edit.song.tooltip.original_name'),
 				__('contributor.edit.song.tooltip.transliterated_name'),
+				__('contributor.edit.song.tooltip.alt_transliterated_name'),
 				__('contributor.edit.song.tooltip.localized_name'),
 				__('contributor.edit.song.tooltip.has_lyrics'),
 				__('contributor.edit.shared.tooltip.controls')
@@ -1370,29 +1366,12 @@ class ContributorView extends VisitorView
 		string     $nonce
 	): void
 	{
-		if ($translation)
+		if (!$translation)
 		{
-			$translationLanguage = $translation['language_id'];
-			$translationName     = $translation['name'];
-			$translationLyrics   = $translation['lyrics'];
-			$translationNotes    = $translation['notes'];
-			
-			$languageSelect = $this->createTextInput
-			(
-				[
-					'value' => Localizer::localizeLanguageName($translation),
-					'disabled' => true
-				]
-			);
-			
-			$returnLink = Http::buildPath($this->language, 'album', $album['uri'], 'song', $song['uri'], 'translation', $translation['uri']);
-		}
-		else
-		{
-			$translationLanguage = null;
-			$translationName     = null;
-			$translationLyrics   = null;
-			$translationNotes    = null;
+			$translation['language_id'] = null;
+			$translation['name']        = null;
+			$translation['lyrics']      = null;
+			$translation['notes']       = null;
 			
 			$forbiddenLanguages = [];
 			foreach ($translationsByCurrentUser as $translationByCurrentUser)
@@ -1407,7 +1386,7 @@ class ContributorView extends VisitorView
 				);
 			}
 			
-			$languageSelect = $this->createCustomSelect
+			$languageInput = $this->createCustomSelect
 			(
 				iteratedOptions:        $languages,
 				disabledOptions:        $forbiddenLanguages,
@@ -1426,6 +1405,18 @@ class ContributorView extends VisitorView
 			
 			$returnLink = Http::buildPath($this->language, 'album', $album['uri'], 'song', $song['uri']);
 		}
+		else
+		{
+			$languageInput = $this->createTextInput
+			(
+				[
+					'value' => Localizer::localizeLanguageName($translation),
+					'disabled' => true
+				]
+			);
+			
+			$returnLink = Http::buildPath($this->language, 'album', $album['uri'], 'song', $song['uri'], 'translation', $translation['uri']);
+		}
 		
 		$html[] = $this->startRender
 		(
@@ -1442,19 +1433,19 @@ class ContributorView extends VisitorView
 					'.$this->createHiddenInput(['name' => 'nonce', 'value' => $nonce]).'
 					<section class="has-tooltip" tooltip-id="1">
 						'.$this->createHeadingForInput(__('contributor.edit.translation.target_language'), 2, true).'
-						'.$languageSelect.'
+						'.$languageInput.'
 					</section>
 					<section class="has-tooltip" tooltip-id="2">
 						'.$this->createHeadingForInput(__('contributor.edit.translation.target_name'), 2, true).'
-						'.$this->createTextInput(['name' => 'translation_name', 'placeholder' => __('base.controls.textarea.hint'), 'value' => $translationName, 'required' => true]).'
+						'.$this->createTextInput(['name' => 'translation_name', 'placeholder' => __('base.controls.textarea.hint'), 'value' => $translation['name'], 'required' => true]).'
 					</section>
 					<section class="has-tooltip" tooltip-id="3">
 						'.$this->createHeadingForInput(__('contributor.edit.translation.target_lyrics'), 2, true).'
-						'.$this->createTextarea($translationLyrics, ['name' => 'translation_lyrics', 'placeholder' => __('base.controls.textarea.hint'), 'required' => true]).'
+						'.$this->createTextarea($translation['lyrics'], ['name' => 'translation_lyrics', 'placeholder' => __('base.controls.textarea.hint'), 'required' => true]).'
 					</section>
 					<section class="has-tooltip" tooltip-id="4">
 						'.$this->createHeadingForInput(__('contributor.edit.translation.target_notes'), 2, false).'
-						'.$this->createTextarea($translationLyrics, ['name' => 'translation_notes', 'placeholder' => __('base.controls.textarea.hint'), 'required' => false]).'
+						'.$this->createTextarea($translation['notes'], ['name' => 'translation_notes', 'placeholder' => __('base.controls.textarea.hint'), 'required' => false]).'
 					</section>
 					<section class="has-tooltip" tooltip-id="5">
 						<section class="page-controls">

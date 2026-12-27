@@ -28,67 +28,71 @@ return
 				'edit' => 'Edit Game: $name'
 			],
 			
-			'original_name'       => 'Original Title',
-			'transliterated_name' => 'Romanized Title',
-			'localized_name'      => 'Localized Title',
-			'old_image'           => 'Current Logo',
-			'new_image'           => 'New Logo',
-			'image'               => 'Logo',
-			'vndb_link'           => 'Link to Game at vndb.org',
-			'related_albums'      => 'Related Albums',
-			'related_characters'  => 'Related Characters',
+			'original_name'           => 'Original Title',
+			'transliterated_name'     => 'Romanized Title',
+			'alt_transliterated_name' => 'Alternative Romanization',
+			'localized_name'          => 'Localized Title',
+			'old_image'               => 'Current Logo',
+			'new_image'               => 'New Logo',
+			'image'                   => 'Logo',
+			'vndb_link'               => 'Link to Game at vndb.org',
+			'related_albums'          => 'Related Albums',
+			'related_characters'      => 'Related Characters',
 			
 			'tooltip' =>
 			[
-				'original_name'       => 'The name of the game in its original language.'.
-										 '<br/><br/>'.
-										 'Please, check if the game is already present in the database before adding a new entry.'.
-										 '<br/><br/>'.
-										 '* = mandatory',
-				'transliterated_name' => 'The original name of the game written in romaji.'.
-										 '<br/><br/>'.
-										 'Please, check the <a href="/en/writing-guide#romanization" target="_blank">Writing Guide</a> on how to romanize names.'.
-										 '<br/><br/>'.
-										 'Remember that the romanized name is not allowed to have symbols other than printable ASCII.'.
-										 '<br/><br/>'.
-										 '* = mandatory',
-				'localized_name'      => 'The name used in international stores (usually English one).'.
-										 '<br/><br/>'.
-										 'If the game was never released for international community, leave this field empty.',
-				'new_image'           => 'If you want to change the logo, upload a new image.'.
-										 '<br/><br/>'.
-										 'Maximum size of the file: 2 megabytes.'.
-										 '<br/><br/>'.
-										 'It is recommended to use an image of 384x384 pixels.',
-				'old_image'           => 'The current logo of the game.',
-				'image'               => 'The logo of the game.'.
-										 '<br/><br/>'.
-										 'Maximum size of the file: 2 megabytes.'.
-										 '<br/><br/>'.
-										 'It is recommended to use an image of 384x384 pixels.',
-				'vndb_link'           => 'The link to the game in the database at vndb.org.'.
-										 '<br/><br/>'.
-										 'vndb.org focuses on collecting various data on visual novels. It is the largest visual novel database in the internet.'.
-										 '<br/><br/>'.
-										 'Please, find the game there and paste the link in this field.',
-				'related_albums'      => 'If some album has songs related to the game, then select it here.'.
-										 '<br/><br/>'.
-										 'Use the plus button to add a new relation.'.
-										 '<br/><br/>'.
-										 'Use the minus button to remove the relation.'.
-										 '<br/><br/>'.
-										 'If there are no albums related to it yet, then select nothing. You can add albums and relations later.'.
-										 '<br/><br/>'.
-										 'If the field is not allowed to edit, it means that the staff has approved the relation.',
-				'related_characters'  => 'If some singing characters are related to the game, then select them here.'.
-										 '<br/><br/>'.
-										 'Click the plus button to add a new relation.'.
-										 '<br/><br/>'.
-										 'Click the minus button to remove the relation.'.
-										 '<br/><br/>'.
-										 'If there are no characters related to it yet, then select nothing. You can add characters and relations later.'.
-										 '<br/><br/>'.
-										 'If the field is not allowed to edit, it means that the staff has approved the relation.'
+				'original_name'           => 'The name of the game in its original language.'.
+											 '<br/><br/>'.
+											 'Please, check if the game is already present in the database before adding a new entry.'.
+											 '<br/><br/>'.
+											 '* = mandatory',
+				'transliterated_name'     => 'The original name of the game written in romaji.'.
+											 '<br/><br/>'.
+											 'Please, check the <a href="/en/writing-guide#romanization" target="_blank">Writing Guide</a> on how to romanize names.'.
+											 '<br/><br/>'.
+											 'Remember that the romanized name is not allowed to have symbols other than printable ASCII.'.
+											 '<br/><br/>'.
+											 '* = mandatory',
+				'alt_transliterated_name' => 'The romanized name of the game that is used on vndb.org.'.
+											 '<br/><br/>'.
+											 'This value is used to make search possible with a different romanization system.',
+				'localized_name'          => 'The name used in international stores (usually English one).'.
+											 '<br/><br/>'.
+											 'If the game was never released for international community, leave this field empty.',
+				'new_image'               => 'If you want to change the logo, upload a new image.'.
+										 	 '<br/><br/>'.
+											 'Maximum size of the file: 2 megabytes.'.
+											 '<br/><br/>'.
+											 'It is recommended to use an image of 384x384 pixels.',
+				'old_image'               => 'The current logo of the game.',
+				'image'                   => 'The logo of the game.'.
+											 '<br/><br/>'.
+											 'Maximum size of the file: 2 megabytes.'.
+											 '<br/><br/>'.
+											 'It is recommended to use an image of 384x384 pixels.',
+				'vndb_link'               => 'The link to the game in the database at vndb.org.'.
+											 '<br/><br/>'.
+											 'vndb.org focuses on collecting various data on visual novels. It is the largest visual novel database in the internet.'.
+											 '<br/><br/>'.
+											 'Please, find the game there and paste the link in this field.',
+				'related_albums'          => 'If some album has songs related to the game, then select it here.'.
+											 '<br/><br/>'.
+											 'Use the plus button to add a new relation.'.
+											 '<br/><br/>'.
+											 'Use the minus button to remove the relation.'.
+											 '<br/><br/>'.
+											 'If there are no albums related to it yet, then select nothing. You can add albums and relations later.'.
+											 '<br/><br/>'.
+											 'If the field is not allowed to edit, it means that the staff has approved the relation.',
+				'related_characters'      => 'If some singing characters are related to the game, then select them here.'.
+											 '<br/><br/>'.
+											 'Click the plus button to add a new relation.'.
+											 '<br/><br/>'.
+											 'Click the minus button to remove the relation.'.
+											 '<br/><br/>'.
+											 'If there are no characters related to it yet, then select nothing. You can add characters and relations later.'.
+											 '<br/><br/>'.
+											 'If the field is not allowed to edit, it means that the staff has approved the relation.'
 			]
 		],
 		
@@ -100,61 +104,65 @@ return
 				'edit' => 'Edit Album: $name'
 			],
 			
-			'original_name'       => 'Original Title',
-			'transliterated_name' => 'Romanized Title',
-			'localized_name'      => 'Localized Title',
-			'old_image'           => 'Current Cover',
-			'new_image'           => 'New Cover',
-			'image'               => 'Cover',
-			'vgmdb_link'          => 'Link to Album at vgmdb.net',
-			'related_games'       => 'Related Games',
-			'song_count'          => 'Song Count',
+			'original_name'           => 'Original Title',
+			'transliterated_name'     => 'Romanized Title',
+			'alt_transliterated_name' => 'Alternative Romanization',
+			'localized_name'          => 'Localized Title',
+			'old_image'               => 'Current Cover',
+			'new_image'               => 'New Cover',
+			'image'                   => 'Cover',
+			'vgmdb_link'              => 'Link to Album at vgmdb.net',
+			'related_games'           => 'Related Games',
+			'song_count'              => 'Song Count',
 			
 			'tooltip' =>
 			[
-				'original_name'       => 'The name of the album in its original language'.
-										 '<br/><br/>'.
-										 'Please, check if the album is already present in the database before adding a new entry.'.
-										 '<br/><br/>'.
-										 '* = mandatory',
-				'transliterated_name' => 'The original name of the album written in romaji.'.
-										 '<br/><br/>'.
-										 'Please, check the <a href="/en/writing-guide#romanization" target="_blank">Writing Guide</a> on how to romanize names.'.
-										 '<br/><br/>'.
-										 'Remember that the romanized name is not allowed to have symbols other than printable ASCII.'.
-										 '<br/><br/>'.
-										 '* = mandatory',
-				'localized_name'      => 'The name used in international stores (usually English one).'.
-										 '<br/><br/>'.
-										 'If the album was never released for international community, leave this field empty.',
-				'new_image'           => 'If you want to change the cover, upload a new image.'.
-										 '<br/><br/>'.
-										 'Maximum size of the file: 2 megabytes.'.
-										 '<br/><br/>'.
-										 'It is recommended to use an image of 384x384 pixels.',
-				'old_image'           => 'The current cover of the album.',
-				'image'               => 'The cover of the album.'.
-										 '<br/><br/>'.
-										 'Maximum size of the file: 2 megabytes.'.
-										 '<br/><br/>'.
-										 'It is recommended to use an image of 384x384 pixels.',
-				'vgmdb_link'          => 'The link to the album in the database at vgmdb.net.'.
-										 '<br/><br/>'.
-										 'vgmdb.net focuses on soundtracks of various types of media and has a big community supporting the website.'.
-										 '<br/><br/>'.
-										 'Please, find the album there and paste the link in this field.',
-				'related_games'       => 'If this album has songs related to some game that is already added, then select it here.'.
-										 '<br/><br/>'.
-										 'Click the plus button to add a new relation.'.
-										 '<br/><br/>'.
-										 'Use the minus button to remove the relation.'.
-										 '<br/><br/>'.
-										 'If there are no games related to it yet, then select nothing. You can add games and relations later.'.
-										 '<br/><br/>'.
-										 'If the field is not allowed to edit, it means that the staff has approved the relation.',
-				'song_count'          => 'Enter the total track count on all disks of the album.'.
-										 '<br/><br/>'.
-										 '* = mandatory'
+				'original_name'           => 'The name of the album in its original language'.
+										 	 '<br/><br/>'.
+											 'Please, check if the album is already present in the database before adding a new entry.'.
+											 '<br/><br/>'.
+											 '* = mandatory',
+				'transliterated_name'     => 'The original name of the album written in romaji.'.
+											 '<br/><br/>'.
+											 'Please, check the <a href="/en/writing-guide#romanization" target="_blank">Writing Guide</a> on how to romanize names.'.
+											 '<br/><br/>'.
+											 'Remember that the romanized name is not allowed to have symbols other than printable ASCII.'.
+											 '<br/><br/>'.
+											 '* = mandatory',
+				'alt_transliterated_name' => 'The romanized name of the album that is used on vgmdb.org.'.
+											 '<br/><br/>'.
+											 'This value is used to make search possible with a different romanization system.',
+				'localized_name'          => 'The name used in international stores (usually English one).'.
+											 '<br/><br/>'.
+											 'If the album was never released for international community, leave this field empty.',
+				'new_image'               => 'If you want to change the cover, upload a new image.'.
+											 '<br/><br/>'.
+											 'Maximum size of the file: 2 megabytes.'.
+											 '<br/><br/>'.
+											 'It is recommended to use an image of 384x384 pixels.',
+				'old_image'               => 'The current cover of the album.',
+				'image'                   => 'The cover of the album.'.
+											 '<br/><br/>'.
+											 'Maximum size of the file: 2 megabytes.'.
+											 '<br/><br/>'.
+											 'It is recommended to use an image of 384x384 pixels.',
+				'vgmdb_link'              => 'The link to the album in the database at vgmdb.net.'.
+											 '<br/><br/>'.
+											 'vgmdb.net focuses on soundtracks of various types of media and has a big community supporting the website.'.
+											 '<br/><br/>'.
+											 'Please, find the album there and paste the link in this field.',
+				'related_games'           => 'If this album has songs related to some game that is already added, then select it here.'.
+											 '<br/><br/>'.
+											 'Click the plus button to add a new relation.'.
+											 '<br/><br/>'.
+											 'Use the minus button to remove the relation.'.
+											 '<br/><br/>'.
+											 'If there are no games related to it yet, then select nothing. You can add games and relations later.'.
+											 '<br/><br/>'.
+											 'If the field is not allowed to edit, it means that the staff has approved the relation.',
+				'song_count'              => 'Enter the total track count on all disks of the album.'.
+											 '<br/><br/>'.
+											 '* = mandatory'
 			]
 		],
 		
@@ -166,49 +174,53 @@ return
 				'edit' => 'Edit Artist: $name'
 			],
 			
-			'original_name'       => 'Original Name',
-			'transliterated_name' => 'Romanized Name',
-			'localized_name'      => 'Localized Name',
-			'old_image'           => 'Current Photo',
-			'new_image'           => 'New Photo',
-			'image'               => 'Photo',
-			'vgmdb_link'          => 'Link to Artist at vgmdb.net',
-			'alias_of'            => 'Alias of',
+			'original_name'           => 'Original Name',
+			'transliterated_name'     => 'Romanized Name',
+			'alt_transliterated_name' => 'Alternative Romanization',
+			'localized_name'          => 'Localized Name',
+			'old_image'               => 'Current Photo',
+			'new_image'               => 'New Photo',
+			'image'                   => 'Photo',
+			'vgmdb_link'              => 'Link to Artist at vgmdb.net',
+			'alias_of'                => 'Alias of',
 			
 			'tooltip' =>
 			[
-				'original_name'       => 'The name of the artist in their native language.'.
-										 '<br/><br/>'.
-										 'Please, check if the artist is already present in the database before adding a new entry.'.
-										 '<br/><br/>'.
-										 '* = mandatory',
-				'transliterated_name' => 'The name of the artist written in romaji.'.
-										 '<br/><br/>'.
-										 'Please, check the <a href="/en/writing-guide#romanization" target="_blank">Writing Guide</a> on how to romanize names.'.
-										 '<br/><br/>'.
-										 'Remember that the romanized name is not allowed to have symbols other than printable ASCII.'.
-										 '<br/><br/>'.
-										 '* = mandatory',
-				'localized_name'      => 'The name of the artist used in international media and stores.'.
-										 '<br/><br/>'.
-										 'If the artist was never advertized for the international community, leave this field empty.',
-				'new_image'           => 'If you want to change the photo, upload a new image.'.
-										 '<br/><br/>'.
-										 'Maximum size of the file: 2 megabytes.'.
-										 '<br/><br/>'.
-										 'It is recommended to use an image of 384x384 pixels.',
-				'old_image'           => 'The current photo of the artist.',
-				'image'               => 'The photo of the artist.'.
-										 '<br/><br/>'.
-										 'Maximum size of the file: 2 megabytes.'.
-										 '<br/><br/>'.
-										 'It is recommended to use an image of 384x384 pixels.',
-				'vgmdb_link'          => 'The link to the artist in the database at vgmdb.net.'.
-										 '<br/><br/>'.
-										 'vgmdb.net focuses on soundtracks of various types of media and has a big community supporting the website.'.
-										 '<br/><br/>'.
-										 'Please, find the artist there and paste the link in this field.',
-				'alias_of'            => 'If the current artist is an alias of another one, fill this field, else leave it empty.'
+				'original_name'           => 'The name of the artist in their native language.'.
+											 '<br/><br/>'.
+											 'Please, check if the artist is already present in the database before adding a new entry.'.
+											 '<br/><br/>'.
+											 '* = mandatory',
+				'transliterated_name'     => 'The name of the artist written in romaji.'.
+											 '<br/><br/>'.
+											 'Please, check the <a href="/en/writing-guide#romanization" target="_blank">Writing Guide</a> on how to romanize names.'.
+											 '<br/><br/>'.
+											 'Remember that the romanized name is not allowed to have symbols other than printable ASCII.'.
+											 '<br/><br/>'.
+											 '* = mandatory',
+				'alt_transliterated_name' => 'The romanized name of the artist that is used on vgmdb.net.'.
+											 '<br/><br/>'.
+											 'This value is used to make search possible with a different romanization system.',
+				'localized_name'          => 'The name of the artist used in international media and stores.'.
+											 '<br/><br/>'.
+											 'If the artist was never advertized for the international community, leave this field empty.',
+				'new_image'               => 'If you want to change the photo, upload a new image.'.
+											 '<br/><br/>'.
+											 'Maximum size of the file: 2 megabytes.'.
+											 '<br/><br/>'.
+											 'It is recommended to use an image of 384x384 pixels.',
+				'old_image'               => 'The current photo of the artist.',
+				'image'                   => 'The photo of the artist.'.
+											 '<br/><br/>'.
+											 'Maximum size of the file: 2 megabytes.'.
+											 '<br/><br/>'.
+											 'It is recommended to use an image of 384x384 pixels.',
+				'vgmdb_link'              => 'The link to the artist in the database at vgmdb.net.'.
+											 '<br/><br/>'.
+											 'vgmdb.net focuses on soundtracks of various types of media and has a big community supporting the website.'.
+											 '<br/><br/>'.
+											 'Please, find the artist there and paste the link in this field.',
+				'alias_of'                => 'If the current artist is an alias of another one, fill this field, else leave it empty.'
 			]
 		],
 		
@@ -220,57 +232,61 @@ return
 				'edit' => 'Edit Character: $name'
 			],
 			
-			'original_name'       => 'Original Name',
-			'transliterated_name' => 'Romanized Name',
-			'localized_name'      => 'Localized Name',
-			'old_image'           => 'Current Image',
-			'new_image'           => 'New Image',
-			'image'               => 'Image',
-			'vndb_link'           => 'Link to Character at vndb.org',
-			'related_games'       => 'Related Games',
+			'original_name'           => 'Original Name',
+			'transliterated_name'     => 'Romanized Name',
+			'alt_transliterated_name' => 'Alternative Romanization',
+			'localized_name'          => 'Localized Name',
+			'old_image'               => 'Current Image',
+			'new_image'               => 'New Image',
+			'image'                   => 'Image',
+			'vndb_link'               => 'Link to Character at vndb.org',
+			'related_games'           => 'Related Games',
 			
 			'tooltip' =>
 			[
-				'original_name'       => 'The name of the character in the original language of the game.'.
-										 '<br/><br/>'.
-										 'Please, check if the character is already present in the database before adding a new entry.'.
-										 '<br/><br/>'.
-										 '* = mandatory',
-				'transliterated_name' => 'The name of the character written in romaji.'.
-										 '<br/><br/>'.
-										 'Please, check the <a href="/en/writing-guide#romanization" target="_blank">Writing Guide</a> on how to romanize names.'.
-										 '<br/><br/>'.
-										 'Remember that the romanized name is not allowed to have symbols other than printable ASCII.'.
-										 '<br/><br/>'.
-										 '* = mandatory',
-				'localized_name'      => 'The name used in a localized version of the game.'.
-										 '<br/><br/>'.
-										 'If the game was never released for the international community, leave this field empty.',
-				'new_image'           => 'If you want to change the image, upload a new one.'.
-										 '<br/><br/>'.
-										 'Maximum size of the file: 2 megabytes.'.
-										 '<br/><br/>'.
-										 'It is recommended to use an image of 384x384 pixels.',
-				'old_image'           => 'The current image of the character.',
-				'image'               => 'The photo of the character.'.
-										 '<br/><br/>'.
-										 'Maximum size of the file: 2 megabytes.'.
-										 '<br/><br/>'.
-										 'It is recommended to use an image of 384x384 pixels.',
-				'vndb_link'           => 'The link to the game character in the database at vndb.org.'.
-										 '<br/><br/>'.
-										 'vndb.org focuses on collecting various data on visual novels. It is the largest visual novel database in the internet.'.
-										 '<br/><br/>'.
-										 'Please, find the character there and paste the link in this field.',
-				'related_games'       => 'If this character is related to some game that is already added, then select it here.'.
-										 '<br/><br/>'.
-										 'Click the plus button to add a new relation.'.
-										 '<br/><br/>'.
-										 'Use the minus button to remove the relation.'.
-										 '<br/><br/>'.
-										 'If there are no games related to it yet, then select nothing. You can add games and relations later.'.
-										 '<br/><br/>'.
-										 'If the field is not allowed to edit, it means that the staff has approved the relation.'
+				'original_name'           => 'The name of the character in the original language of the game.'.
+											 '<br/><br/>'.
+											 'Please, check if the character is already present in the database before adding a new entry.'.
+											 '<br/><br/>'.
+											 '* = mandatory',
+				'transliterated_name'     => 'The name of the character written in romaji.'.
+											 '<br/><br/>'.
+											 'Please, check the <a href="/en/writing-guide#romanization" target="_blank">Writing Guide</a> on how to romanize names.'.
+											 '<br/><br/>'.
+											 'Remember that the romanized name is not allowed to have symbols other than printable ASCII.'.
+											 '<br/><br/>'.
+											 '* = mandatory',
+				'alt_transliterated_name' => 'The romanized name of the character that is used on vndb.org.'.
+											 '<br/><br/>'.
+											 'This value is used to make search possible with a different romanization system.',
+				'localized_name'          => 'The name used in a localized version of the game.'.
+											 '<br/><br/>'.
+											 'If the game was never released for the international community, leave this field empty.',
+				'new_image'               => 'If you want to change the image, upload a new one.'.
+											 '<br/><br/>'.
+											 'Maximum size of the file: 2 megabytes.'.
+											 '<br/><br/>'.
+											 'It is recommended to use an image of 384x384 pixels.',
+				'old_image'               => 'The current image of the character.',
+				'image'                   => 'The photo of the character.'.
+											 '<br/><br/>'.
+											 'Maximum size of the file: 2 megabytes.'.
+											 '<br/><br/>'.
+											 'It is recommended to use an image of 384x384 pixels.',
+				'vndb_link'               => 'The link to the game character in the database at vndb.org.'.
+											 '<br/><br/>'.
+											 'vndb.org focuses on collecting various data on visual novels. It is the largest visual novel database in the internet.'.
+											 '<br/><br/>'.
+											 'Please, find the character there and paste the link in this field.',
+				'related_games'           => 'If this character is related to some game that is already added, then select it here.'.
+											 '<br/><br/>'.
+											 'Click the plus button to add a new relation.'.
+											 '<br/><br/>'.
+											 'Use the minus button to remove the relation.'.
+											 '<br/><br/>'.
+											 'If there are no games related to it yet, then select nothing. You can add games and relations later.'.
+											 '<br/><br/>'.
+											 'If the field is not allowed to edit, it means that the staff has approved the relation.'
 			]
 		],
 		
@@ -282,46 +298,52 @@ return
 				'edit' => 'Edit Song: $name'
 			],
 			
-			'disc_and_track'      => 'Disc & Track',
-			'original_name'       => 'Original Title',
-			'transliterated_name' => 'Romanized Title',
-			'localized_name'      => 'Localized Title',
-			'has_lyrics'          => 'Has Lyrics?',
+			'disc_and_track'          => 'Disc & Track',
+			'original_name'           => 'Original Title',
+			'transliterated_name'     => 'Romanized Title',
+			'alt_transliterated_name' => 'Alternative Romanization',
+			'localized_name'          => 'Localized Title',
+			'has_lyrics'              => 'Has Lyrics?',
 			
-			'next_disc'           => 'Disc: +1',
-			'previous_disc'       => 'Disc: −1',
-			'has_lyrics_false'    => 'No',
-			'has_lyrics_true'     => 'Yes',
-			'submit_last_song'    => 'Submit Last Song',
-			'submit_nonlast_song' => 'Submit and Start Next Song',
+			'next_disc'               => 'Disc: +1',
+			'previous_disc'           => 'Disc: −1',
+			'has_lyrics_false'        => 'No',
+			'has_lyrics_true'         => 'Yes',
+			'submit_last_song'        => 'Submit Last Song',
+			'submit_nonlast_song'     => 'Submit and Start Next Song',
 			
 			'tooltip' =>
 			[
-				'disc_and_track'      => 'The number of the disc and number of the track on it.'.
-										 '<br/><br/>'.
-										 'Click the button to set a new value for the disc.'.
-										 '<br/><br/>'.
-										 'The number of the disc is calculated automatically.'.
-										 '<br/><br/>'.
-										 '* = mandatory',
-				'original_name'       => 'The title of the song in its original language.'.
-										 '<br/><br/>'.
-										 '* = mandatory',
-				'transliterated_name' => 'The original title of the song written in romaji.'.
-										 '<br/><br/>'.
-										 'Please, check the <a href="/en/writing-guide#romanization" target="_blank">Writing Guide</a> on how to romanize names.'.
-										 '<br/><br/>'.
-										 'Remember that the romanized name is not allowed to have symbols other than printable ASCII.'.
-										 '<br/><br/>'.
-										 '* = mandatory',
-				'localized_name'      => 'The title of the song used in a localized version of the album.'.
-										 '<br/><br/>'.
-										 'If the album was never released for the international community, then leave this field empty.',
-				'has_lyrics'          => 'If the song is instrumental or has chorus only, then select “No”. If the song has lyrics, then select “Yes”.'.
-										 '<br/><br/>'.
-										 'Selecting “Yes” allows you to add its lyrics later. The song becomes clickable in the track list of the album.'.
-										 '<br/><br/>'.
-										 '* = mandatory'
+				'disc_and_track'          => 'The number of the disc and number of the track on it.'.
+											 '<br/><br/>'.
+											 'Click the button to set a new value for the disc.'.
+											 '<br/><br/>'.
+											 'The number of the disc is calculated automatically.'.
+											 '<br/><br/>'.
+											 '* = mandatory',
+				'original_name'           => 'The title of the song in its original language.'.
+											 '<br/><br/>'.
+											 '* = mandatory',
+				'transliterated_name'     => 'The original title of the song written in romaji.'.
+											 '<br/><br/>'.
+											 'Please, check the <a href="/en/writing-guide#romanization" target="_blank">Writing Guide</a> on how to romanize names.'.
+											 '<br/><br/>'.
+											 'Remember that the romanized name is not allowed to have symbols other than printable ASCII.'.
+											 '<br/><br/>'.
+											 '* = mandatory',
+				'alt_transliterated_name' => 'The romanized name of the song that on the page of the related album on vgmdb.net.'
+											 '<br/><br/>'
+											 'If romanization is not available there, check the page of the game on vndb.org.'.
+											 '<br/><br/>'.
+											 'This value is used to make search possible with a different romanization system.',
+				'localized_name'          => 'The title of the song used in a localized version of the album.'.
+											 '<br/><br/>'.
+											 'If the album was never released for the international community, then leave this field empty.',
+				'has_lyrics'              => 'If the song is instrumental or has chorus only, then select “No”. If the song has lyrics, then select “Yes”.'.
+											 '<br/><br/>'.
+											 'Selecting “Yes” allows you to add its lyrics later. The song becomes clickable in the track list of the album.'.
+											 '<br/><br/>'.
+											 '* = mandatory'
 			]
 		],
 		

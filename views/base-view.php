@@ -322,38 +322,6 @@ HTML;
 		return '<a '.Http::buildAttributes($attributes).'>'.htmlspecialchars($content).'</a>';
 	}
 	
-	final protected function createVndbLinkParagraph
-	(
-		string $contentBefore,
-		array  $entity,
-		string $entityFirstLetter
-	): string
-	{
-		if ($entity['vndb_id'] === null)
-			return '';
-		
-		$href = htmlspecialchars('https://vndb.org/'.$entityFirstLetter.$entity['vndb_id']);
-		$link = '<a href="'.$href.'" target="_blank">'.$href.'</a>';
-		
-		return '<p>'.htmlspecialchars($contentBefore).$link.'</p>';
-	}
-	
-	final protected function createVgmdbLinkParagraph
-	(
-		string $contentBefore,
-		array  $entity,
-		string $entityName
-	): string
-	{
-		if ($entity['vgmdb_id'] === null)
-			return '';
-		
-		$href = htmlspecialchars('https://vgmdb.net/'.$entityName.'/'.$entity['vgmdb_id']);
-		$link = '<a href="'.$href.'" target="_blank">'.$href.'</a>';
-		
-		return '<p>'.htmlspecialchars($contentBefore).$link.'</p>';
-	}
-	
 	final protected function createHeading
 	(
 		string     $heading,
