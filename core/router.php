@@ -179,25 +179,23 @@ final class Router
 		if (self::isUriMalformed($uri))
 		{
 			http_response_code(400);
-			exit;
+			return;
 		}
 		
 		$path = $uri->getPath();
+		
+		if (self::isNonexistentFileRequested($path))
+		{
+			http_response_code(404);
+			return;
+		}
 		
 		if (self::isRootRequested($path))
 		{
 			$languages = Localizer::detectUserLanguages();
 			$language  = Localizer::getSuitableLanguage($languages);
 			
-			http_response_code(302);
-			header('Location: /'.$language);
-			exit;
-		}
-		
-		if (self::isNonexistentFileRequested($path))
-		{
-			http_response_code(404);
-			exit;
+			$path = '/'.$language;
 		}
 		
 		try
