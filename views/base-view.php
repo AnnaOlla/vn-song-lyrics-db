@@ -368,11 +368,14 @@ HTML;
 	
 	final protected function createParagraphAsLink
 	(
-		string     $string,
-		string     $href,
-		array|null $attributes = null
+		string|null $string,
+		string|null $href,
+		array|null  $attributes = null
 	): string
 	{
+		if (!$string)
+			return '<p></p>';
+		
 		return '<p '.Http::buildAttributes($attributes).'>'.$this->createLink($href, $string).'</p>';
 	}
 	
