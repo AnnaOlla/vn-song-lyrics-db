@@ -797,6 +797,30 @@ class VisitorView extends ErrorView
 		return $paragraph;
 	}
 	
+	private function createPerformerListAsPlainText(array $performers): string
+	{
+		$performerNames = [];
+		
+		foreach ($performers as $performer)
+		{
+			if ($performer['character_uri'] !== null)
+			{
+				$performerNames[] = __
+				(
+					'visitor.lyrics.description.character_voice',
+					[
+						'character' => $performer['character_transliterated_name'],
+						'artist'    => $performer['artist_transliterated_name']
+					]
+				);
+			}
+			else
+				$performerNames[] = $performer['artist_transliterated_name'];
+		}
+		
+		return implode(__('visitor.lyrics.description.separator'), $performerNames);
+	}
+	
 	private function createLyricsTagList(array $tags): string
 	{
 		$links = [];
@@ -2249,7 +2273,7 @@ class VisitorView extends ErrorView
 		$html[] = 
 		'
 		<article>
-			'.$this->createLyricsPageHeading($headingText, $album, $song, null, null, null, null).'
+			'.$this->createLyricsPageHeading($headingText, $album, $song, null, null, null, null, null).'
 			<section id="no-lyrics">
 				<section>
 					<p>'.__('visitor.lyrics.no_lyrics').'</p>
@@ -2308,6 +2332,12 @@ class VisitorView extends ErrorView
 		$html[] = $this->startRender
 		(
 			title:        $headingText,
+			description:  Localizer::localizeLyricsPageDescription
+			(
+				$album['transliterated_name'],
+				$song['transliterated_name'],
+				$this->createPerformerListAsPlainText($performers)
+			),
 			canonicalUri: $canonicalUri,
 			cssSheetUris:
 			[
@@ -2406,6 +2436,13 @@ class VisitorView extends ErrorView
 		$html[] = $this->startRender
 		(
 			title:        $headingText,
+			description:  Localizer::localizeTranslationPageDescription
+			(
+				$album['transliterated_name'],
+				$song['transliterated_name'],
+				$this->createPerformerListAsPlainText($performers),
+				$translation[Localizer::localizeArrayKey('language_name')]
+			),
 			canonicalUri: $canonicalUri,
 			cssSheetUris:
 			[

@@ -34,3 +34,8 @@ function __($key, $replacements = []): string
 {
 	return Localizer::localize($key, $replacements);
 }
+
+function escape(?string $value): string
+{
+    return htmlspecialchars($value ?? '');
+}

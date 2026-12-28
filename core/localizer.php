@@ -115,4 +115,50 @@ final class Localizer
 		else
 			return ' #'.$number;
 	}
+	
+	public static function localizeLyricsPageDescription
+	(
+		string $albumName,
+		string $songName,
+		string $performerNames
+	): string
+	{
+		switch (self::$language)
+		{
+			case "en":
+				return "“{$songName}” lyrics by {$performerNames} from the album “{$albumName}”.";
+			
+			case "ru":
+				return "Текст песни «{$songName}» исполнителя {$performerNames} из альбома «{$albumName}».";
+			
+			case "ja":
+				return "{$performerNames}「{$songName}」の歌詞（アルバム「{$albumName}」より）。";
+		}
+		
+		return '';
+	}
+	
+	public static function localizeTranslationPageDescription
+	(
+		string $albumName,
+		string $songName,
+		string $performerNames,
+		string $languageName
+	): string
+	{
+		switch (self::$language)
+		{
+			case "en":
+				return "{$languageName} translation of the “{$songName}” lyrics by {$performerNames} from the album “{$albumName}”.";
+			
+			case "ru":
+				$languageName = mb_strtolower($languageName);
+				return "Перевод на {$languageName} язык песни «{$songName}» исполнителя {$performerNames} из альбома «{$albumName}».";
+			
+			case "ja":
+				return "{$performerNames}「{$songName}」の{$languageName}の翻訳（アルバム「{$albumName}」より）。";
+		}
+		
+		return '';
+	}
 }
